@@ -2279,7 +2279,7 @@ wu -s=. -co=F:/aa -b=2000, -d=2025-01-12T11:11:11,
 wu -sd=F:/aa -pr=exe -b=2000, -d=2025-01-12T11:11:11,
 wu -s=. -t=D:/test4/ -mon
 wu -s=. -t=D:/test4/ -tl=120
-by wlb uwlb@qq.com 20240819-20251015
+by wlb uwlb@qq.com 20240819-20260227
 wlb软件交流QQ群:626303483
 `)
 		return
