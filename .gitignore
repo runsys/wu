@@ -36,4 +36,6 @@
 walog*
 *.log
 *.html
+gentest/
+gentest2/
 
