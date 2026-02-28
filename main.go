@@ -2179,14 +2179,14 @@ other:
 [md5 file_or_dir_paths save=save_file[#password] load=load_old_hash_file[#password]]
 [createdd path size]
 [rbn directory_for_find find_file_name;find file names replace by the newest file;]
-[get [ra=true|false(default) reserve archive package zip] [forceget] github_addr_or_list_file;get github packages]
-[down github_addr_or_list_file;download github packages]
-[getl [ra=true|false(default) reserve archive package zip]  [v= version for get] [forceget] github_addrs_or_list_file;get last release version github packages]
-[lsv github_location  list out github package version]
-[getv [ra=true|false(default) reserve archive package zip] [forceget] github_addr;get go packages vender dir]
-[fix [ra=true|false(default) reserve archive package zip] [forceget] github_golang_package_addr;fix no exist go packages,it reserve list have cgo go files;]
-[fixls [ra=true|false(default) reserve archive package zip] [forceget] github_golang_package_addr;fix no or exist go packages]
-[unzip [ra=true|false(default) reserve archive package zip] github_golang_package_addrs_or_list_file]
+[get [ra=true|false(default) reserve archive go package zip] [forceget] github_addr_or_list_file;get github packages]
+[down github_addr_or_list_file;download github go packages]
+[getl [ra=true|false(default) reserve archive go package zip]  [v= version for get] [forceget] github_addrs_or_list_file;get last release version github packages]
+[lsv github_location  list out github go package version]
+[getv [ra=true|false(default) reserve archive go package zip] [forceget] github_addr;vendor|vendor=true get go package to vender dir]
+[fix [ra=true|false(default) reserve archive go package zip] [forceget] github_golang_package_addr;fix no exist go packages,it reserve list have cgo go files;]
+[fixls [ra=true|false(default) reserve archive go package zip] [forceget] github_golang_package_addr;fix no or exist go packages]
+[unzip [ra=true|false(default) reserve archive go package zip] github_golang_package_addrs_or_list_file]
 [size files_list_file统计文件目录大小]
 [lr find_line_regex replace_expr(#num) line_files行数据替换]
 [gitc message_string提交到git仓库_多级仓库管理顶层目录名加.git]
@@ -2253,6 +2253,20 @@ other:
 [pcmdecfiltfreqrange pcmdata_pcmfile SampleRate=采样率 freqlow=带宽下限频率 freqhi=带宽上限频率 Q=品质因数 save=wavepath]
 [http  port=80 path=file_or_content]
 [https  port=443 path=file_or_content]
+[sha1filecmp sha1file1(lien_format:file[tab]sha1) sha1file2]
+[dircmp dir1 dir2]
+[FileKeyValFindNoVal|fkvfnv filepath]
+[FileLinesRemoveRepeat|flrr filepath]
+[FileLinesRemoveRepeatSort|flrrs filepath]
+[FileLinesRegexFilter|flrf filepath regex
+[FileLinesRegexFilterSort|flrfs filepath regex]
+[FileLinesRegexRemove|flrrm filepath regex]
+[FileLinesRegexRemoveSort|flrrms filepath regex]
+[FileTableSortColumn|ftsc filepath sep col]
+[FileTableRegexFilter|ftrf filepath sep  regex col]
+[FileTableRegexRemove|ftrr filepath sep  regex col]
+[FileTableDeleteColumn|ftdc filepath sep  col]
+[FileTableExchangeColumn|ftec filepath sep colfrom colto]
 [version show_version]
 source directory's wubkignore.rules file:
 	#:注解
@@ -2300,6 +2314,42 @@ wlb软件交流QQ群:626303483
 
 	ff = true
 	switch os.Args[1] {
+	case "FileKeyValFindNoVal", "fkvfnv":
+		StringSliceSave(FileKeyValFindNoVal(os.Args[2]), fidr(os.Args[2], "-fkvfnv."))
+		return
+	case "FileLinesRemoveRepeat", "flrr":
+		StringSliceSave(FileLinesRemoveRepeat(os.Args[2]), fidr(os.Args[2], "-flrr."))
+		return
+	case "FileLinesRemoveRepeatSort", "flrrs":
+		StringSliceSave(FileLinesRemoveRepeatSort(os.Args[2]), fidr(os.Args[2], "-flrrs."))
+		return
+	case "FileLinesRegexFilter", "flrf":
+		StringSliceSave(FileLinesRegexFilter(os.Args[2], os.Args[3]), fidr(os.Args[2], "-flrf."))
+		return
+	case "FileLinesRegexFilterSort", "flrfs":
+		StringSliceSave(FileLinesRegexFilterSort(os.Args[2], os.Args[3]), fidr(os.Args[2], "-flrfs."))
+		return
+	case "FileLinesRegexRemove", "flrrm":
+		StringSliceSave(FileLinesRegexRemove(os.Args[2], os.Args[3]), fidr(os.Args[2], "-flrrm."))
+		return
+	case "FileLinesRegexRemoveSort", "flrrms":
+		StringSliceSave(FileLinesRegexRemoveSort(os.Args[2], os.Args[3]), fidr(os.Args[2], "-flrrms."))
+		return
+	case "FileTableSortColumn", "ftsc":
+		StringTableSave(FileTableSortColumn(os.Args[2], os.Args[3], sI(os.Args[4])), "\t", fidr(os.Args[2], "-ftsc."))
+		return
+	case "FileTableRegexFilter", "ftrf":
+		StringTableSave(FileTableRegexFilter(os.Args[2], os.Args[3], os.Args[4], sI(os.Args[5])), "\t", fidr(os.Args[2], "-ftrf."))
+		return
+	case "FileTableRegexRemove", "ftrr":
+		StringTableSave(FileTableRegexRemove(os.Args[2], os.Args[3], os.Args[4], sI(os.Args[5])), "\t", fidr(os.Args[2], "-ftrr."))
+		return
+	case "FileTableDeleteColumn", "ftdc":
+		StringTableSave(FileTableDeleteColumn(os.Args[2], os.Args[3], sI(os.Args[4])), "\t", fidr(os.Args[2], "-ftdc."))
+		return
+	case "FileTableExchangeColumn", "ftec":
+		StringTableSave(FileTableExchangeColumn(os.Args[2], os.Args[3], sI(os.Args[4]), sI(os.Args[5])), "\t", fidr(os.Args[2], "-ftec."))
+		return
 	case "mdx_source_rewrite":
 		mdx_source_rewrite()
 		return
@@ -4056,7 +4106,7 @@ wlb软件交流QQ群:626303483
 				}
 				if gocnt > 0 {
 					docnt += 1
-					digoz := fier(di, "(go).")
+					digoz := fidr(di, "(go).")
 					os.Rename(di, digoz)
 				}
 				totalcnt += 1
@@ -4261,6 +4311,12 @@ wlb软件交流QQ群:626303483
 		}
 		dpr("http server start")
 		log.Fatal(s.ListenAndServe())
+		return
+	case "filesha1cmp":
+		filesha1cmp(os.Args[2], os.Args[3])
+		return
+	case "dircmp":
+		dircmp(os.Args[2], os.Args[3])
 		return
 	}
 	for i := 0; i < len(os.Args); i += 1 {
@@ -5182,7 +5238,7 @@ wlb软件交流QQ群:626303483
 			return
 		} else if arg == "getv" {
 			getv = "true"
-			vendorpath = dicur() + "/vendor/"
+			showv = true
 			for i = i + 1; i < len(os.Args); i += 1 {
 				if spre(os.Args[i], "ra=") {
 					rvpkg = sbo(os.Args[i][3:])
@@ -5196,6 +5252,8 @@ wlb软件交流QQ群:626303483
 					getlfindv = os.Args[i][len("v="):]
 				} else if spre(os.Args[i], "showv=") {
 					showv = sbo(os.Args[i][len("showv="):])
+				} else if spre(os.Args[i], "vender=true") || os.Args[i] == "vender" {
+					vendorpath = regexp.MustCompile("^.*?/go/src/github.com/[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+/").FindAllString(dicur(), 1)[0] + "/vendor/"
 				} else {
 					if strings.HasPrefix(os.Args[i], "https://") {
 						getlinks = append(getlinks, os.Args[i][8:])
@@ -7035,7 +7093,7 @@ wlb软件交流QQ群:626303483
 			pq("rename:", f, "to", s(f2), "rep_expr", repath_repw)
 			if s(f2) != repath_repw {
 				if fie(s(f2)) {
-					f2s := fier(s(f2), "_"+ds(now().UnixNano())+".")
+					f2s := fidr(s(f2), "_"+ds(now().UnixNano())+".")
 					wu.MoveFile(f, s(f2s))
 				} else {
 					wu.MoveFile(f, s(f2))
@@ -7096,7 +7154,7 @@ wlb软件交流QQ群:626303483
 			fna := fina(f)
 			fnp := fdi + srra(fna, ren_find, ren_repw, -1)
 			if fie(s(fnp)) {
-				f2s := fier(s(fnp), "_"+ds(now().UnixNano())+".")
+				f2s := fidr(s(fnp), "_"+ds(now().UnixNano())+".")
 				fmt.Println("rename from", f, "to", f2s)
 				wu.MoveFile(f, s(f2s))
 			} else {
@@ -7163,7 +7221,7 @@ wlb软件交流QQ群:626303483
 			fna := fina(f)
 			fnpa := fdi + fnrepts_findre.ReplaceAllString(fna, fnrepts_repw)
 			if fie(s(fnpa)) {
-				f2s := fier(s(fnpa), "_"+ds(now().UnixNano())+".")
+				f2s := fidr(s(fnpa), "_"+ds(now().UnixNano())+".")
 				fmt.Println("rename from", f, "to", f2s, "primer path", fnpa)
 				wu.MoveFile(f, s(f2s))
 			} else {
@@ -7233,7 +7291,7 @@ wlb软件交流QQ群:626303483
 				fnum := 1
 				var f2s s
 				for {
-					f2s = fier(s(fnpa), "_"+Is(fnum)+".")
+					f2s = fidr(s(fnpa), "_"+Is(fnum)+".")
 					if !fie(s(f2s)) {
 						break
 					} else {
@@ -7585,7 +7643,7 @@ wlb软件交流QQ群:626303483
 		cdird := wu.GetPathDir(compressdir)
 		zfp := cdird + cdirn + ".zip"
 		wu.CompressDirToFile(compressdir, zfp, sha1spwd)
-		p("compreess Ofinish.")
+		p("compreess finish.")
 		return
 	}
 	if verifydir != "" {
@@ -8417,4 +8475,126 @@ func xuetutu_dirname_to_url_prefix(dirname string) string {
 		return "http://www.bzfxw.com/p/"
 	}
 	return ""
+}
+
+func filesha1cmp(file1, file2 string) string {
+	ctt1 := fir(file1)
+	ctt2 := fir(file2)
+	lis1 := ssp(s(ctt1), "\n")
+	lis2 := ssp(s(ctt2), "\n")
+	sha1m1 := make(map[string]string)
+	sha1m2 := make(map[string]string)
+	for _, li := range lis1 {
+		tbs := ssp(li, "\t")
+		if len(tbs) >= 2 {
+			sha1m1[tbs[0]] = tbs[1]
+		}
+	}
+	for _, li := range lis2 {
+		tbs := ssp(li, "\t")
+		if len(tbs) >= 2 {
+			sha1m2[tbs[0]] = tbs[1]
+		}
+	}
+	//移除一样的
+	samekeys := []string{}
+	for k, v := range sha1m1 {
+		if v == sha1m2[k] {
+			samekeys = append(samekeys, k)
+			delete(sha1m2, k)
+		}
+	}
+	for _, key := range sha1m1 {
+		delete(sha1m1, key)
+	}
+	//1在2中没有
+	notin2 := []string{}
+	for k, _ := range sha1m1 {
+		_, be := sha1m2[k]
+		if be == false {
+			notin2 = append(notin2, k)
+		}
+	}
+	sort.Strings(notin2)
+	//2在1中没有
+	notin1 := []string{}
+	for k, _ := range sha1m2 {
+		_, be := sha1m1[k]
+		if be == false {
+			notin1 = append(notin1, k)
+		}
+	}
+	sort.Strings(notin1)
+	//内容不一样
+	cttnotsame := []string{}
+	for k, v := range sha1m2 {
+		v1, be := sha1m1[k]
+		if be && v != v1 {
+			cttnotsame = append(cttnotsame, k)
+		}
+	}
+	sort.Strings(cttnotsame)
+	result := "1在2中没有:\n" + strings.Join(notin2, "\n") + "\n"
+	result += "2在1中没有:\n" + strings.Join(notin1, "\n") + "\n"
+	result += "内容不一样:\n" + strings.Join(cttnotsame, "\n") + "\n"
+	savename := "sha1files_compare_reuslt_" + nowfilename() + ".txt"
+	dpr("保存到文件:", savename)
+	ff, _ := os.OpenFile(savename, os.O_CREATE|os.O_TRUNC, 0666)
+	ff.Write(z(result))
+	ff.Close()
+	return result
+}
+
+func dircmp(dir1, dir2 string) string {
+	sha1m1 := make(map[string]string)
+	sha1m2 := make(map[string]string)
+	DirSha1(dir1, sha1m1)
+	DirSha1(dir2, sha1m2)
+	//移除一样的
+	samekeys := []string{}
+	for k, v := range sha1m1 {
+		if v == sha1m2[k] {
+			samekeys = append(samekeys, k)
+			delete(sha1m2, k)
+		}
+	}
+	for _, key := range samekeys {
+		delete(sha1m1, key)
+	}
+	//1在2中没有
+	notin2 := []string{}
+	for k, _ := range sha1m1 {
+		_, be := sha1m2[k]
+		if be == false {
+			notin2 = append(notin2, k)
+		}
+	}
+	sort.Strings(notin2)
+	//2在1中没有
+	notin1 := []string{}
+	for k, _ := range sha1m2 {
+		_, be := sha1m1[k]
+		if be == false {
+			notin1 = append(notin1, k)
+		}
+	}
+	sort.Strings(notin1)
+	//内容不一样
+	cttnotsame := []string{}
+	for k, v := range sha1m2 {
+		v1, be := sha1m1[k]
+		if be && v != v1 {
+			cttnotsame = append(cttnotsame, k)
+		}
+	}
+	sort.Strings(cttnotsame)
+	result := "1在2中没有:\n" + strings.Join(notin2, "\n") + "\n"
+	result += "2在1中没有:\n" + strings.Join(notin1, "\n") + "\n"
+	result += "内容不一样:\n" + strings.Join(cttnotsame, "\n") + "\n"
+	savename := "sha1files_compare_reuslt_" + nowfilename() + ".txt"
+	dpr("保存到文件:", savename)
+	ff, _ := os.OpenFile(savename, os.O_CREATE|os.O_TRUNC, 0666)
+	ff.Write(z(result))
+	ff.Close()
+	return result
 }

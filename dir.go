@@ -49,9 +49,9 @@ func distat() {
 		ff, ffe = os.OpenFile(outpath, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
 	}
 	if ff == nil {
-		ff, ffe = os.OpenFile(dir_path+"/wu_distat"+nfn()+".log", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
+		ff, ffe = os.OpenFile(dir_path+"/wu_distat"+nowfilename()+".log", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
 		if ffe != nil {
-			ff, ffe = os.OpenFile("wu_distat"+nfn()+".log", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
+			ff, ffe = os.OpenFile("wu_distat"+nowfilename()+".log", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
 		}
 	}
 	if ffe == nil {
