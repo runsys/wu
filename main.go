@@ -2255,7 +2255,14 @@ other:
 [https  port=443 path=file_or_content]
 [sha1filecmp sha1file1(lien_format:file[tab]sha1) sha1file2]
 [dircmp dir1 dir2]
+[DirSumSha256 dir]
+[DirCmpOutFullFile|dcoff dir1 dir2]
 [FileKeyValFindNoVal|fkvfnv filepath]
+[FileKeyValAllValUnique|fkkvavu filepath]
+[FileKeyValAllKeyVal|fkvakv	filepath]
+[FileKeyValReverseKeyValueSamePre|fkvrkvsp filepath]
+[FileKeyValReverseKeyValue|fkvrkv filepath]
+[FileKeyValKeySamePre|fkvksp filepath]
 [FileLinesRemoveRepeat|flrr filepath]
 [FileLinesRemoveRepeatSort|flrrs filepath]
 [FileLinesRegexFilter|flrf filepath regex
@@ -2267,6 +2274,8 @@ other:
 [FileTableRegexRemove|ftrr filepath sep  regex col]
 [FileTableDeleteColumn|ftdc filepath sep  col]
 [FileTableExchangeColumn|ftec filepath sep colfrom colto]
+[IndexDirHttp|idh dir_索引目录并启动网页搜索]
+[IndexDirHttps|idhs dir_索引目录并启动网页搜索]
 [version show_version]
 source directory's wubkignore.rules file:
 	#:注解
@@ -2293,7 +2302,7 @@ wu -s=. -co=F:/aa -b=2000, -d=2025-01-12T11:11:11,
 wu -sd=F:/aa -pr=exe -b=2000, -d=2025-01-12T11:11:11,
 wu -s=. -t=D:/test4/ -mon
 wu -s=. -t=D:/test4/ -tl=120
-by wlb uwlb@qq.com 20240819-20260227
+by wlb uwlb@qq.com 20240819-20260308
 wlb软件交流QQ群:626303483
 `)
 		return
@@ -2314,8 +2323,44 @@ wlb软件交流QQ群:626303483
 
 	ff = true
 	switch os.Args[1] {
+	case "IndexDirHttp", "idh":
+		IndexDir(os.Args[2])
+		port := Is(1024 + rand.Intn(65536-10024))
+		IndexDirHttp(os.Args[2], port)
+		return
+	case "IndexDirHttps", "idhs":
+		IndexDir(os.Args[2])
+		port := Is(1024 + rand.Intn(65536-10024))
+		IndexDirHttps(os.Args[2], port)
+		OpenURL("https://127.0.0.1:" + Is(port))
+		return
+	case "DirSumSha256":
+		embeddedChecksum, err := DirSumSha256(os.Args[2])
+		dpr("err", err)
+		fiw(distd(os.Args[2])+".checksum", embeddedChecksum)
+		return
+	case "DirCmpOutFullFile", "dcoff":
+		savename := "sha1files_compare_reuslt_" + nowfilename() + ".txt"
+		dpr("保存到文件:", savename)
+		DirCmpOutFullFile(os.Args[2], os.Args[3], savename)
+		return
 	case "FileKeyValFindNoVal", "fkvfnv":
 		StringSliceSave(FileKeyValFindNoVal(os.Args[2]), fidr(os.Args[2], "-fkvfnv."))
+		return
+	case "FileKeyValAllValUnique", "fkvavu":
+		StringSliceSave(FileKeyValAllValUnique(os.Args[2]), fidr(os.Args[2], "-fkvavu."))
+		return
+	case "FileKeyValAllKeyVal", "fkvakv":
+		StringTableSave(FileKeyValAllKeyVal(os.Args[2]), "\t", fidr(os.Args[2], "-fkvakv."))
+		return
+	case "FileKeyValReverseKeyValueSamePre", "fkvrkvsp":
+		StringTableSave(FileKeyValReverseKeyValueSamePre(os.Args[2]), "\t", fidr(os.Args[2], "-fkvrkvsp."))
+		return
+	case "FileKeyValReverseKeyValue", "fkvrkv":
+		StringTableSave(FileKeyValReverseKeyValue(os.Args[2]), "\t", fidr(os.Args[2], "-fkvrkv."))
+		return
+	case "FileKeyValKeySamePre", "fkvksp":
+		StringTableSave(FileKeyValKeySamePre(os.Args[2]), "\t", fidr(os.Args[2], "-fkvksp."))
 		return
 	case "FileLinesRemoveRepeat", "flrr":
 		StringSliceSave(FileLinesRemoveRepeat(os.Args[2]), fidr(os.Args[2], "-flrr."))
@@ -4211,7 +4256,13 @@ wlb软件交流QQ群:626303483
 			MaxHeaderBytes: 1 << 20,
 		}
 		dpr("https server start")
-		log.Fatal(s.ListenAndServeTLS(`C:\work\msys64\home\wlb\.acme.sh\h4ga.cn\h4ga.cn.cer`, `C:\work\msys64\home\wlb\.acme.sh\h4ga.cn\h4ga.cn.key`))
+		if fie("httpscer") == false {
+			fiw("httpscer", httpscer)
+		}
+		if fie("httpskey") == false {
+			fiw("httpskey", httpskey)
+		}
+		log.Fatal(s.ListenAndServeTLS(`httpscer`, `httpskey`))
 		return
 	case "http": //wu http  port=80 path=file
 		port := "80"
@@ -6750,6 +6801,7 @@ wlb软件交流QQ群:626303483
 				os.RemoveAll(f)
 			}
 		}
+		pr("总共删除:" + Is(len(ffs)) + "个")
 		return
 	}
 	if cat != "" {
@@ -8546,6 +8598,8 @@ func filesha1cmp(file1, file2 string) string {
 }
 
 func dircmp(dir1, dir2 string) string {
+	dir1 = distd(dir1)
+	dir2 = distd(dir2)
 	sha1m1 := make(map[string]string)
 	sha1m2 := make(map[string]string)
 	DirSha1(dir1, sha1m1)

@@ -166,21 +166,21 @@ other:
 
 [rbn directory_for_find find_file_name;find file names replace by the newest file;]
 
-[get [ra=true|false(default) reserve archive package zip] [forceget] github_addr_or_list_file;get github packages]
+[get [ra=true|false(default) reserve archive go package zip] [forceget] github_addr_or_list_file;get github packages]
 
-[down github_addr_or_list_file;download github packages]
+[down github_addr_or_list_file;download github go packages]
 
-[getl [ra=true|false(default) reserve archive package zip]  [v= version for get] [forceget] github_addrs_or_list_file;get last release version github packages]
+[getl [ra=true|false(default) reserve archive go package zip]  [v= version for get] [forceget] github_addrs_or_list_file;get last release version github packages]
 
-[lsv github_location  list out github package version]
+[lsv github_location  list out github go package version]
 
-[getv [ra=true|false(default) reserve archive package zip] [forceget] github_addr;get go packages vender dir]
+[getv [ra=true|false(default) reserve archive go package zip] [forceget] github_addr;vendor|vendor=true get go package to vender dir]
 
-[fix [ra=true|false(default) reserve archive package zip] [forceget] github_golang_package_addr;fix no exist go packages,it reserve list have cgo go files;]
+[fix [ra=true|false(default) reserve archive go package zip] [forceget] github_golang_package_addr;fix no exist go packages,it reserve list have cgo go files;]
 
-[fixls [ra=true|false(default) reserve archive package zip] [forceget] github_golang_package_addr;fix no or exist go packages]
+[fixls [ra=true|false(default) reserve archive go package zip] [forceget] github_golang_package_addr;fix no or exist go packages]
 
-[unzip [ra=true|false(default) reserve archive package zip] github_golang_package_addrs_or_list_file]
+[unzip [ra=true|false(default) reserve archive go package zip] github_golang_package_addrs_or_list_file]
 
 [size files_list_file统计文件目录大小]
 
@@ -314,6 +314,52 @@ other:
 
 [https  port=443 path=file_or_content]
 
+[sha1filecmp sha1file1(lien_format:file[tab]sha1) sha1file2]
+
+[dircmp dir1 dir2]
+
+[DirSumSha256 dir]
+
+[DirCmpOutFullFile|dcoff dir1 dir2]
+
+[FileKeyValFindNoVal|fkvfnv filepath]
+
+[FileKeyValAllValUnique|fkkvavu filepath]
+
+[FileKeyValAllKeyVal|fkvakv	filepath]
+
+[FileKeyValReverseKeyValueSamePre|fkvrkvsp filepath]
+
+[FileKeyValReverseKeyValue|fkvrkv filepath]
+
+[FileKeyValKeySamePre|fkvksp filepath]
+
+[FileLinesRemoveRepeat|flrr filepath]
+
+[FileLinesRemoveRepeatSort|flrrs filepath]
+
+[FileLinesRegexFilter|flrf filepath regex
+
+[FileLinesRegexFilterSort|flrfs filepath regex]
+
+[FileLinesRegexRemove|flrrm filepath regex]
+
+[FileLinesRegexRemoveSort|flrrms filepath regex]
+
+[FileTableSortColumn|ftsc filepath sep col]
+
+[FileTableRegexFilter|ftrf filepath sep  regex col]
+
+[FileTableRegexRemove|ftrr filepath sep  regex col]
+
+[FileTableDeleteColumn|ftdc filepath sep  col]
+
+[FileTableExchangeColumn|ftec filepath sep colfrom colto]
+
+[IndexDirHttp|idh dir_索引目录并启动网页搜索]
+
+[IndexDirHttps|idhs dir_索引目录并启动网页搜索]
+
 [version show_version]
 
 source directory's wubkignore.rules file:
@@ -366,7 +412,7 @@ wu -s=. -t=D:/test4/ -mon
 
 wu -s=. -t=D:/test4/ -tl=120
 
-by wlb uwlb@qq.com 20240819-20251015
+by wlb uwlb@qq.com 20240819-20260227
 
 wlb软件交流QQ群:626303483
 

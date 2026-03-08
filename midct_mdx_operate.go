@@ -96,7 +96,6 @@ func mdx_source_rewrite() {
 					bufbeg = rdn2 - cttbeg
 					cttbeg = 0
 					fmt.Println("0out cur pos,pose", pos, pose, "i", i, "cnt", cnt, "bi", bi, "cttbeg", cttbeg, "rdn2", rdn2, "bufbeg", bufbeg, "ed", ed)
-					//fiw("ctt.log", ctt)
 					//fmt.Println(string(buf[:bufbeg]))
 					break
 					//E("查找标题结尾换行错误")

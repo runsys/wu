@@ -180,6 +180,7 @@ func WalkDir(dir string, reservepkg, forcereget bool) {
 func pgkdownload(lns []string, reservpkg, forcereget bool) {
 	gopath, _ := os.LookupEnv("GOPATH")
 	gopath += "/src/"
+	lnsm := make(map[string]bool)
 	for _, ln := range lns {
 		ln = sr(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
@@ -220,7 +221,7 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 			if realpkgpath == "" {
 				continue
 			} else {
-				LP("found pkg github", realpkgpath, "is", lnstr)
+				dpr("found pkg github", realpkgpath, "is", lnstr)
 			}
 		}
 		i3 := strings.Index(lnstr, " ")
@@ -240,13 +241,19 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 				if (vsuf[0] == 'V' || vsuf[0] == 'v') && wu.IsNumber(vsuf[1:]) {
 					pkgpath = pkgpath[:strings.LastIndex(pkgpath, "/")]
 				}
+				_, bold := lnsm[pkgpath]
+				if bold {
+					continue
+				} else {
+					lnsm[pkgpath] = true
+				}
 				ppath := gopath + pkgpath + "/"
 				ppdirinfo, err4 := ioutil.ReadDir(ppath)
 				var bupdate bool = true
 				if !(!wu.DirExists(ppath) || err4 == nil && len(ppdirinfo) == 0) {
 					//bupdate = checkpkgneedupdate(ppath, pkgpath)
 				}
-				P(forcereget)
+				//P(forcereget)
 				if !wu.DirExists(ppath) || err4 == nil && len(ppdirinfo) == 0 || bupdate || forcereget {
 					if die(gopath + pkgpath + "/vendor") {
 						wpr("have vendor pkg need forceget:", gopath+pkgpath)
@@ -278,27 +285,27 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 				retryget:
 					fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/master")
 					_, _, httpcode, redi := wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/master", nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/"+pkgname+".zip", 30*time.Second, 10800*time.Second, "")
-					P("redi:", redi, "httpcode:", httpcode)
+					dpr("redi:", redi, "httpcode:", httpcode)
 					if httpcode != 200 {
 						time.Sleep(D2s)
 						fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/refs/heads/main")
 						_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/refs/heads/main", nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/"+pkgname+".zip", 30*time.Second, 10800*time.Second, "")
-						P("redi:", redi, "httpcode:", httpcode)
+						dpr("redi:", redi, "httpcode:", httpcode)
 						if httpcode != 200 {
 							time.Sleep(D2s)
 							fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/refs/heads/master")
 							_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/refs/heads/master", nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/"+pkgname+".zip", 30*time.Second, 10800*time.Second, "")
-							P("redi:", redi, "httpcode:", httpcode)
+							dpr("redi:", redi, "httpcode:", httpcode)
 							if httpcode != 200 {
 								time.Sleep(D2s)
 								fmt.Println("download:" + "https://codeload." + pkgpath + "/tar.gz/refs/heads/master")
 								_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/targz/tags/heads/master", nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/"+pkgname+".zip", 30*time.Second, 10800*time.Second, "")
-								P("redi:", redi, "httpcode:", httpcode)
+								dpr("redi:", redi, "httpcode:", httpcode)
 								if httpcode != 200 {
 									time.Sleep(D2s)
 									fmt.Println("download:" + "https://codeload." + pkgpath + "/tar.gz/refs/heads/main")
 									_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/tar.gz/refs/heads/main", nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/"+pkgname+".zip", 30*time.Second, 10800*time.Second, "")
-									P("redi:", redi, "httpcode:", httpcode)
+									dpr("redi:", redi, "httpcode:", httpcode)
 								}
 							}
 						}
@@ -514,7 +521,7 @@ func pgkdown(lns []string) {
 			if realpkgpath == "" {
 				continue
 			} else {
-				LP("found pkg github", realpkgpath, "is", lnstr)
+				dpr("found pkg github", realpkgpath, "is", lnstr)
 			}
 		}
 		i3 := strings.Index(lnstr, " ")
@@ -554,32 +561,32 @@ func pgkdown(lns []string) {
 				retryget:
 					fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/master")
 					_, _, httpcode, redi := wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/master", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfilename()+".zip", 30*time.Second, 10800*time.Second, "")
-					P("redi:", redi, "httpcode:", httpcode)
+					dpr("redi:", redi, "httpcode:", httpcode)
 					if httpcode != 200 {
 						time.Sleep(D2s)
 						fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/refs/heads/main")
 						_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/refs/heads/main", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfilename()+".zip", 30*time.Second, 10800*time.Second, "")
-						P("redi:", redi, "httpcode:", httpcode)
+						dpr("redi:", redi, "httpcode:", httpcode)
 						if httpcode != 200 {
 							time.Sleep(D2s)
 							fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/refs/heads/master")
 							_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/refs/heads/master", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfilename()+".zip", 30*time.Second, 10800*time.Second, "")
-							P("redi:", redi, "httpcode:", httpcode)
+							dpr("redi:", redi, "httpcode:", httpcode)
 							if httpcode != 200 {
 								time.Sleep(D2s)
 								fmt.Println("download:" + "https://codeload." + pkgpath + "/tar.gz/refs/heads/master")
 								_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/targz/tags/heads/master", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfilename()+".zip", 30*time.Second, 10800*time.Second, "")
-								P("redi:", redi, "httpcode:", httpcode)
+								dpr("redi:", redi, "httpcode:", httpcode)
 								if httpcode != 200 {
 									time.Sleep(D2s)
 									fmt.Println("download:" + "https://codeload." + pkgpath + "/tar.gz/refs/heads/main")
 									_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/tar.gz/refs/heads/main", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfilename()+".zip", 30*time.Second, 10800*time.Second, "")
-									P("redi:", redi, "httpcode:", httpcode)
+									dpr("redi:", redi, "httpcode:", httpcode)
 									if httpcode != 200 {
 										time.Sleep(D2s)
 										fmt.Println("download:" + "https://codeload." + pkgpath + "/tar.gz/refs/heads/develop")
 										_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/tar.gz/refs/heads/develop", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfilename()+".zip", 30*time.Second, 10800*time.Second, "")
-										P("redi:", redi, "httpcode:", httpcode)
+										dpr("redi:", redi, "httpcode:", httpcode)
 									}
 								}
 							}
@@ -619,6 +626,7 @@ func githubuvget(ur s) (r, ver s) {
 func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, vendorpath s, showver bool) {
 	gopath, _ := os.LookupEnv("GOPATH")
 	gopath += "/src/"
+	lnsm := make(map[string]bool)
 	for _, ln := range lns {
 		ln = sr(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
@@ -637,7 +645,6 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 				if strings.HasPrefix(lnstr, "github.com") == false {
 					ctt := urlctt("https://pkg.go.dev/" + lnstr)
 					pq("query url", "https://pkg.go.dev/"+lnstr, "ctt", len(ctt))
-					fiw("ctt.log", ctt)
 					lis := re("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
 					pq("regex match", len(lis))
 					fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\n"))
@@ -657,7 +664,7 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 			if realpkgpath == "" {
 				continue
 			} else {
-				LP("found pkg github", realpkgpath, "is", lnstr)
+				dpr("found pkg github", realpkgpath, "is", lnstr)
 			}
 		}
 		i3 := strings.Index(lnstr, " ")
@@ -678,16 +685,21 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 				if (vsuf[0] == 'V' || vsuf[0] == 'v') && wu.IsNumber(vsuf[1:]) {
 					pkgpath = pkgpath[:strings.LastIndex(pkgpath, "/")]
 				}
+				_, bold := lnsm[pkgpath]
+				if bold == true {
+					continue
+				}
+				lnsm[pkgpath] = true
 				ppath := gopath + pkgpath + "/"
 				ppdirinfo, err4 := ioutil.ReadDir(ppath)
 				var bupdate bool
 				if findversion == "" && !(!wu.DirExists(ppath) || err4 == nil && len(ppdirinfo) == 0) {
 					bupdate = checkpkgneedupdate(ppath, pkgpath)
 				}
-				P("forcereget", forcereget)
+				//P("forcereget", forcereget)
 				if findversion != "" || !wu.DirExists(ppath) || err4 == nil && len(ppdirinfo) == 0 || bupdate || forcereget || vendorpath != "" {
 					if die(gopath + pkgpath + "/vendor") {
-						LP("(skip)have vendor pkg need forceget:", gopath+pkgpath)
+						dpr("(skip)have vendor pkg need forceget:", gopath+pkgpath)
 						continue
 					}
 					if vendorpath != "" {
@@ -732,12 +744,12 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 						//refer:https://codeload.github.com/goplus/gop/tar.gz/refs/tags/v1.4.5
 						fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/refs/tags/" + ver)
 						_, _, httpcode, _ = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/refs/tags/"+ver, nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/"+findversion+"/"+finastd(pkgname+ver)+".zip", 30*time.Second, 10800*time.Second, "")
-						P("httpcode:", httpcode)
+						dpr("httpcode:", httpcode)
 						if httpcode != 200 {
 							time.Sleep(D2s)
 							fmt.Println("download:" + "https://codeload." + pkgpath + "/tar.gz/refs/tags/" + ver)
 							_, _, httpcode, _ = wu.UrlGetToFile("https://codeload."+pkgpath+"/tar.gz/refs/tags/"+ver, nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/"+findversion+"/"+finastd(pkgname+ver)+".zip", 30*time.Second, 10800*time.Second, "")
-							P("httpcode:", httpcode)
+							dpr("httpcode:", httpcode)
 							//E(0)
 						}
 					} else {
@@ -785,12 +797,12 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 								//refer:https://codeload.github.com/goplus/gop/tar.gz/refs/tags/v1.4.5
 								fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/refs/tags/" + ver)
 								_, _, httpcode, _ = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/refs/tags/"+ver, nil, false, []string{"User-Agent", uagent}, nil, savepath+"/"+findversion+"/"+finastd(pkgname+ver)+".zip", 30*time.Second, 10800*time.Second, "")
-								P("httpcode:", httpcode)
+								dpr("httpcode:", httpcode)
 								if httpcode != 200 {
 									time.Sleep(D2s)
 									fmt.Println("download:" + "https://codeload." + pkgpath + "/tar.gz/refs/tags/" + ver)
 									_, _, httpcode, _ = wu.UrlGetToFile("https://codeload."+pkgpath+"/tar.gz/refs/tags/"+ver, nil, false, []string{"User-Agent", uagent}, nil, savepath+"/"+findversion+"/"+finastd(pkgname+ver)+".zip", 30*time.Second, 10800*time.Second, "")
-									P("httpcode:", httpcode)
+									dpr("httpcode:", httpcode)
 									//E(0)
 								}
 							}
@@ -800,27 +812,27 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 					if ver == "" || wu.FileExists(savepath+"/"+pkgname+ver+".zip") == false {
 						fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/master")
 						_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/master", nil, false, []string{"User-Agent", uagent}, nil, savepath+"/"+findversion+"/"+finastd(pkgname+ver)+".zip", 30*time.Second, 10800*time.Second, "")
-						P("redi:", redi, "httpcode:", httpcode)
+						dpr("redi:", redi, "httpcode:", httpcode)
 						if httpcode != 200 {
 							time.Sleep(D2s)
 							fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/refs/heads/main")
 							_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/refs/heads/main", nil, false, []string{"User-Agent", uagent}, nil, savepath+"/"+findversion+"/"+finastd(pkgname+ver)+".zip", 30*time.Second, 10800*time.Second, "")
-							P("redi:", redi, "httpcode:", httpcode)
+							dpr("redi:", redi, "httpcode:", httpcode)
 							if httpcode != 200 {
 								time.Sleep(D2s)
 								fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/refs/heads/master")
 								_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/refs/heads/master", nil, false, []string{"User-Agent", uagent}, nil, savepath+"/"+findversion+"/"+finastd(pkgname+ver)+".zip", 30*time.Second, 10800*time.Second, "")
-								P("redi:", redi, "httpcode:", httpcode)
+								dpr("redi:", redi, "httpcode:", httpcode)
 								if httpcode != 200 {
 									time.Sleep(D2s)
 									fmt.Println("download:" + "https://codeload." + pkgpath + "/tar.gz/refs/heads/master")
 									_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/targz/tags/heads/master", nil, false, []string{"User-Agent", uagent}, nil, savepath+"/"+findversion+"/"+finastd(pkgname+ver)+".zip", 30*time.Second, 10800*time.Second, "")
-									P("redi:", redi, "httpcode:", httpcode)
+									dpr("redi:", redi, "httpcode:", httpcode)
 									if httpcode != 200 {
 										time.Sleep(D2s)
 										fmt.Println("download:" + "https://codeload." + pkgpath + "/tar.gz/refs/heads/main")
 										_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/tar.gz/refs/heads/main", nil, false, []string{"User-Agent", uagent}, nil, savepath+"/"+findversion+"/"+finastd(pkgname+ver)+".zip", 30*time.Second, 10800*time.Second, "")
-										P("redi:", redi, "httpcode:", httpcode)
+										dpr("redi:", redi, "httpcode:", httpcode)
 									}
 								}
 							}
@@ -987,10 +999,10 @@ func pgklsv(lns []string, reservpkg, forcereget bool, findversion s) {
 				if forcereget == false && (findversion == "" && !(!wu.DirExists(ppath) || err4 == nil && len(ppdirinfo) == 0)) {
 					bupdate = checkpkgneedupdate(ppath, pkgpath)
 				}
-				P("forcereget", forcereget)
+				//P("forcereget", forcereget)
 				if findversion != "" || !wu.DirExists(ppath) || err4 == nil && len(ppdirinfo) == 0 || bupdate || forcereget {
 					if die(gopath + pkgpath + "/vendor") {
-						LP("(skip)have vendor pkg need forceget:", gopath+pkgpath)
+						dpr("(skip)have vendor pkg need forceget:", gopath+pkgpath)
 						continue
 					}
 
@@ -1026,12 +1038,12 @@ func pgklsv(lns []string, reservpkg, forcereget bool, findversion s) {
 						//refer:https://codeload.github.com/goplus/gop/tar.gz/refs/tags/v1.4.5
 						fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/refs/tags/" + ver)
 						_, _, httpcode, _ = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/refs/tags/"+ver, nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/"+findversion+"/"+finastd(pkgname+ver)+".zip", 30*time.Second, 10800*time.Second, "")
-						P("httpcode:", httpcode)
+						dpr("httpcode:", httpcode)
 						if httpcode != 200 {
 							time.Sleep(D2s)
 							fmt.Println("download:" + "https://codeload." + pkgpath + "/tar.gz/refs/tags/" + ver)
 							_, _, httpcode, _ = wu.UrlGetToFile("https://codeload."+pkgpath+"/tar.gz/refs/tags/"+ver, nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/"+findversion+"/"+finastd(pkgname+ver)+".zip", 30*time.Second, 10800*time.Second, "")
-							P("httpcode:", httpcode)
+							dpr("httpcode:", httpcode)
 							//E(0)
 						}
 					} else {
@@ -1137,7 +1149,7 @@ func githubpkgunzip(pkgs []s) {
 						}
 					} else {
 						dds, dde := os.ReadDir(gopath + pkgpath + "/" + findversion + "/")
-						P(dds, dde)
+						dpr(dds, dde)
 						for _, dd := range dds {
 							if dd.IsDir() && regexp.MustCompile("^v[0-9]+$").MatchString(dd.Name()) == false {
 								p("move dir:", gopath+pkgpath+"/"+findversion+"/"+dd.Name(), gopath+pkgpath+"/"+findversion+"/")
@@ -1215,7 +1227,7 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 						strls = append(strls, string(k))
 					}
 				}
-				LP("need pkgs", strls)
+				dpr("need pkgs", strls)
 				if len(strls) > 0 {
 					for _, deppkg := range strls {
 						if spre(deppkg, "github.com") && cnt(deppkg, "/") >= 3 {
@@ -1265,7 +1277,7 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 							if !(!wu.DirExists(ppath) || err4 == nil && len(ppdirinfo) == 0) {
 								bupdate = checkpkgneedupdate(ppath, vpkgpath)
 							}
-							P("forcereget", forcereget)
+							//P("forcereget", forcereget)
 							if !wu.DirExists(ppath) || err4 == nil && len(ppdirinfo) == 0 || bupdate || forcereget {
 								if bupdate || forcereget {
 									logf.Write([]byte("update:" + ppath + "\n"))
@@ -1282,12 +1294,12 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 								//refer:https://codeload.github.com/goplus/gop/tar.gz/refs/tags/v1.4.5
 								fmt.Println("download:" + "https://codeload." + vpkgpath + "/zip/refs/tags/" + ver)
 								_, _, httpcode, _ := wu.UrlGetToFile("https://codeload."+vpkgpath+"/zip/refs/tags/"+ver, nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/vendor/"+vpkgpath+"/"+pkgname+ver+".zip", 30*time.Second, 10800*time.Second, "")
-								P("httpcode:", httpcode)
+								dpr("httpcode:", httpcode)
 								if httpcode != 200 {
 									time.Sleep(D2s)
 									fmt.Println("download:" + "https://codeload." + vpkgpath + "/tar.gz/refs/tags/" + ver)
 									_, _, httpcode, _ = wu.UrlGetToFile("https://codeload."+vpkgpath+"/tar.gz/refs/tags/"+ver, nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/vendor/"+vpkgpath+"/"+pkgname+ver+".zip", 30*time.Second, 10800*time.Second, "")
-									P("httpcode:", httpcode)
+									dpr("httpcode:", httpcode)
 									//E(0)
 
 									ctt, _, _, httpcode, _ := wu.UrlGet("https://api.github.com/repos/"+pkgsub, nil, false, nil, nil, 30*time.Second, 10800*time.Second, nil, "", "")
@@ -1318,27 +1330,27 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 									ver = ""
 									fmt.Println("download:" + "https://codeload." + vpkgpath + "/zip/master")
 									_, _, httpcode, redi := wu.UrlGetToFile("https://codeload."+vpkgpath+"/zip/master", nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/vendor/"+vpkgpath+"/"+pkgname+".zip", 30*time.Second, 10800*time.Second, "")
-									P("redi:", redi, "httpcode:", httpcode)
+									dpr("redi:", redi, "httpcode:", httpcode)
 									if httpcode != 200 {
 										time.Sleep(D2s)
 										fmt.Println("download:" + "https://codeload." + vpkgpath + "/zip/refs/heads/main")
 										_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+vpkgpath+"/zip/refs/heads/main", nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/vendor/"+vpkgpath+"/"+pkgname+".zip", 30*time.Second, 10800*time.Second, "")
-										P("redi:", redi, "httpcode:", httpcode)
+										dpr("redi:", redi, "httpcode:", httpcode)
 										if httpcode != 200 {
 											time.Sleep(D2s)
 											fmt.Println("download:" + "https://codeload." + vpkgpath + "/zip/refs/heads/master")
 											_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+vpkgpath+"/zip/refs/heads/master", nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/vendor/"+vpkgpath+"/"+pkgname+".zip", 30*time.Second, 10800*time.Second, "")
-											P("redi:", redi, "httpcode:", httpcode)
+											dpr("redi:", redi, "httpcode:", httpcode)
 											if httpcode != 200 {
 												time.Sleep(D2s)
 												fmt.Println("download:" + "https://codeload." + vpkgpath + "/tar.gz/refs/heads/master")
 												_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+vpkgpath+"/targz/tags/heads/master", nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/vendor/"+vpkgpath+"/"+pkgname+".zip", 30*time.Second, 10800*time.Second, "")
-												P("redi:", redi, "httpcode:", httpcode)
+												dpr("redi:", redi, "httpcode:", httpcode)
 												if httpcode != 200 {
 													time.Sleep(D2s)
 													fmt.Println("download:" + "https://codeload." + vpkgpath + "/tar.gz/refs/heads/main")
 													_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+vpkgpath+"/tar.gz/refs/heads/main", nil, false, []string{"User-Agent", uagent}, nil, gopath+pkgpath+"/vendor/"+vpkgpath+"/"+pkgname+".zip", 30*time.Second, 10800*time.Second, "")
-													P("redi:", redi, "httpcode:", httpcode)
+													dpr("redi:", redi, "httpcode:", httpcode)
 												}
 											}
 										}
@@ -1376,7 +1388,7 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 
 									time.Sleep(1 * time.Second)
 									dds, dde := os.ReadDir(gopath + pkgpath + "/vendor/" + vpkgpath + "/")
-									P(dds, dde)
+									dpr(dds, dde)
 									for _, dd := range dds {
 										if dd.IsDir() {
 											p("move dir:", gopath+pkgpath+"/vendor/"+vpkgpath+"/"+dd.Name(), gopath+pkgpath+"/vendor/"+vpkgpath+"/")
@@ -1773,7 +1785,7 @@ recheck:
 	strls := []string{}
 	for k, _ := range notexists {
 		k2 := strs(string(k))
-		LP("not exists", k2)
+		dpr("not exists", k2)
 		if k2 != "" && si(k, ".") != -1 {
 			_, b := testedpkgs[k2]
 			if b == false {
@@ -1803,7 +1815,7 @@ recheck:
 		if sia(k, "/\\") != -1 && die(gopath+k) {
 			fs := []string{}
 			//fs1 := []string{}
-			P(k, len(k))
+			//P(k, len(k))
 			wu.GetDirOneFile(gopath+k, regexp.MustCompile(".*[.]go$"), &fs)
 			//wu.GetDirAllFile(goroot+k, regexp.MustCompile(".*[.]go$"), &fs1)
 			if len(fs) == 0 { //&& len(fs1) == 0 {
