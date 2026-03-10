@@ -49,9 +49,9 @@ func distat() {
 		ff, ffe = os.OpenFile(outpath, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
 	}
 	if ff == nil {
-		ff, ffe = os.OpenFile(dir_path+"/wu_distat"+nowfilename()+".log", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
+		ff, ffe = os.OpenFile(dir_path+"/wu_distat"+nowfnt()+".log", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
 		if ffe != nil {
-			ff, ffe = os.OpenFile("wu_distat"+nowfilename()+".log", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
+			ff, ffe = os.OpenFile("wu_distat"+nowfnt()+".log", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
 		}
 	}
 	if ffe == nil {
@@ -149,7 +149,7 @@ func distat() {
 			pa := finas[i]
 			si := fisis[i]
 			ti := fitis[i]
-			ff.Write(z(pa + "\t" + ds(si) + "\t" + sectms(ti) + "\n"))
+			ff.Write(z(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
 		}
 
 		ff.Write(z("wudistat按照文件日期排序:\n"))
@@ -172,7 +172,7 @@ func distat() {
 			pa := finas[i]
 			si := fisis[i]
 			ti := fitis[i]
-			ff.Write(z(pa + "\t" + ds(si) + "\t" + sectms(ti) + "\n"))
+			ff.Write(z(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
 		}
 
 		ff.Write(z("wudistat按照文件名称排序:\n"))
@@ -195,7 +195,7 @@ func distat() {
 			pa := finas[i]
 			si := fisis[i]
 			ti := fitis[i]
-			ff.Write(z(pa + "\t" + ds(si) + "\t" + sectms(ti) + "\n"))
+			ff.Write(z(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
 		}
 
 		ff.Write(z("wudistat按照目录大小排序:\n"))
@@ -235,7 +235,7 @@ func distat() {
 			pa := names[i]
 			si := sis[i]
 			ti := tis[i]
-			ff.Write(z(pa + "\t" + ds(si) + "\t" + sectms(ti) + "\n"))
+			ff.Write(z(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
 		}
 
 		ff.Write(z("wudistat按照目录日期排序:\n"))
@@ -258,7 +258,7 @@ func distat() {
 			pa := names[i]
 			si := sis[i]
 			ti := tis[i]
-			ff.Write(z(pa + "\t" + ds(si) + "\t" + sectms(ti) + "\n"))
+			ff.Write(z(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
 		}
 
 		ff.Write(z("wudistat按照目录名称排序:\n"))
@@ -278,7 +278,7 @@ func distat() {
 				tis[i] = tit
 			}, names, 0, len(names)-1)
 		for i, na := range names {
-			ff.Write(z(na + "\t" + ds(sis[i]) + "\t" + sectms(tis[i]) + "\n"))
+			ff.Write(z(na + "\t" + ds(sis[i]) + "\t" + msec3339(tis[i]) + "\n"))
 		}
 	} else {
 		ppr(ffe)
@@ -289,13 +289,11 @@ func disizecmd() {
 	//disize dir_path
 	dir_path := distd(os.Args[2])
 	totalsize := d0
-	diall(dir_path, func(path s, isdir, islink bool, info fs.DirEntry) int {
-		if isdir==false {
-			totalsize += fisize(path)
-		}
-		return 0
+	diallfi(dir_path, func(path s, islink bool, info fs.DirEntry) error {
+		totalsize += fisi(path)
+		return nil
 	})
-	fmt.Println("所有文件总大小:", husize(totalsize))
+	fmt.Println("所有文件总大小:", sihu(totalsize))
 	return
 }
 
@@ -303,14 +301,12 @@ func digitsize() {
 	//digitsize dir_path
 	dir_path := distd(os.Args[2])
 	totalsize := d0
-	diall(dir_path, func(path s, isdir, islink bool, info fs.DirEntry) int {
-		if isdir {
-			if ssuf(path, "/.git/") {
-				totalsize += disize(path)
-			}
+	dialldi(dir_path, func(path s, islink bool, info fs.DirEntry) error {
+		if ssuf(path, "/.git/") {
+			totalsize += disize(path)
 		}
-		return 0
+		return nil
 	})
-	fmt.Println("所有 .git 目录总大小:", husize(totalsize))
+	fmt.Println("所有 .git 目录总大小:", sihu(totalsize))
 	return
 }

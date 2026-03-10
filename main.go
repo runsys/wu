@@ -965,7 +965,7 @@ func DirName2FileName(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Tim
 							nsubdir := fistd(regexp.MustCompile("[/\\\\]+").ReplaceAllString(subdir, "#"))
 							wu.MoveFile(srcfp, tarroot+nsubdir)
 							di := fidi(tarroot + subdir)
-							if diem(di) {
+							if isemdi(di) {
 								os.Remove(di)
 							}
 						} else {
@@ -1084,7 +1084,7 @@ func CopyDirTask(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, sm
 							tarfp := tarroot + srcfp[len(srcroot):]
 							bakstart := d0
 							if oldok != nil {
-								if oldok[srcfp[len(srcroot):]] == fisize(srcfp) {
+								if oldok[srcfp[len(srcroot):]] == fisi(srcfp) {
 									bakstart = -1
 								} else {
 									bakstart = oldok[srcfp[len(srcroot):]]
@@ -1098,7 +1098,7 @@ func CopyDirTask(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, sm
 							tarfp := tarroot + srcfp[len(srcroot):]
 							bakstart := d0
 							if oldok != nil {
-								if oldok[srcfp[len(srcroot):]] == fisize(srcfp) {
+								if oldok[srcfp[len(srcroot):]] == fisi(srcfp) {
 									bakstart = -1
 								} else {
 									bakstart = oldok[srcfp[len(srcroot):]]
@@ -2274,8 +2274,12 @@ other:
 [FileTableRegexRemove|ftrr filepath sep  regex col]
 [FileTableDeleteColumn|ftdc filepath sep  col]
 [FileTableExchangeColumn|ftec filepath sep colfrom colto]
-[IndexDirHttp|idh dir_索引目录并启动网页搜索]
-[IndexDirHttps|idhs dir_索引目录并启动网页搜索]
+[MemIndexDirHttp|idh dir_索引目录并启动网页搜索]
+[MemIndexDirHttps|idhs dir_索引目录并启动网页搜索]
+[enflate file_path [out_file_path]]
+[deflate file_path [out_file_path]]
+[enxz file_path [out_file_path]]
+[dexz file_path [out_file_path]]
 [version show_version]
 source directory's wubkignore.rules file:
 	#:注解
@@ -2323,15 +2327,56 @@ wlb软件交流QQ群:626303483
 
 	ff = true
 	switch os.Args[1] {
-	case "IndexDirHttp", "idh":
-		IndexDir(os.Args[2])
-		port := Is(1024 + rand.Intn(65536-10024))
-		IndexDirHttp(os.Args[2], port)
+	case "enxz":
+		ctt := fir(os.Args[2])
+		enflatectt := enxz(ctt, nil)
+		if len(os.Args) >= 4 {
+			fiw(os.Args[3], enflatectt)
+		} else {
+			fiw(os.Args[2]+".xz", enflatectt)
+		}
+		pr("压缩前", len(ctt), "压缩后", len(enflatectt))
 		return
-	case "IndexDirHttps", "idhs":
-		IndexDir(os.Args[2])
+	case "dexz":
+		ctt := fir(os.Args[2])
+		deflatectt := dexz(ctt, nil)
+		if len(os.Args) >= 4 {
+			fiw(os.Args[3], deflatectt)
+		} else {
+			fiw(os.Args[2]+".dexz", deflatectt)
+		}
+		pr("解压前", len(ctt), "解压后", len(deflatectt))
+		return
+	case "enflate":
+		ctt := fir(os.Args[2])
+		enflatectt := enflate(ctt, 9, nil)
+		if len(os.Args) >= 4 {
+			fiw(os.Args[3], enflatectt)
+		} else {
+			fiw(os.Args[2]+".flate", enflatectt)
+		}
+		pr("压缩前", len(ctt), "压缩后", len(enflatectt))
+		return
+	case "deflate":
+		ctt := fir(os.Args[2])
+		deflatectt := deflate(ctt, nil)
+		if len(os.Args) >= 4 {
+			fiw(os.Args[3], deflatectt)
+		} else {
+			fiw(os.Args[2]+".deflate", deflatectt)
+		}
+		pr("解压前", len(ctt), "解压后", len(deflatectt))
+		return
+	case "MemIndexDirHttp", "midh":
 		port := Is(1024 + rand.Intn(65536-10024))
-		IndexDirHttps(os.Args[2], port)
+		MemIndexDirHttp(os.Args[2], port)
+		pr("addr:", "http://127.0.0.1:"+Is(port))
+		OpenURL("http://127.0.0.1:" + Is(port))
+		return
+	case "MemIndexDirHttps", "midhs":
+		port := Is(1024 + rand.Intn(65536-10024))
+		MemIndexDirHttps(os.Args[2], port)
+		pr("addr:", "https://127.0.0.1:"+Is(port))
 		OpenURL("https://127.0.0.1:" + Is(port))
 		return
 	case "DirSumSha256":
@@ -2340,60 +2385,60 @@ wlb软件交流QQ群:626303483
 		fiw(distd(os.Args[2])+".checksum", embeddedChecksum)
 		return
 	case "DirCmpOutFullFile", "dcoff":
-		savename := "sha1files_compare_reuslt_" + nowfilename() + ".txt"
+		savename := "sha1files_compare_reuslt_" + nowfnt() + ".txt"
 		dpr("保存到文件:", savename)
 		DirCmpOutFullFile(os.Args[2], os.Args[3], savename)
 		return
 	case "FileKeyValFindNoVal", "fkvfnv":
-		StringSliceSave(FileKeyValFindNoVal(os.Args[2]), fidr(os.Args[2], "-fkvfnv."))
+		StringSliceSave(FileKeyValFindNoVal(os.Args[2]), firpdot(os.Args[2], "-fkvfnv."))
 		return
 	case "FileKeyValAllValUnique", "fkvavu":
-		StringSliceSave(FileKeyValAllValUnique(os.Args[2]), fidr(os.Args[2], "-fkvavu."))
+		StringSliceSave(FileKeyValAllValUnique(os.Args[2]), firpdot(os.Args[2], "-fkvavu."))
 		return
 	case "FileKeyValAllKeyVal", "fkvakv":
-		StringTableSave(FileKeyValAllKeyVal(os.Args[2]), "\t", fidr(os.Args[2], "-fkvakv."))
+		StringTableSave(FileKeyValAllKeyVal(os.Args[2]), "\t", firpdot(os.Args[2], "-fkvakv."))
 		return
 	case "FileKeyValReverseKeyValueSamePre", "fkvrkvsp":
-		StringTableSave(FileKeyValReverseKeyValueSamePre(os.Args[2]), "\t", fidr(os.Args[2], "-fkvrkvsp."))
+		StringTableSave(FileKeyValReverseKeyValueSamePre(os.Args[2]), "\t", firpdot(os.Args[2], "-fkvrkvsp."))
 		return
 	case "FileKeyValReverseKeyValue", "fkvrkv":
-		StringTableSave(FileKeyValReverseKeyValue(os.Args[2]), "\t", fidr(os.Args[2], "-fkvrkv."))
+		StringTableSave(FileKeyValReverseKeyValue(os.Args[2]), "\t", firpdot(os.Args[2], "-fkvrkv."))
 		return
 	case "FileKeyValKeySamePre", "fkvksp":
-		StringTableSave(FileKeyValKeySamePre(os.Args[2]), "\t", fidr(os.Args[2], "-fkvksp."))
+		StringTableSave(FileKeyValKeySamePre(os.Args[2]), "\t", firpdot(os.Args[2], "-fkvksp."))
 		return
 	case "FileLinesRemoveRepeat", "flrr":
-		StringSliceSave(FileLinesRemoveRepeat(os.Args[2]), fidr(os.Args[2], "-flrr."))
+		StringSliceSave(FileLinesRemoveRepeat(os.Args[2]), firpdot(os.Args[2], "-flrr."))
 		return
 	case "FileLinesRemoveRepeatSort", "flrrs":
-		StringSliceSave(FileLinesRemoveRepeatSort(os.Args[2]), fidr(os.Args[2], "-flrrs."))
+		StringSliceSave(FileLinesRemoveRepeatSort(os.Args[2]), firpdot(os.Args[2], "-flrrs."))
 		return
 	case "FileLinesRegexFilter", "flrf":
-		StringSliceSave(FileLinesRegexFilter(os.Args[2], os.Args[3]), fidr(os.Args[2], "-flrf."))
+		StringSliceSave(FileLinesRegexFilter(os.Args[2], os.Args[3]), firpdot(os.Args[2], "-flrf."))
 		return
 	case "FileLinesRegexFilterSort", "flrfs":
-		StringSliceSave(FileLinesRegexFilterSort(os.Args[2], os.Args[3]), fidr(os.Args[2], "-flrfs."))
+		StringSliceSave(FileLinesRegexFilterSort(os.Args[2], os.Args[3]), firpdot(os.Args[2], "-flrfs."))
 		return
 	case "FileLinesRegexRemove", "flrrm":
-		StringSliceSave(FileLinesRegexRemove(os.Args[2], os.Args[3]), fidr(os.Args[2], "-flrrm."))
+		StringSliceSave(FileLinesRegexRemove(os.Args[2], os.Args[3]), firpdot(os.Args[2], "-flrrm."))
 		return
 	case "FileLinesRegexRemoveSort", "flrrms":
-		StringSliceSave(FileLinesRegexRemoveSort(os.Args[2], os.Args[3]), fidr(os.Args[2], "-flrrms."))
+		StringSliceSave(FileLinesRegexRemoveSort(os.Args[2], os.Args[3]), firpdot(os.Args[2], "-flrrms."))
 		return
 	case "FileTableSortColumn", "ftsc":
-		StringTableSave(FileTableSortColumn(os.Args[2], os.Args[3], sI(os.Args[4])), "\t", fidr(os.Args[2], "-ftsc."))
+		StringTableSave(FileTableSortColumn(os.Args[2], os.Args[3], sI(os.Args[4])), "\t", firpdot(os.Args[2], "-ftsc."))
 		return
 	case "FileTableRegexFilter", "ftrf":
-		StringTableSave(FileTableRegexFilter(os.Args[2], os.Args[3], os.Args[4], sI(os.Args[5])), "\t", fidr(os.Args[2], "-ftrf."))
+		StringTableSave(FileTableRegexFilter(os.Args[2], os.Args[3], os.Args[4], sI(os.Args[5])), "\t", firpdot(os.Args[2], "-ftrf."))
 		return
 	case "FileTableRegexRemove", "ftrr":
-		StringTableSave(FileTableRegexRemove(os.Args[2], os.Args[3], os.Args[4], sI(os.Args[5])), "\t", fidr(os.Args[2], "-ftrr."))
+		StringTableSave(FileTableRegexRemove(os.Args[2], os.Args[3], os.Args[4], sI(os.Args[5])), "\t", firpdot(os.Args[2], "-ftrr."))
 		return
 	case "FileTableDeleteColumn", "ftdc":
-		StringTableSave(FileTableDeleteColumn(os.Args[2], os.Args[3], sI(os.Args[4])), "\t", fidr(os.Args[2], "-ftdc."))
+		StringTableSave(FileTableDeleteColumn(os.Args[2], os.Args[3], sI(os.Args[4])), "\t", firpdot(os.Args[2], "-ftdc."))
 		return
 	case "FileTableExchangeColumn", "ftec":
-		StringTableSave(FileTableExchangeColumn(os.Args[2], os.Args[3], sI(os.Args[4]), sI(os.Args[5])), "\t", fidr(os.Args[2], "-ftec."))
+		StringTableSave(FileTableExchangeColumn(os.Args[2], os.Args[3], sI(os.Args[4]), sI(os.Args[5])), "\t", firpdot(os.Args[2], "-ftec."))
 		return
 	case "mdx_source_rewrite":
 		mdx_source_rewrite()
@@ -2689,14 +2734,12 @@ wlb软件交流QQ群:626303483
 				return pa
 			}
 			subpkgdirs := make(map[string]bool)
-			diall(dirpath, func(path string, isdir, islink bool, info os.DirEntry) int {
-				if isdir {
-					subpkgdirs[pkgdir(path)] = true
-				}
-				return 0
+			dialldi(dirpath, func(path string, islink bool, info os.DirEntry) error {
+				subpkgdirs[pkgdir(path)] = true
+				return nil
 			})
 			var afi []string
-			dirgf(dirpath, dirpath, regexp.MustCompile(".*?[.]go$"), &afi)
+			diflrx(dirpath, dirpath, regexp.MustCompile(".*?[.]go$"), &afi)
 			fmt.Println("找到go文件", len(afi))
 			importre := regexp.MustCompile("(?smi)^import\\s*[(](.*?)[)]")
 			importre2 := regexp.MustCompile("(?smi)^import\\s+\"(.*?)\"")
@@ -2911,7 +2954,7 @@ wlb软件交流QQ群:626303483
 						continue
 					}
 					deps1 := finddep(dep)
-					str = append(str, z(sre('\t', tabn)+dep+"\t"+fm2s(funcs)+"\n")...)
+					str = append(str, z(reas('\t', tabn)+dep+"\t"+fm2s(funcs)+"\n")...)
 					//pr("开始处理2:基础包", dep)
 					for dep1, funcs := range deps1 {
 						//if in(dep1, []s{basepkg}, deps) {
@@ -2919,7 +2962,7 @@ wlb软件交流QQ群:626303483
 							continue
 						}
 						deps2 := finddep(dep1)
-						str = append(str, z(sre('\t', tabn+1)+dep1+"\t"+fm2s(funcs)+"\n")...)
+						str = append(str, z(reas('\t', tabn+1)+dep1+"\t"+fm2s(funcs)+"\n")...)
 						//pr("开始处理3:基础包", dep1)
 						for dep3, funcs := range deps2 {
 							//if in(dep3, []s{basepkg}, deps, deps1) {
@@ -2927,7 +2970,7 @@ wlb软件交流QQ群:626303483
 								continue
 							}
 							deps4 := finddep(dep3)
-							str = append(str, z(sre('\t', tabn+2)+dep3+"\t"+fm2s(funcs)+"\n")...)
+							str = append(str, z(reas('\t', tabn+2)+dep3+"\t"+fm2s(funcs)+"\n")...)
 							//pr("开始处理4:基础包", dep3)
 							for dep5, funcs := range deps4 {
 								//if in(dep5, []s{basepkg}, deps, deps1, deps2) {
@@ -2935,7 +2978,7 @@ wlb软件交流QQ群:626303483
 									continue
 								}
 								deps6 := finddep(dep5)
-								str = append(str, z(sre('\t', tabn+3)+dep5+"\t"+fm2s(funcs)+"\n")...)
+								str = append(str, z(reas('\t', tabn+3)+dep5+"\t"+fm2s(funcs)+"\n")...)
 								//pr("开始处理5:基础包", dep5)
 								for dep7, funcs := range deps6 {
 									//if in(dep7, []s{basepkg}, deps, deps1, deps4) {
@@ -2943,7 +2986,7 @@ wlb软件交流QQ群:626303483
 										continue
 									}
 									deps8 := finddep(dep7)
-									str = append(str, z(sre('\t', tabn+4)+dep7+"\t"+fm2s(funcs)+"\n")...)
+									str = append(str, z(reas('\t', tabn+4)+dep7+"\t"+fm2s(funcs)+"\n")...)
 									//pr("开始处理6:基础包", dep7)
 									for dep9, funcs := range deps8 {
 										//if in(dep9, []s{basepkg}, deps, deps1, deps4, deps6) {
@@ -2951,7 +2994,7 @@ wlb软件交流QQ群:626303483
 											continue
 										}
 										deps10 := finddep(dep9)
-										str = append(str, z(sre('\t', tabn+5)+dep9+"\t"+fm2s(funcs)+"\n")...)
+										str = append(str, z(reas('\t', tabn+5)+dep9+"\t"+fm2s(funcs)+"\n")...)
 										//pr("开始处理7:基础包", dep9)
 										for dep11, funcs := range deps10 {
 											//if in(dep11, []s{basepkg}, deps, deps1, deps4, deps6, deps8) {
@@ -2959,7 +3002,7 @@ wlb软件交流QQ群:626303483
 												continue
 											}
 											deps12 := finddep(dep11)
-											str = append(str, z(sre('\t', tabn+6)+dep11+"\t"+fm2s(funcs)+"\n")...)
+											str = append(str, z(reas('\t', tabn+6)+dep11+"\t"+fm2s(funcs)+"\n")...)
 											//pr("开始处理8:基础包", dep11)
 											for dep13, funcs := range deps12 {
 												//if in(dep13, []s{basepkg}, deps, deps1, deps4, deps6, deps8, deps10) {
@@ -2967,7 +3010,7 @@ wlb软件交流QQ群:626303483
 													continue
 												}
 												deps14 := finddep(dep13)
-												str = append(str, z(sre('\t', tabn+7)+dep13+"\t"+fm2s(funcs)+"\n")...)
+												str = append(str, z(reas('\t', tabn+7)+dep13+"\t"+fm2s(funcs)+"\n")...)
 												//pr("开始处理9:基础包", dep13)
 												for dep15, funcs := range deps14 {
 													//if in(dep15, []s{basepkg}, deps, deps1, deps4, deps6, deps8, deps10, deps12) {
@@ -2975,7 +3018,7 @@ wlb软件交流QQ群:626303483
 														continue
 													}
 													deps16 := finddep(dep15)
-													str = append(str, z(sre('\t', tabn+8)+dep15+"\t"+fm2s(funcs)+"\n")...)
+													str = append(str, z(reas('\t', tabn+8)+dep15+"\t"+fm2s(funcs)+"\n")...)
 													//pr("开始处理10:基础包", dep15)
 													for dep17, funcs := range deps16 {
 														//if in(dep17, []s{basepkg}, deps, deps1, deps4, deps6, deps8, deps10, deps12, deps14) {
@@ -2983,11 +3026,11 @@ wlb软件交流QQ群:626303483
 															continue
 														}
 														deps18 := finddep(dep17)
-														str = append(str, z(sre('\t', tabn+9)+dep17+"\t"+fm2s(funcs)+"\n")...)
+														str = append(str, z(reas('\t', tabn+9)+dep17+"\t"+fm2s(funcs)+"\n")...)
 														//pr("开始处理11:基础包", dep17)
 														if len(deps18) > 0 {
 															for dep19, funcs := range deps18 {
-																str = append(str, z(sre('\t', tabn+10)+dep19+"\t"+fm2s(funcs)+"\t达到最大层级,未检测下一级依赖\n")...)
+																str = append(str, z(reas('\t', tabn+10)+dep19+"\t"+fm2s(funcs)+"\t达到最大层级,未检测下一级依赖\n")...)
 															}
 														}
 													}
@@ -3112,7 +3155,7 @@ wlb软件交流QQ群:626303483
 					if in(pkg9, prepkgs...) {
 						continue
 					}
-					bs = append(bs, z(sre('\t', 10)+pkg9+"\n")...)
+					bs = append(bs, z(reas('\t', 10)+pkg9+"\n")...)
 					pkgs10, _ := pkg_pkgs[pkg9]
 					if len(pkgs10) > 0 {
 						printnextpkg(bs, append(prepkgs, pkg9), pkgs10)
@@ -3127,87 +3170,87 @@ wlb软件交流QQ群:626303483
 			}
 			sort.Strings(pkgls)
 			for _, pkg := range pkgls {
-				bs = append(bs, z(sre('\t', 0)+pkg+"\n")...)
+				bs = append(bs, z(reas('\t', 0)+pkg+"\n")...)
 			}
 
 			bs = append(bs, z("\nwupkgdep 依赖树\n")...)
-			bs = append(bs, z(sre('\t', 0)+curpkg+"\n")...)
+			bs = append(bs, z(reas('\t', 0)+curpkg+"\n")...)
 			pkgs := pkg_pkgs[curpkg]
 			for pkg, _ := range pkgs {
 				if in(pkg, curpkg) {
 					continue
 				}
-				bs = append(bs, z(sre('\t', 1)+pkg+"\n")...)
+				bs = append(bs, z(reas('\t', 1)+pkg+"\n")...)
 				pkgs1, _ := pkg_pkgs[pkg]
 				if len(pkgs1) > 0 {
 					for pkg1, _ := range pkgs1 {
 						if in(pkg1, curpkg, pkg) {
 							continue
 						}
-						bs = append(bs, z(sre('\t', 2)+pkg1+"\n")...)
+						bs = append(bs, z(reas('\t', 2)+pkg1+"\n")...)
 						pkgs2, _ := pkg_pkgs[pkg1]
 						if len(pkgs2) > 0 {
 							for pkg2, _ := range pkgs2 {
 								if in(pkg2, curpkg, pkg, pkg1) {
 									continue
 								}
-								bs = append(bs, z(sre('\t', 3)+pkg2+"\n")...)
+								bs = append(bs, z(reas('\t', 3)+pkg2+"\n")...)
 								pkgs3, _ := pkg_pkgs[pkg2]
 								if len(pkgs3) > 0 {
 									for pkg3, _ := range pkgs3 {
 										if in(pkg3, curpkg, pkg, pkg1, pkg2) {
 											continue
 										}
-										bs = append(bs, z(sre('\t', 4)+pkg3+"\n")...)
+										bs = append(bs, z(reas('\t', 4)+pkg3+"\n")...)
 										pkgs4, _ := pkg_pkgs[pkg3]
 										if len(pkgs4) > 0 {
 											for pkg4, _ := range pkgs4 {
 												if in(pkg4, curpkg, pkg, pkg1, pkg2, pkg3) {
 													continue
 												}
-												bs = append(bs, z(sre('\t', 5)+pkg4+"\n")...)
+												bs = append(bs, z(reas('\t', 5)+pkg4+"\n")...)
 												pkgs5, _ := pkg_pkgs[pkg4]
 												if len(pkgs5) > 0 {
 													for pkg5, _ := range pkgs5 {
 														if in(pkg5, curpkg, pkg, pkg1, pkg2, pkg3, pkg4) {
 															continue
 														}
-														bs = append(bs, z(sre('\t', 6)+pkg5+"\n")...)
+														bs = append(bs, z(reas('\t', 6)+pkg5+"\n")...)
 														pkgs6, _ := pkg_pkgs[pkg5]
 														if len(pkgs6) > 0 {
 															for pkg6, _ := range pkgs6 {
 																if in(pkg6, curpkg, pkg, pkg1, pkg2, pkg3, pkg4, pkg5) {
 																	continue
 																}
-																bs = append(bs, z(sre('\t', 7)+pkg6+"\n")...)
+																bs = append(bs, z(reas('\t', 7)+pkg6+"\n")...)
 																pkgs7, _ := pkg_pkgs[pkg6]
 																if len(pkgs7) > 0 {
 																	for pkg7, _ := range pkgs7 {
 																		if in(pkg7, curpkg, pkg, pkg1, pkg2, pkg3, pkg4, pkg5, pkg6) {
 																			continue
 																		}
-																		bs = append(bs, z(sre('\t', 8)+pkg7+"\n")...)
+																		bs = append(bs, z(reas('\t', 8)+pkg7+"\n")...)
 																		pkgs8, _ := pkg_pkgs[pkg7]
 																		if len(pkgs8) > 0 {
 																			for pkg8, _ := range pkgs8 {
 																				if in(pkg8, curpkg, pkg, pkg1, pkg2, pkg3, pkg4, pkg5, pkg6, pkg7) {
 																					continue
 																				}
-																				bs = append(bs, z(sre('\t', 9)+pkg8+"\n")...)
+																				bs = append(bs, z(reas('\t', 9)+pkg8+"\n")...)
 																				pkgs9, _ := pkg_pkgs[pkg8]
 																				if len(pkgs9) > 0 {
 																					for pkg9, _ := range pkgs9 {
 																						if in(pkg9, curpkg, pkg, pkg1, pkg2, pkg3, pkg4, pkg5, pkg6, pkg7, pkg8) {
 																							continue
 																						}
-																						bs = append(bs, z(sre('\t', 10)+pkg9+"\n")...)
+																						bs = append(bs, z(reas('\t', 10)+pkg9+"\n")...)
 																						pkgs10, _ := pkg_pkgs[pkg9]
 																						if len(pkgs10) > 0 {
 																							for pkg10, _ := range pkgs10 {
 																								if in(pkg10, curpkg, pkg, pkg1, pkg2, pkg3, pkg4, pkg5, pkg6, pkg7, pkg8, pkg9) {
 																									continue
 																								}
-																								bs = append(bs, z(sre('\t', 11)+pkg10+"\n")...)
+																								bs = append(bs, z(reas('\t', 11)+pkg10+"\n")...)
 																								pkgs11, _ := pkg_pkgs[pkg9]
 																								if len(pkgs11) > 0 {
 																									printnextpkg(bs, []any{curpkg, pkg, pkg1, pkg2, pkg3, pkg4, pkg5, pkg6, pkg7, pkg8, pkg9, pkg10}, pkgs11)
@@ -3294,14 +3337,14 @@ wlb软件交流QQ群:626303483
 			bs = append(bs, z("wugotype类型与类型函数, 共有"+Is(len(typenames))+"个\n")...)
 			sort.Strings(typenames)
 			for _, na := range typenames {
-				bs = append(bs, z(sre('\t', 0)+na+"\n")...)
+				bs = append(bs, z(reas('\t', 0)+na+"\n")...)
 				members := ssp(typename_menb[na], "\n")
 				sort.Strings(members)
 				for _, me := range members {
 					if me == "" {
 						continue
 					}
-					bs = append(bs, z(sre('\t', 1)+"*"+me+"\n")...)
+					bs = append(bs, z(reas('\t', 1)+"*"+me+"\n")...)
 				}
 				fus := type_funcs[na]
 				fus1 := []s{}
@@ -3310,7 +3353,7 @@ wlb软件交流QQ群:626303483
 				}
 				sort.Strings(fus1)
 				for _, fu := range fus1 {
-					bs = append(bs, z(sre('\t', 1)+fu+"\n")...)
+					bs = append(bs, z(reas('\t', 1)+fu+"\n")...)
 				}
 			}
 			//找出全局方法
@@ -3334,7 +3377,7 @@ wlb软件交流QQ群:626303483
 			sort.Strings(gfuncs)
 			bs = append(bs, z("wugotype全局函数, 共有"+Is(len(gfuncs))+"个\n")...)
 			for _, na := range gfuncs {
-				bs = append(bs, z(sre('\t', 1)+na+"\n")...)
+				bs = append(bs, z(reas('\t', 1)+na+"\n")...)
 			}
 			fiw("wugotype_"+din+".log", bs)
 			pr("处理完毕")
@@ -3413,7 +3456,7 @@ wlb软件交流QQ群:626303483
 			bs = append(bs, z("wugotype类型与类型函数, 共有"+Is(len(typenames))+"个\n")...)
 			sort.Strings(typenames)
 			for _, na := range typenames {
-				bs = append(bs, z(sre('\t', 0)+na+"\n")...)
+				bs = append(bs, z(reas('\t', 0)+na+"\n")...)
 				members := ssp(typename_menb[na], "\n")
 				sort.Strings(members)
 				for _, me := range members {
@@ -3487,14 +3530,14 @@ wlb软件交流QQ群:626303483
 									fus1 = append(fus1, funa)
 								}
 								sort.Strings(fus1)
-								bs = append(bs, z(sre('\t', 1)+Is(inhi)+":"+inhefuncna+"\n")...)
+								bs = append(bs, z(reas('\t', 1)+Is(inhi)+":"+inhefuncna+"\n")...)
 								for _, fu := range fus1 {
-									bs = append(bs, z(sre('\t', 1)+Is(inhi)+":"+fu+"\n")...)
+									bs = append(bs, z(reas('\t', 1)+Is(inhi)+":"+fu+"\n")...)
 								}
 							}
 						}
 					}
-					bs = append(bs, z(sre('\t', 1)+"*"+me+"\n")...)
+					bs = append(bs, z(reas('\t', 1)+"*"+me+"\n")...)
 				}
 				fus := type_funcs[na]
 				fus1 := []s{}
@@ -3503,7 +3546,7 @@ wlb软件交流QQ群:626303483
 				}
 				sort.Strings(fus1)
 				for _, fu := range fus1 {
-					bs = append(bs, z(sre('\t', 1)+fu+"\n")...)
+					bs = append(bs, z(reas('\t', 1)+fu+"\n")...)
 				}
 			}
 			//找出全局方法
@@ -3543,7 +3586,7 @@ wlb软件交流QQ群:626303483
 			sort.Strings(gfuncs)
 			bs = append(bs, z("wugotype全局函数, 共有"+Is(len(gfuncs))+"个\n")...)
 			for _, na := range gfuncs {
-				bs = append(bs, z(sre('\t', 1)+na+"\n")...)
+				bs = append(bs, z(reas('\t', 1)+na+"\n")...)
 			}
 			fiw("wugoinherit_"+din+".log", bs)
 			pr("处理完毕")
@@ -3641,7 +3684,7 @@ wlb软件交流QQ群:626303483
 			sort.Strings(ifnas)
 			for _, infna := range ifnas {
 				infus := intfna_funcs[infna]
-				bs = append(bs, z(sre('\t', 0)+infna+"\t["+msbjsk(infus)+"]"+"\n")...)
+				bs = append(bs, z(reas('\t', 0)+infna+"\t["+msbjsk(infus)+"]"+"\n")...)
 				for ty, tyfs := range type_funcs {
 					foundcnt := 0
 					for fn1, _ := range infus {
@@ -3653,7 +3696,7 @@ wlb软件交流QQ群:626303483
 						}
 					}
 					if foundcnt == len(infus) {
-						bs = append(bs, z(sre('\t', 1)+ty+"\t"+msbjsk(tyfs)+"\n")...)
+						bs = append(bs, z(reas('\t', 1)+ty+"\t"+msbjsk(tyfs)+"\n")...)
 					}
 				}
 			}
@@ -3676,7 +3719,7 @@ wlb软件交流QQ群:626303483
 				he = strs(he)
 				he = strr(he, "[{()}]")
 				he = strl(he, "[{()}]0x")
-				pcm = append(pcm, d2zl(d2(hI(he)))...)
+				pcm = append(pcm, u2lez(hI(he))...)
 			}
 		} else if si(hexstr, " ") != -1 {
 			ls := ssp(hexstr, " ")
@@ -3684,11 +3727,11 @@ wlb软件交流QQ群:626303483
 				he = strs(he)
 				he = strr(he, "[{()}],")
 				he = strl(he, "[{()}]0x,")
-				pcm = append(pcm, d2zl(d2(hI(he)))...)
+				pcm = append(pcm, u2lez(hI(he))...)
 			}
 		} else {
 			for i := 0; i+2 < len(hexstr); i += 2 {
-				pcm = append(pcm, d2zl(d2(hI(hexstr[i:i+2])))...)
+				pcm = append(pcm, u2lez(hI(hexstr[i:i+2]))...)
 			}
 		}
 		var SampleRate, ChannelNum, DepthBytes int = 44100, 1, 2
@@ -3727,7 +3770,7 @@ wlb软件交流QQ群:626303483
 				he = strs(he)
 				he = strr(he, "[{()}]")
 				he = strl(he, "[{()}]0x")
-				pcm = append(pcm, d2zl(d2(sI(he)))...)
+				pcm = append(pcm, u2lez(d2(sI(he)))...)
 			}
 		} else if si(decstr, " ") != -1 {
 			ls := ssp(decstr, " ")
@@ -3735,11 +3778,11 @@ wlb软件交流QQ群:626303483
 				he = strs(he)
 				he = strr(he, "[{()}],")
 				he = strl(he, "[{()}]0x,")
-				pcm = append(pcm, d2zl(d2(sI(he)))...)
+				pcm = append(pcm, u2lez(d2(sI(he)))...)
 			}
 		} else {
 			for i := 0; i+2 < len(decstr); i += 2 {
-				pcm = append(pcm, d2zl(d2(sI(decstr[i:i+2])))...)
+				pcm = append(pcm, u2lez(d2(sI(decstr[i:i+2])))...)
 			}
 		}
 		var SampleRate, ChannelNum, DepthBytes int = 44100, 1, 2
@@ -4151,7 +4194,7 @@ wlb软件交流QQ群:626303483
 				}
 				if gocnt > 0 {
 					docnt += 1
-					digoz := fidr(di, "(go).")
+					digoz := firpdot(di, "(go).")
 					os.Rename(di, digoz)
 				}
 				totalcnt += 1
@@ -4521,7 +4564,7 @@ wlb软件交流QQ群:626303483
 			var fisizs []d
 			for _, v := range hafis {
 				if len(v) > 1 {
-					siz := fisize(v[0])
+					siz := fisi(v[0])
 					fisizs = append(fisizs, siz)
 					fisizss = append(fisizss, siz*d(len(v)))
 					files = append(files, v)
@@ -4539,7 +4582,7 @@ wlb软件交流QQ群:626303483
 				files[p] = fi
 				fisizs[p] = fis
 			}, fisizss, 0, len(fisizss)-1)
-			ff := fiot(fpa + ".same")
+			ff := opennewf(fpa + ".same")
 			for i, fi := range files {
 				ff.Write([]byte(ds(fisizss[i]) + "\t" + ds(fisizs[i]) + "\t" + sjoin(fi, ";") + "\n"))
 			}
@@ -4674,15 +4717,15 @@ wlb软件交流QQ群:626303483
 					if timels[0] == "now" {
 						timemin = time.Now()
 					} else if len(timels[0]) > 0 && timels[0][0] == '-' && timels[0][len(timels[0])-1] == 'd' { //day
-						timemin = time.Now().Add(sD(timels[0]) * 24 * 3600 * time.Second)
+						timemin = time.Now().Add(sdur(timels[0]) * 24 * 3600 * time.Second)
 					} else if len(timels[0]) > 0 && timels[0][0] == '-' && timels[0][len(timels[0])-1] == 'h' { //hour
-						timemin = time.Now().Add(sD(timels[0]) * 3600 * time.Second)
+						timemin = time.Now().Add(sdur(timels[0]) * 3600 * time.Second)
 					} else if len(timels[0]) > 0 && timels[0][0] == '-' && timels[0][len(timels[0])-1] == 'm' { //minute
-						timemin = time.Now().Add(sD(timels[0]) * 60 * time.Second)
+						timemin = time.Now().Add(sdur(timels[0]) * 60 * time.Second)
 					} else if len(timels[0]) > 0 && timels[0][0] == '-' && timels[0][len(timels[0])-1] == 'M' { //month
-						timemin = time.Now().Add(sD(timels[0]) * 30 * 24 * time.Hour)
+						timemin = time.Now().Add(sdur(timels[0]) * 30 * 24 * time.Hour)
 					} else if len(timels[0]) > 0 && timels[0][0] == '-' && timels[0][len(timels[0])-1] == 's' {
-						timemin = time.Now().Add(sD(timels[0]) * time.Second)
+						timemin = time.Now().Add(sdur(timels[0]) * time.Second)
 					} else {
 						timemin = wu.TimeFromIsoTime(timels[0])
 					}
@@ -5028,7 +5071,7 @@ wlb软件交流QQ群:626303483
 				os.RemoveAll(os.Args[i+2])
 				if runtime.GOOS != "windows" {
 					if pae(spa) {
-						cmd := exec.Command("ln", "-s", osps(spa), osps(os.Args[i+2]))
+						cmd := exec.Command("ln", "-s", pastd(spa), pastd(os.Args[i+2]))
 						ot, _ := cmd.Output()
 						pq(s(ot))
 					} else {
@@ -5037,12 +5080,12 @@ wlb软件交流QQ群:626303483
 				} else {
 					if pae(spa) {
 						if fie(spa) {
-							cmd := exec.Command("cmd", "/c", "mklink", osps(os.Args[i+2]), osps(spa))
+							cmd := exec.Command("cmd", "/c", "mklink", pastd(os.Args[i+2]), pastd(spa))
 							cmd.Run()
 							ot, _ := cmd.Output()
 							pq(s(ot))
 						} else {
-							cmd := exec.Command("cmd", "/c", "mklink", "/D", osps(os.Args[i+2]), osps(spa))
+							cmd := exec.Command("cmd", "/c", "mklink", "/D", pastd(os.Args[i+2]), pastd(spa))
 							cmd.Run()
 							ot, _ := cmd.Output()
 							pq(s(ot))
@@ -5081,7 +5124,7 @@ wlb软件交流QQ群:626303483
 					}
 					if runtime.GOOS != "windows" {
 						if pae(spa) {
-							cmd := exec.Command("ln", "-s", osps(spa), osps(tpa))
+							cmd := exec.Command("ln", "-s", pastd(spa), pastd(tpa))
 							ot, _ := cmd.Output()
 							pq(s(ot))
 						} else {
@@ -5090,12 +5133,12 @@ wlb软件交流QQ群:626303483
 					} else {
 						if pae(spa) {
 							if fie(spa) {
-								cmd := exec.Command("cmd", "/c", "mklink", osps(tpa), osps(spa))
+								cmd := exec.Command("cmd", "/c", "mklink", pastd(tpa), pastd(spa))
 								cmd.Run()
 								ot, _ := cmd.Output()
 								pq(s(ot))
 							} else {
-								cmd := exec.Command("cmd", "/c", "mklink", "/D", osps(tpa), osps(spa))
+								cmd := exec.Command("cmd", "/c", "mklink", "/D", pastd(tpa), pastd(spa))
 								cmd.Run()
 								ot, _ := cmd.Output()
 								pq(s(ot))
@@ -5121,7 +5164,7 @@ wlb软件交流QQ群:626303483
 			save := ""
 			paths := []s{}
 			for i = i + 1; i < len(os.Args); i += 1 {
-				if spre(os.Args[i], "save=") {
+				if spref(os.Args[i], "save=") {
 					save = os.Args[i][len("save="):]
 				} else {
 					paths = append(paths, os.Args[i])
@@ -5224,17 +5267,17 @@ wlb软件交流QQ群:626303483
 			getl = "true"
 			showv = true
 			for i = i + 1; i < len(os.Args); i += 1 {
-				if spre(os.Args[i], "ra=") {
+				if spref(os.Args[i], "ra=") {
 					rvpkg = sbo(os.Args[i][3:])
 				} else if os.Args[i] == "forceget" {
 					forceget = true
-				} else if spre(os.Args[i], "findv=") {
+				} else if spref(os.Args[i], "findv=") {
 					getlfindv = os.Args[i][len("findv="):]
-				} else if spre(os.Args[i], "fv=") {
+				} else if spref(os.Args[i], "fv=") {
 					getlfindv = os.Args[i][len("fv="):]
-				} else if spre(os.Args[i], "v=") {
+				} else if spref(os.Args[i], "v=") {
 					getlfindv = os.Args[i][len("v="):]
-				} else if spre(os.Args[i], "showv=") {
+				} else if spref(os.Args[i], "showv=") {
 					showv = sbo(os.Args[i][len("showv="):])
 				} else {
 					if strings.HasPrefix(os.Args[i], "https://") {
@@ -5259,15 +5302,15 @@ wlb软件交流QQ群:626303483
 			getl = "true"
 
 			for i = i + 1; i < len(os.Args); i += 1 {
-				if spre(os.Args[i], "ra=") {
+				if spref(os.Args[i], "ra=") {
 					rvpkg = sbo(os.Args[i][3:])
 				} else if os.Args[i] == "forceget" {
 					forceget = true
-				} else if spre(os.Args[i], "findv=") {
+				} else if spref(os.Args[i], "findv=") {
 					getlfindv = os.Args[i][len("findv="):]
-				} else if spre(os.Args[i], "fv=") {
+				} else if spref(os.Args[i], "fv=") {
 					getlfindv = os.Args[i][len("fv="):]
-				} else if spre(os.Args[i], "v=") {
+				} else if spref(os.Args[i], "v=") {
 					getlfindv = os.Args[i][len("v="):]
 				} else {
 					if strings.HasPrefix(os.Args[i], "https://") {
@@ -5291,19 +5334,19 @@ wlb软件交流QQ群:626303483
 			getv = "true"
 			showv = true
 			for i = i + 1; i < len(os.Args); i += 1 {
-				if spre(os.Args[i], "ra=") {
+				if spref(os.Args[i], "ra=") {
 					rvpkg = sbo(os.Args[i][3:])
 				} else if os.Args[i] == "forceget" {
 					forceget = true
-				} else if spre(os.Args[i], "findv=") {
+				} else if spref(os.Args[i], "findv=") {
 					getlfindv = os.Args[i][len("findv="):]
-				} else if spre(os.Args[i], "fv=") {
+				} else if spref(os.Args[i], "fv=") {
 					getlfindv = os.Args[i][len("fv="):]
-				} else if spre(os.Args[i], "v=") {
+				} else if spref(os.Args[i], "v=") {
 					getlfindv = os.Args[i][len("v="):]
-				} else if spre(os.Args[i], "showv=") {
+				} else if spref(os.Args[i], "showv=") {
 					showv = sbo(os.Args[i][len("showv="):])
-				} else if spre(os.Args[i], "vender=true") || os.Args[i] == "vender" {
+				} else if spref(os.Args[i], "vender=true") || os.Args[i] == "vender" {
 					vendorpath = regexp.MustCompile("^.*?/go/src/github.com/[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+/").FindAllString(dicur(), 1)[0] + "/vendor/"
 				} else {
 					if strings.HasPrefix(os.Args[i], "https://") {
@@ -5318,12 +5361,12 @@ wlb软件交流QQ群:626303483
 		} else if arg == "fix" {
 			fix = "true"
 			for i = i + 1; i < len(os.Args); i += 1 {
-				if spre(os.Args[i], "ra=") {
+				if spref(os.Args[i], "ra=") {
 					rvpkg = sbo(os.Args[i][3:])
 				} else if os.Args[i] == "forceget" {
 					forceget = true
 				} else if strings.HasPrefix(os.Args[i], "fixfromtm=") {
-					fixfromtm = stm(os.Args[i][len("fixfromtm="):])
+					fixfromtm = spt(os.Args[i][len("fixfromtm="):])
 				} else {
 					break
 				}
@@ -5332,7 +5375,7 @@ wlb软件交流QQ群:626303483
 			i = len(os.Args)
 		} else if arg == "fixls" {
 			for i = i + 1; i < len(os.Args); i += 1 {
-				if spre(os.Args[i], "ra=") {
+				if spref(os.Args[i], "ra=") {
 					rvpkg = sbo(os.Args[i][3:])
 				} else if os.Args[i] == "forceget" {
 					forceget = true
@@ -5345,15 +5388,15 @@ wlb软件交流QQ群:626303483
 			return
 		} else if arg == "unzip" {
 			for i = i + 1; i < len(os.Args); i += 1 {
-				if spre(os.Args[i], "ra=") {
+				if spref(os.Args[i], "ra=") {
 					rvpkg = sbo(os.Args[i][3:])
 				} else if os.Args[i] == "forceget" {
 					forceget = true
-				} else if spre(os.Args[i], "findv=") {
+				} else if spref(os.Args[i], "findv=") {
 					getlfindv = os.Args[i][len("findv="):]
-				} else if spre(os.Args[i], "fv=") {
+				} else if spref(os.Args[i], "fv=") {
 					getlfindv = os.Args[i][len("fv="):]
-				} else if spre(os.Args[i], "v=") {
+				} else if spref(os.Args[i], "v=") {
 					getlfindv = os.Args[i][len("v="):]
 				} else {
 					if strings.HasPrefix(os.Args[i], "https://") {
@@ -5662,7 +5705,7 @@ wlb软件交流QQ群:626303483
 					if repcnt%100000 == 0 {
 						fmt.Println("替换找到", repcnt)
 					}
-					rl := zrsms(buf[:maes[len(maes)-1][1]], maes, repwith)
+					rl := zrprxma(buf[:maes[len(maes)-1][1]], maes, repwith)
 					if i+rdn < ed {
 						if rnd3-d(maes[len(maes)-1][1]) < 32*1024*1024 {
 							fw.Write(z(rl[:len(rl)-len(buf[maes[len(maes)-1][1]:])]))
@@ -5744,7 +5787,7 @@ wlb软件交流QQ群:626303483
 					if repcnt%100000 == 0 {
 						fmt.Println("替换找到", repcnt)
 					}
-					rl := zrsms(buf[:maes[len(maes)-1][1]], maes, repwith)
+					rl := zrprxma(buf[:maes[len(maes)-1][1]], maes, repwith)
 					if i+rdn < ed {
 						if rnd3-d(maes[len(maes)-1][1]) < 32*1024*1024 {
 							fw.Write(z(rl[:len(rl)-len(buf[maes[len(maes)-1][1]:])]))
@@ -6028,7 +6071,7 @@ wlb软件交流QQ群:626303483
 				srcpa := dicur()[len(srcrt):]
 				gitdipa := gitdi + srcpa + "/.git/"
 				if die(gitdipa) == false {
-					dimk(gitdi + srcpa)
+					mkdi(gitdi + srcpa)
 					cmd := exec.Command("git", "init", gitdi+srcpa)
 					log.Println("初始化git目录:", gitdi+srcpa)
 					log.Println(cmd.Run())
@@ -6094,33 +6137,31 @@ wlb软件交流QQ群:626303483
 					break
 				}
 			}
-			diall(dicur(), func(path string, isdir, islink bool, di fs.DirEntry) int {
-				if isdir {
-					if die(path + "/.git") {
-						srcpa := path[len(srcrt):]
-						gitdipa := gitdi + srcpa + "/.git/"
-						if die(gitdipa) == false {
-							dimk(gitdi + srcpa)
-						}
-						log.Println("移动git目录", path+"/.git", " 到 ", gitdipa)
-						log.Println(wu.MoveDir(path+"/.git", gitdipa))
-						log.Println("移动.gitignore", path+"/.gitignore", " 到 ", gitdi+srcpa+"/.gitignore")
-						log.Println(wu.MoveFile(path+"/.gitignore", gitdi+srcpa+"/.gitignore"))
-					} else if strings.HasSuffix(path, "/.git/") || strings.HasSuffix(path, "/.git") {
-						path = strr(path, "/\\")
-						path = path[:strings.LastIndexAny(path, "/\\")]
-						srcpa := path[len(srcrt):]
-						gitdipa := gitdi + srcpa + "/.git/"
-						if die(gitdipa) == false {
-							dimk(gitdi + srcpa)
-						}
-						log.Println("移动git目录", path+"/.git", " 到 ", gitdipa)
-						log.Println(wu.MoveDir(path+"/.git", gitdipa))
-						log.Println("移动.gitignore", path+"/.gitignore", " 到 ", gitdi+srcpa+"/.gitignore")
-						log.Println(wu.MoveFile(path+"/.gitignore", gitdi+srcpa+"/.gitignore"))
+			dialldi(dicur(), func(path string, islink bool, di fs.DirEntry) error {
+				if die(path + "/.git") {
+					srcpa := path[len(srcrt):]
+					gitdipa := gitdi + srcpa + "/.git/"
+					if die(gitdipa) == false {
+						mkdi(gitdi + srcpa)
 					}
+					log.Println("移动git目录", path+"/.git", " 到 ", gitdipa)
+					log.Println(wu.MoveDir(path+"/.git", gitdipa))
+					log.Println("移动.gitignore", path+"/.gitignore", " 到 ", gitdi+srcpa+"/.gitignore")
+					log.Println(wu.MoveFile(path+"/.gitignore", gitdi+srcpa+"/.gitignore"))
+				} else if strings.HasSuffix(path, "/.git/") || strings.HasSuffix(path, "/.git") {
+					path = strr(path, "/\\")
+					path = path[:strings.LastIndexAny(path, "/\\")]
+					srcpa := path[len(srcrt):]
+					gitdipa := gitdi + srcpa + "/.git/"
+					if die(gitdipa) == false {
+						mkdi(gitdi + srcpa)
+					}
+					log.Println("移动git目录", path+"/.git", " 到 ", gitdipa)
+					log.Println(wu.MoveDir(path+"/.git", gitdipa))
+					log.Println("移动.gitignore", path+"/.gitignore", " 到 ", gitdi+srcpa+"/.gitignore")
+					log.Println(wu.MoveFile(path+"/.gitignore", gitdi+srcpa+"/.gitignore"))
 				}
-				return 0
+				return nil
 			})
 			// var srcrt, gitdi string
 			// for _, d := range ds {
@@ -6134,7 +6175,7 @@ wlb软件交流QQ群:626303483
 			// 	srcpa := dicur()[len(srcrt):]
 			// 	gitdipa := gitdi + srcpa + "/.git/"
 			// 	if die(gitdipa) == false {
-			// 		dimk(gitdi + srcpa)
+			// 		mkdi(gitdi + srcpa)
 			// 	}
 			// 	log.Println("移动git目录回去")
 			// 	log.Println(os.Rename(dicur()+"/.git", gitdipa))
@@ -6156,33 +6197,31 @@ wlb软件交流QQ群:626303483
 					break
 				}
 			}
-			diall(dicur(), func(path string, isdir, islink bool, di fs.DirEntry) int {
-				if isdir {
-					if die(path + "/.git/") {
-						srcpa := path[len(srcrt1):]
-						gitdipa := gitdi1 + srcpa + "/.git/"
-						if die(gitdipa) == false {
-							dimk(gitdi1 + srcpa)
-						}
-						log.Println("移动git目录", path+"/.git/", " 到 ", gitdipa)
-						log.Println(wu.MoveDir(path+"/.git/", gitdipa))
-						log.Println("移动.gitignore", path+"/.gitignore", " 到 ", gitdi1+srcpa+"/.gitignore")
-						log.Println(wu.MoveFile(path+"/.gitignore", gitdi1+srcpa+"/.gitignore"))
-					} else if strings.HasSuffix(path, "/.git/") || strings.HasSuffix(path, "/.git") {
-						path = strr(path, "/\\")
-						path = path[:strings.LastIndexAny(path, "/\\")]
-						srcpa := path[len(srcrt1):]
-						gitdipa := gitdi1 + srcpa + "/.git/"
-						if die(gitdipa) == false {
-							dimk(gitdi1 + srcpa)
-						}
-						log.Println("移动git目录", path+"/.git/", " 到 ", gitdipa)
-						log.Println(wu.MoveDir(path+"/.git/", gitdipa))
-						log.Println("移动.gitignore", path+"/.gitignore", " 到 ", gitdi1+srcpa+"/.gitignore")
-						log.Println(wu.MoveFile(path+"/.gitignore", gitdi1+srcpa+"/.gitignore"))
+			dialldi(dicur(), func(path string, islink bool, di fs.DirEntry) error {
+				if die(path + "/.git/") {
+					srcpa := path[len(srcrt1):]
+					gitdipa := gitdi1 + srcpa + "/.git/"
+					if die(gitdipa) == false {
+						mkdi(gitdi1 + srcpa)
 					}
+					log.Println("移动git目录", path+"/.git/", " 到 ", gitdipa)
+					log.Println(wu.MoveDir(path+"/.git/", gitdipa))
+					log.Println("移动.gitignore", path+"/.gitignore", " 到 ", gitdi1+srcpa+"/.gitignore")
+					log.Println(wu.MoveFile(path+"/.gitignore", gitdi1+srcpa+"/.gitignore"))
+				} else if strings.HasSuffix(path, "/.git/") || strings.HasSuffix(path, "/.git") {
+					path = strr(path, "/\\")
+					path = path[:strings.LastIndexAny(path, "/\\")]
+					srcpa := path[len(srcrt1):]
+					gitdipa := gitdi1 + srcpa + "/.git/"
+					if die(gitdipa) == false {
+						mkdi(gitdi1 + srcpa)
+					}
+					log.Println("移动git目录", path+"/.git/", " 到 ", gitdipa)
+					log.Println(wu.MoveDir(path+"/.git/", gitdipa))
+					log.Println("移动.gitignore", path+"/.gitignore", " 到 ", gitdi1+srcpa+"/.gitignore")
+					log.Println(wu.MoveFile(path+"/.gitignore", gitdi1+srcpa+"/.gitignore"))
 				}
-				return 0
+				return nil
 			})
 			//再开始git添加提交
 			var srcrt, gitdi, subpa, gitdina string
@@ -6199,7 +6238,7 @@ wlb软件交流QQ群:626303483
 				srcpa := dicur()[len(srcrt):]
 				gitdipa := gitdi + srcpa + "/.git/"
 				if die(gitdipa) == false {
-					dimk(gitdi + srcpa)
+					mkdi(gitdi + srcpa)
 					cmd := exec.Command("git", "init", gitdi+srcpa)
 					log.Println("初始化git目录:", gitdi+srcpa)
 					log.Println(cmd.Run())
@@ -6295,7 +6334,7 @@ wlb软件交流QQ群:626303483
 			for _, li := range ls {
 				size += pasi(s(li))
 			}
-			p("all files size:", hs(size))
+			p("all files size:", sihu(size))
 			return
 		} else if arg == "lr" {
 			find := os.Args[i+1]
@@ -6343,9 +6382,9 @@ wlb软件交流QQ群:626303483
 					for _, rd := range rds {
 						nin, nine := rd.Info()
 						if nine == nil {
-							ls = append(ls, z(hs(nin.Size())+" "+tmf(nin.ModTime())+" "+Is(bnI(rd.IsDir()))+" "+rd.Name()+"\n")...)
+							ls = append(ls, z(sihu(nin.Size())+" "+tiso(nin.ModTime())+" "+Is(bnI(rd.IsDir()))+" "+rd.Name()+"\n")...)
 						} else {
-							ls = append(ls, z(hs(0)+" "+tmf(time.Unix(0, 0))+" "+Is(bnI(rd.IsDir()))+" "+rd.Name()+"\n")...)
+							ls = append(ls, z(sihu(0)+" "+tiso(time.Unix(0, 0))+" "+Is(bnI(rd.IsDir()))+" "+rd.Name()+"\n")...)
 						}
 					}
 					p(s(ls))
@@ -6358,9 +6397,9 @@ wlb软件交流QQ群:626303483
 				for _, pa := range fis {
 					st, ste := os.Stat(pa)
 					if ste == nil {
-						ls = append(ls, z(hs(st.Size())+" "+tmf(st.ModTime())+" "+Is(bnI(st.IsDir()))+" "+pa[len(path):]+"\n")...)
+						ls = append(ls, z(sihu(st.Size())+" "+tiso(st.ModTime())+" "+Is(bnI(st.IsDir()))+" "+pa[len(path):]+"\n")...)
 					} else {
-						ls = append(ls, z(hs(0)+" "+tmf(time.Unix(0, 0))+" "+"-1"+" "+pa[len(path):]+"\n")...)
+						ls = append(ls, z(sihu(0)+" "+tiso(time.Unix(0, 0))+" "+"-1"+" "+pa[len(path):]+"\n")...)
 					}
 				}
 				p(s(ls))
@@ -6422,7 +6461,7 @@ wlb软件交流QQ群:626303483
 			sav := distd(os.Args[i+1])
 			downurlregex := ""
 			wsurls := []s{}
-			if spre(os.Args[i+2], "urlregex=") {
+			if spref(os.Args[i+2], "urlregex=") {
 				downurlregex = os.Args[i+2]
 				fiw(sav+"wu_spidertask.urlregex", z(downurlregex))
 				wsurls = os.Args[i+3:]
@@ -6473,12 +6512,12 @@ wlb软件交流QQ群:626303483
 						urlfn = urlfn[len(urlfn)-256:]
 					}
 					dpr("URL", u, "保存路径:", savedir+s(urlfn))
-					uf = fio(savedir + s(urlfn))
+					uf = openf(savedir + s(urlfn))
 				} else if savename == "stdout" {
 					dpr("URL", u, "保存路径stdout")
 				} else {
 					dpr("URL", u, "保存路径", savedir+savename)
-					uf = fio(savedir + savename)
+					uf = openf(savedir + savename)
 				}
 				outf := func(data z) error {
 					if savename == "stdout" {
@@ -6491,7 +6530,7 @@ wlb软件交流QQ群:626303483
 					return errors.New("output writor error")
 				}
 				speedf := func(bps, pt f) error {
-					p("speed", hs(bps)+"/s", "percent", fround(pt, 2)+"%")
+					p("speed", sihu(bps)+"/s", "percent", fround(pt, 2)+"%")
 					return nil
 				}
 				checkheadf := func(head http.Header) bool {
@@ -6877,23 +6916,23 @@ wlb软件交流QQ群:626303483
 		if fe == nil {
 			lis := strings.Split(string(ctt), "\n")
 			for _, li := range lis {
-				tmf := strings.Split(li, "\t")
-				if len(tmf) > 0 {
-					tarp := tar + tmf[0][len(src):]
-					srcinfo, srce := os.Stat(tmf[0])
+				tiso := strings.Split(li, "\t")
+				if len(tiso) > 0 {
+					tarp := tar + tiso[0][len(src):]
+					srcinfo, srce := os.Stat(tiso[0])
 					tarinfo, tare := os.Stat(tarp)
-					P(tmf[0], tarp)
+					P(tiso[0], tarp)
 					if srce == nil && tare != nil || srce == nil && tare == nil && srcinfo.ModTime().Unix() > tarinfo.ModTime().Unix() && abs[int64](srcinfo.ModTime().Unix()-tarinfo.ModTime().Unix()) > 1 || srce == nil && tare == nil && abs[int64](srcinfo.ModTime().Unix()-tarinfo.ModTime().Unix()) > 1 && overwritenewer || srce == nil && tare == nil && abs[int64](srcinfo.ModTime().Unix()-tarinfo.ModTime().Unix()) <= 1 && srcinfo.Size() != tarinfo.Size() {
 						if tare == nil && modtimeonly {
 							if cnt%100 == 0 {
-								p("modtimeonly", cnt, "from", tmf[0], "to", tarp, srcinfo.ModTime().Format(time.RFC3339))
+								p("modtimeonly", cnt, "from", tiso[0], "to", tarp, srcinfo.ModTime().Format(time.RFC3339))
 							}
 							os.Chtimes(tarp, time.Unix(srcinfo.ModTime().Unix(), 0), time.Unix(srcinfo.ModTime().Unix(), 0))
 						} else {
 							if cnt%100 == 0 {
-								p("backup", cnt, "from", tmf[0], "to", tarp)
+								p("backup", cnt, "from", tiso[0], "to", tarp)
 							}
-							BackupFileWithSha1(tmf[0], tarp, false)
+							BackupFileWithSha1(tiso[0], tarp, false)
 						}
 						cnt += 1
 					}
@@ -6911,22 +6950,22 @@ wlb软件交流QQ群:626303483
 		if fe == nil {
 			lis := strings.Split(string(ctt), "\n")
 			for _, li := range lis {
-				tmf := strings.Split(li, "\t")
-				if len(tmf) > 0 {
-					srcp := src + tmf[0][len(tar):]
+				tiso := strings.Split(li, "\t")
+				if len(tiso) > 0 {
+					srcp := src + tiso[0][len(tar):]
 					srcinfo, srce := os.Stat(srcp)
-					tarinfo, tare := os.Stat(tmf[0])
+					tarinfo, tare := os.Stat(tiso[0])
 					if srce == nil && tare != nil || srce == nil && tare == nil && srcinfo.ModTime().Unix() > tarinfo.ModTime().Unix() && abs[int64](srcinfo.ModTime().Unix()-tarinfo.ModTime().Unix()) > 1 || srce == nil && tare == nil && abs[int64](srcinfo.ModTime().Unix()-tarinfo.ModTime().Unix()) > 1 && overwritenewer || srce == nil && tare == nil && abs[int64](srcinfo.ModTime().Unix()-tarinfo.ModTime().Unix()) <= 1 && srcinfo.Size() != tarinfo.Size() {
 						if tare == nil && modtimeonly {
 							if cnt%100 == 0 {
-								p("modtimeonly", cnt, "from", srcp, "to", tmf[0], srcinfo.ModTime().Format(time.RFC3339), time.Unix(srcinfo.ModTime().Unix(), 0).Format(time.RFC3339), tarinfo.ModTime().Format(time.RFC3339), time.Unix(tarinfo.ModTime().Unix(), 0).Format(time.RFC3339))
+								p("modtimeonly", cnt, "from", srcp, "to", tiso[0], srcinfo.ModTime().Format(time.RFC3339), time.Unix(srcinfo.ModTime().Unix(), 0).Format(time.RFC3339), tarinfo.ModTime().Format(time.RFC3339), time.Unix(tarinfo.ModTime().Unix(), 0).Format(time.RFC3339))
 							}
-							os.Chtimes(tmf[0], time.Unix(srcinfo.ModTime().Unix(), 0), time.Unix(srcinfo.ModTime().Unix(), 0))
+							os.Chtimes(tiso[0], time.Unix(srcinfo.ModTime().Unix(), 0), time.Unix(srcinfo.ModTime().Unix(), 0))
 						} else {
 							if cnt%100 == 0 {
-								p("backup", cnt, "from", srcp, "to", tmf[0])
+								p("backup", cnt, "from", srcp, "to", tiso[0])
 							}
-							BackupFileWithSha1(srcp, tmf[0], false)
+							BackupFileWithSha1(srcp, tiso[0], false)
 						}
 						cnt += 1
 					}
@@ -6950,9 +6989,9 @@ wlb软件交流QQ群:626303483
 				if li == "" {
 					continue
 				}
-				tmf := strings.Split(li, "\t")
-				if len(tmf) > 0 {
-					if strings.IndexAny(tmf[0], "*?|\"><") == -1 {
+				tiso := strings.Split(li, "\t")
+				if len(tiso) > 0 {
+					if strings.IndexAny(tiso[0], "*?|\"><") == -1 {
 						if strings.HasSuffix(li, "/") {
 							LP("remove dir", li)
 							fmt.Println("remove dir", li)
@@ -6964,13 +7003,13 @@ wlb软件交流QQ群:626303483
 								cnt += 1
 							}
 						} else {
-							fmt.Println("remove file", tmf[0])
-							L("remove file", tmf[0])
+							fmt.Println("remove file", tiso[0])
+							L("remove file", tiso[0])
 							if time.Now().Unix()-st.Unix() >= 8 {
 								st = time.Now()
-								fmt.Println("remove file", tmf[0])
+								fmt.Println("remove file", tiso[0])
 							}
-							rde := os.Remove(tmf[0])
+							rde := os.Remove(tiso[0])
 							if rde != nil {
 								fmt.Println("remove file error", rde, li)
 								fmt.Println("remove file error", rde, li)
@@ -7141,11 +7180,11 @@ wlb软件交流QQ群:626303483
 		ffs := []string{}
 		wu.SearchDir(searchdir, searchdir, "", timemin, timemax, sizemin, sizemax, &rt, &cnt, &cntfound, pathregexre, pathexclre, namere, contentregexre, &ffs, nil, nil, ff, fd, 0, deep, false)
 		for _, f := range ffs {
-			f2 := zrra(z(f), repath, repath_repw, -1)
+			f2 := zrprxexp(z(f), repath, repath_repw, -1)
 			pq("rename:", f, "to", s(f2), "rep_expr", repath_repw)
 			if s(f2) != repath_repw {
 				if fie(s(f2)) {
-					f2s := fidr(s(f2), "_"+ds(now().UnixNano())+".")
+					f2s := firpdot(s(f2), "_"+ds(now().UnixNano())+".")
 					wu.MoveFile(f, s(f2s))
 				} else {
 					wu.MoveFile(f, s(f2))
@@ -7204,9 +7243,9 @@ wlb软件交流QQ群:626303483
 		for _, f := range ffs {
 			fdi := fidi(f)
 			fna := fina(f)
-			fnp := fdi + srra(fna, ren_find, ren_repw, -1)
+			fnp := fdi + srprxexp(fna, ren_find, ren_repw, -1)
 			if fie(s(fnp)) {
-				f2s := fidr(s(fnp), "_"+ds(now().UnixNano())+".")
+				f2s := firpdot(s(fnp), "_"+ds(now().UnixNano())+".")
 				fmt.Println("rename from", f, "to", f2s)
 				wu.MoveFile(f, s(f2s))
 			} else {
@@ -7273,7 +7312,7 @@ wlb软件交流QQ群:626303483
 			fna := fina(f)
 			fnpa := fdi + fnrepts_findre.ReplaceAllString(fna, fnrepts_repw)
 			if fie(s(fnpa)) {
-				f2s := fidr(s(fnpa), "_"+ds(now().UnixNano())+".")
+				f2s := firpdot(s(fnpa), "_"+ds(now().UnixNano())+".")
 				fmt.Println("rename from", f, "to", f2s, "primer path", fnpa)
 				wu.MoveFile(f, s(f2s))
 			} else {
@@ -7343,7 +7382,7 @@ wlb软件交流QQ群:626303483
 				fnum := 1
 				var f2s s
 				for {
-					f2s = fidr(s(fnpa), "_"+Is(fnum)+".")
+					f2s = firpdot(s(fnpa), "_"+Is(fnum)+".")
 					if !fie(s(f2s)) {
 						break
 					} else {
@@ -7408,7 +7447,7 @@ wlb软件交流QQ群:626303483
 			p(f)
 			ctt, ctte := ioutil.ReadFile(f)
 			if ctte == nil {
-				ctt2 := zrra(ctt, rcfind, rcrep, -1)
+				ctt2 := zrprxexp(ctt, rcfind, rcrep, -1)
 				ioutil.WriteFile(f, ctt2, 0666)
 			}
 		}
@@ -7480,7 +7519,7 @@ wlb软件交流QQ群:626303483
 		return
 	}
 
-	if cleantarget == false && cttcmp == false && (searchdir != "" || pathregex != "" || nameregex != "" || contentregex != "" || timemin.Equal(tmzero()) == false || timemax.Unix() != math.MaxInt64/2 || sizemin != 0 || sizemax != math.MaxInt64 || deep != math.MaxInt64) {
+	if cleantarget == false && cttcmp == false && (searchdir != "" || pathregex != "" || nameregex != "" || contentregex != "" || timemin.Equal(tzero()) == false || timemax.Unix() != math.MaxInt64/2 || sizemin != 0 || sizemax != math.MaxInt64 || deep != math.MaxInt64) {
 		if searchdir == "" {
 			searchdir = wu.CurDir()
 		}
@@ -7540,7 +7579,7 @@ wlb软件交流QQ群:626303483
 				fsmodtm[p] = fmot
 			}, fssize, 0, len(fssize)-1)
 			for i, f := range ffs {
-				p(f + "\t" + hs(fssize[i]) + "\t" + tif(fsmodtm[i]))
+				p(f + "\t" + sihu(fssize[i]) + "\t" + secisosec(fsmodtm[i]))
 			}
 		} else if sortp == 2 {
 			var fpat s
@@ -7556,7 +7595,7 @@ wlb软件交流QQ群:626303483
 				fssize[p] = fsiz
 			}, fsmodtm, 0, len(fsmodtm)-1)
 			for i, f := range ffs {
-				p(f + "\t" + hs(fssize[i]) + "\t" + tif(fsmodtm[i]))
+				p(f + "\t" + sihu(fssize[i]) + "\t" + secisosec(fsmodtm[i]))
 			}
 		} else if sortp == 3 {
 			var fmot d
@@ -7572,7 +7611,7 @@ wlb软件交流QQ群:626303483
 				fssize[p] = fsiz
 			}, ffs, 0, len(ffs)-1)
 			for i, f := range ffs {
-				p(f + "\t" + hs(fssize[i]) + "\t" + tif(fsmodtm[i]))
+				p(f + "\t" + sihu(fssize[i]) + "\t" + secisosec(fsmodtm[i]))
 			}
 		}
 
@@ -7627,9 +7666,9 @@ wlb软件交流QQ群:626303483
 			}
 			ls := strings.Split(string(decrypted), "\n")
 			for _, li := range ls {
-				tmf := strings.Split(li, "\t")
-				if len(tmf) == 2 {
-					deam[tmf[0]] = tmf[1]
+				tiso := strings.Split(li, "\t")
+				if len(tiso) == 2 {
+					deam[tiso[0]] = tiso[1]
 				}
 			}
 		}
@@ -7724,9 +7763,9 @@ wlb软件交流QQ群:626303483
 			}
 			ls := strings.Split(string(decrypted), "\n")
 			for _, li := range ls {
-				tmf := strings.Split(li, "\t")
-				if len(tmf) == 2 {
-					deam[tmf[0]] = tmf[1]
+				tiso := strings.Split(li, "\t")
+				if len(tiso) == 2 {
+					deam[tiso[0]] = tiso[1]
 				}
 			}
 		}
@@ -7833,9 +7872,9 @@ wlb软件交流QQ群:626303483
 			}
 			ls := strings.Split(string(decrypted), "\n")
 			for _, li := range ls {
-				tmf := strings.Split(li, "\t")
-				if len(tmf) == 2 {
-					if strings.HasPrefix(tmf[0], extractprefix) {
+				tiso := strings.Split(li, "\t")
+				if len(tiso) == 2 {
+					if strings.HasPrefix(tiso[0], extractprefix) {
 						prexs = append(prexs, li[len(extractprefix):])
 					}
 				}
@@ -7970,10 +8009,10 @@ wlb软件交流QQ群:626303483
 		}
 		ls := strings.Split(string(decrypted), "\n")
 		for _, li := range ls {
-			tmf := strings.Split(li, "\t")
-			if len(tmf) == 2 {
-				tmf[0] = tmf[0][len(src):]
-				srcam[tmf[0]] = tmf[1]
+			tiso := strings.Split(li, "\t")
+			if len(tiso) == 2 {
+				tiso[0] = tiso[0][len(src):]
+				srcam[tiso[0]] = tiso[1]
 			}
 		}
 	}
@@ -8001,10 +8040,10 @@ wlb软件交流QQ群:626303483
 		}
 		ls := strings.Split(string(decrypted), "\n")
 		for _, li := range ls {
-			tmf := strings.Split(li, "\t")
-			if len(tmf) == 2 {
-				tmf[0] = tmf[0][len(src):]
-				taram[tmf[0]] = tmf[1]
+			tiso := strings.Split(li, "\t")
+			if len(tiso) == 2 {
+				tiso[0] = tiso[0][len(src):]
+				taram[tiso[0]] = tiso[1]
 			}
 		}
 	}
@@ -8280,15 +8319,15 @@ func xuetutu2mdxsub(dir string, mdxsrcf *os.File, m map[string]string, m2 map[st
 									} else if len(ma4) > 0 {
 										jj := s(ztrs(ctt[ma4[0][2]:ma4[0][3]]))
 										jj = sr(jj, `<div class="soft_con_neirong">`, "")
-										jj = srr(jj, "[ \t]{2,}", " ")
+										jj = srprxa(jj, "[ \t]{2,}", " ")
 										mdxsrcf.Write(z(jj))
 									} else if len(ma5) > 0 {
 										jj := s(ztrs(ctt[ma5[0][2]:ma5[0][3]]))
-										jj = srr(jj, "([ \t]*\n[ \t]*){2,}", "\n")
+										jj = srprxa(jj, "([ \t]*\n[ \t]*){2,}", "\n")
 										mdxsrcf.Write(z(jj))
 									} else if len(ma6) > 0 {
 										jj := s(ztrs(ctt[ma6[0][2]:ma6[0][3]]))
-										jj = srr(jj, "([ \t]*\n[ \t]*){2,}", "\n")
+										jj = srprxa(jj, "([ \t]*\n[ \t]*){2,}", "\n")
 										mdxsrcf.Write(z(jj))
 									}
 									mdxsrcf.Write(z{'\r', '\n', '<', '/', '>', '\r', '\n'})
@@ -8518,7 +8557,7 @@ func xuetutu_dirname_to_url_prefix(dirname string) string {
 	case "行业标准-邮政标准":
 		return "http://www.bzfxw.com/soft/sort055/yz/"
 	case "行业标准-海关行业标准":
-		return "http://www.bzfxw.com/soft/sort055/hs/"
+		return "http://www.bzfxw.com/soft/sort055/sihu/"
 	case "行业标准-新闻出版行业标准":
 		return "http://www.bzfxw.com/soft/sort055/cy/"
 	case "行业标准-其他标准":
@@ -8589,7 +8628,7 @@ func filesha1cmp(file1, file2 string) string {
 	result := "1在2中没有:\n" + strings.Join(notin2, "\n") + "\n"
 	result += "2在1中没有:\n" + strings.Join(notin1, "\n") + "\n"
 	result += "内容不一样:\n" + strings.Join(cttnotsame, "\n") + "\n"
-	savename := "sha1files_compare_reuslt_" + nowfilename() + ".txt"
+	savename := "sha1files_compare_reuslt_" + nowfnt() + ".txt"
 	dpr("保存到文件:", savename)
 	ff, _ := os.OpenFile(savename, os.O_CREATE|os.O_TRUNC, 0666)
 	ff.Write(z(result))
@@ -8645,7 +8684,7 @@ func dircmp(dir1, dir2 string) string {
 	result := "1在2中没有:\n" + strings.Join(notin2, "\n") + "\n"
 	result += "2在1中没有:\n" + strings.Join(notin1, "\n") + "\n"
 	result += "内容不一样:\n" + strings.Join(cttnotsame, "\n") + "\n"
-	savename := "sha1files_compare_reuslt_" + nowfilename() + ".txt"
+	savename := "sha1files_compare_reuslt_" + nowfnt() + ".txt"
 	dpr("保存到文件:", savename)
 	ff, _ := os.OpenFile(savename, os.O_CREATE|os.O_TRUNC, 0666)
 	ff.Write(z(result))

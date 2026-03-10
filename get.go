@@ -75,7 +75,7 @@ func checkpkgneedupdate(pkgpath, pkg string) bool {
 	//https://api.github.com/repos/tinode/jsonco
 	//"updated_at": "2020-08-08T01:23:56Z",
 	pkgsub := pkg[strings.Index(pkg, "/")+1:]
-	if spre(pkg, "github.com") && cnt(pkgsub, "/") >= 2 {
+	if spref(pkg, "github.com") && cnt(pkgsub, "/") >= 2 {
 		pkgsub = regexp.MustCompile("(.*?/.*?)/.*").FindStringSubmatch(pkgsub)[1]
 	}
 	recheckupcnt := 0
@@ -99,7 +99,7 @@ recheckup:
 		fmt.Println(pkg, "update at:", wu.ISOTime(t1), cttstr, "max file mod time:", wu.ISOTime(t2))
 		pq("pkg update", pkg, "max file time", t2, "last ver time", t1)
 		if t1.After(t2) {
-			if pamtm(pkgpath).After(t1) {
+			if pamt(pkgpath).After(t1) {
 				return false
 			} else {
 				fmt.Println("need update package:", pkg)
@@ -122,11 +122,12 @@ recheckup:
 				pkgname := pkgpath[strings.LastIndex(pkgpath, "/")+1:]
 				pzr := regexp.MustCompile(".*/" + pkgname + "[^/\\\\]*[.]zip$")
 				ret := false
-				diall(pkgpath, func(pa s, isd, isl bool, di fs.DirEntry) int {
+				diallfi(pkgpath, func(pa s, isl bool, di fs.DirEntry) error {
 					if pzr.MatchString(pa) {
 						ret = true
+						return e("found")
 					}
-					return 0
+					return nil
 				})
 				return ret
 			}
@@ -185,11 +186,11 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 		ln = sr(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
 		lnstr = sr(lnstr, "\\", "/")
-		if spre(lnstr, "https://") {
+		if spref(lnstr, "https://") {
 			lnstr = lnstr[si(lnstr, "//")+2:]
 		}
 		realpkgpath := ""
-		if spre(lnstr, "github.com") {
+		if spref(lnstr, "github.com") {
 			if cnt(lnstr, "/") >= 3 {
 				lnstr = regexp.MustCompile("(.*?/.*?/.*?)/.*").FindStringSubmatch(lnstr)[1]
 			}
@@ -202,7 +203,7 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 					if len(ctt) < 512 {
 						dpr("ctt:", s(ctt))
 					}
-					lis := re("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
+					lis := rx("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
 					pq("regex match", len(lis), "lis", lis)
 					fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\n"))
 					for _, li := range lis {
@@ -412,7 +413,7 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 							if reservpkg == false {
 								os.Remove(gopath + pkgpath + "/" + pkgname + ".zip")
 							} else {
-								npa := gopath + pkgpath + "/" + pkgname + nowfilename() + ".zip"
+								npa := gopath + pkgpath + "/" + pkgname + nowfnt() + ".zip"
 								pad := wu.GetPathParent(npa)
 								pad = wu.GetPathParent(pad)
 								pan := wu.GetPathFileName(npa)
@@ -488,11 +489,11 @@ func pgkdown(lns []string) {
 		ln = sr(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
 		lnstr = sr(lnstr, "\\", "/")
-		if spre(lnstr, "https://") {
+		if spref(lnstr, "https://") {
 			lnstr = lnstr[si(lnstr, "//")+2:]
 		}
 		realpkgpath := ""
-		if spre(lnstr, "github.com") {
+		if spref(lnstr, "github.com") {
 			if cnt(lnstr, "/") >= 3 {
 				lnstr = regexp.MustCompile("(.*?/.*?/.*?)/.*").FindStringSubmatch(lnstr)[1]
 			}
@@ -502,7 +503,7 @@ func pgkdown(lns []string) {
 				if strings.HasPrefix(lnstr, "github.com") == false {
 					ctt := urlctt("https://pkg.go.dev/" + lnstr)
 					pq("query url", "https://pkg.go.dev/"+lnstr, "ctt", len(ctt))
-					lis := re("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
+					lis := rx("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
 					pq("regex match", len(lis))
 					fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\n"))
 					for _, li := range lis {
@@ -560,32 +561,32 @@ func pgkdown(lns []string) {
 
 				retryget:
 					fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/master")
-					_, _, httpcode, redi := wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/master", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfilename()+".zip", 30*time.Second, 10800*time.Second, "")
+					_, _, httpcode, redi := wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/master", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfnt()+".zip", 30*time.Second, 10800*time.Second, "")
 					dpr("redi:", redi, "httpcode:", httpcode)
 					if httpcode != 200 {
 						time.Sleep(D2s)
 						fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/refs/heads/main")
-						_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/refs/heads/main", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfilename()+".zip", 30*time.Second, 10800*time.Second, "")
+						_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/refs/heads/main", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfnt()+".zip", 30*time.Second, 10800*time.Second, "")
 						dpr("redi:", redi, "httpcode:", httpcode)
 						if httpcode != 200 {
 							time.Sleep(D2s)
 							fmt.Println("download:" + "https://codeload." + pkgpath + "/zip/refs/heads/master")
-							_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/refs/heads/master", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfilename()+".zip", 30*time.Second, 10800*time.Second, "")
+							_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/zip/refs/heads/master", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfnt()+".zip", 30*time.Second, 10800*time.Second, "")
 							dpr("redi:", redi, "httpcode:", httpcode)
 							if httpcode != 200 {
 								time.Sleep(D2s)
 								fmt.Println("download:" + "https://codeload." + pkgpath + "/tar.gz/refs/heads/master")
-								_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/targz/tags/heads/master", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfilename()+".zip", 30*time.Second, 10800*time.Second, "")
+								_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/targz/tags/heads/master", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfnt()+".zip", 30*time.Second, 10800*time.Second, "")
 								dpr("redi:", redi, "httpcode:", httpcode)
 								if httpcode != 200 {
 									time.Sleep(D2s)
 									fmt.Println("download:" + "https://codeload." + pkgpath + "/tar.gz/refs/heads/main")
-									_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/tar.gz/refs/heads/main", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfilename()+".zip", 30*time.Second, 10800*time.Second, "")
+									_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/tar.gz/refs/heads/main", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfnt()+".zip", 30*time.Second, 10800*time.Second, "")
 									dpr("redi:", redi, "httpcode:", httpcode)
 									if httpcode != 200 {
 										time.Sleep(D2s)
 										fmt.Println("download:" + "https://codeload." + pkgpath + "/tar.gz/refs/heads/develop")
-										_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/tar.gz/refs/heads/develop", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfilename()+".zip", 30*time.Second, 10800*time.Second, "")
+										_, _, httpcode, redi = wu.UrlGetToFile("https://codeload."+pkgpath+"/tar.gz/refs/heads/develop", nil, false, []string{"User-Agent", uagent}, nil, pkgname+"-"+nowfnt()+".zip", 30*time.Second, 10800*time.Second, "")
 										dpr("redi:", redi, "httpcode:", httpcode)
 									}
 								}
@@ -630,12 +631,12 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 	for _, ln := range lns {
 		ln = sr(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
-		if spre(lnstr, "https://") {
+		if spref(lnstr, "https://") {
 			lnstr = lnstr[si(lnstr, "//")+2:]
 		}
 		realpkgpath := ""
 		//pq("lni", lni, "lns", len(lns), cnt(lnstr, "/"), lnstr)
-		if spre(lnstr, "github.com") {
+		if spref(lnstr, "github.com") {
 			if cnt(lnstr, "/") >= 3 {
 				lnstr, findversion = githubuvget(lnstr)
 			}
@@ -645,7 +646,7 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 				if strings.HasPrefix(lnstr, "github.com") == false {
 					ctt := urlctt("https://pkg.go.dev/" + lnstr)
 					pq("query url", "https://pkg.go.dev/"+lnstr, "ctt", len(ctt))
-					lis := re("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
+					lis := rx("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
 					pq("regex match", len(lis))
 					fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\n"))
 					for _, li := range lis {
@@ -782,7 +783,7 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 								}
 								if findversion != "" {
 									for _, ve := range vmas {
-										if spre(ve[1], findversion) {
+										if spref(ve[1], findversion) {
 											ver = ve[1]
 											break
 										}
@@ -896,7 +897,7 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 							if reservpkg == false {
 								os.Remove(gopath + pkgpath + "/" + findversion + "/" + finastd(pkgname+ver) + ".zip")
 							} else {
-								npa := gopath + pkgpath + "/" + findversion + "/" + finastd(pkgname+nowfilename()+ver) + ".zip"
+								npa := gopath + pkgpath + "/" + findversion + "/" + finastd(pkgname+nowfnt()+ver) + ".zip"
 								pad := wu.GetPathParent(npa)
 								pad = wu.GetPathParent(pad)
 								pan := wu.GetPathFileName(npa)
@@ -967,12 +968,12 @@ func pgklsv(lns []string, reservpkg, forcereget bool, findversion s) {
 	for _, ln := range lns {
 		ln = sr(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
-		if spre(lnstr, "https://") {
+		if spref(lnstr, "https://") {
 			lnstr = lnstr[si(lnstr, "//")+2:]
 		}
 
 		pq(cnt(lnstr, "/"), lnstr)
-		if spre(lnstr, "github.com") {
+		if spref(lnstr, "github.com") {
 			if cnt(lnstr, "/") >= 3 {
 				lnstr, findversion = githubuvget(lnstr)
 			}
@@ -1090,7 +1091,7 @@ func githubpkgunzip(pkgs []s) {
 	for _, ln := range pkgs {
 		ln = sr(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
-		if spre(lnstr, "https://") {
+		if spref(lnstr, "https://") {
 			lnstr = lnstr[si(lnstr, "//")+2:]
 		}
 
@@ -1101,7 +1102,7 @@ func githubpkgunzip(pkgs []s) {
 			findversion = mas[1]
 		}
 
-		if spre(lnstr, "github.com") {
+		if spref(lnstr, "github.com") {
 			if cnt(lnstr, "/") >= 3 {
 				lnstr = othergituv(lnstr)
 			}
@@ -1167,7 +1168,7 @@ func githubpkgunzip(pkgs []s) {
 						if reservpkg == false {
 							os.Remove(gopath + pkgpath + "/" + findversion + "/" + finastd(pkgname+ver) + ".zip")
 						} else {
-							npa := gopath + pkgpath + "/" + findversion + "/" + finastd(pkgname+nowfilename()+ver) + ".zip"
+							npa := gopath + pkgpath + "/" + findversion + "/" + finastd(pkgname+nowfnt()+ver) + ".zip"
 							pad := wu.GetPathParent(npa)
 							pad = wu.GetPathParent(pad)
 							pan := wu.GetPathFileName(npa)
@@ -1187,11 +1188,11 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 	for _, ln := range lns {
 		ln = sr(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
-		if spre(lnstr, "https://") {
+		if spref(lnstr, "https://") {
 			lnstr = lnstr[si(lnstr, "//")+2:]
 		}
 		verpkgpa := ""
-		if spre(lnstr, "github.com") && cnt(lnstr, "/") >= 3 {
+		if spref(lnstr, "github.com") && cnt(lnstr, "/") >= 3 {
 			if regexp.MustCompile("(.*?/.*?/.*?)/v[0-9].*").MatchString(lnstr) {
 				verpkgpa = lnstr
 			}
@@ -1230,7 +1231,7 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 				dpr("need pkgs", strls)
 				if len(strls) > 0 {
 					for _, deppkg := range strls {
-						if spre(deppkg, "github.com") && cnt(deppkg, "/") >= 3 {
+						if spref(deppkg, "github.com") && cnt(deppkg, "/") >= 3 {
 							deppkg = regexp.MustCompile("(.*?/.*?/.*?)/.*").FindStringSubmatch(lnstr)[1]
 						}
 						if die(pkgpath + "/vender/" + deppkg) {
@@ -1406,7 +1407,7 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 									if reservpkg == false {
 										os.Remove(gopath + pkgpath + "/vendor/" + vpkgpath + "/" + pkgname + ver + ".zip")
 									} else {
-										npa := gopath + pkgpath + "/vendor/" + vpkgpath + "/" + pkgname + nowfilename() + ver + ".zip"
+										npa := gopath + pkgpath + "/vendor/" + vpkgpath + "/" + pkgname + nowfnt() + ver + ".zip"
 										pad := wu.GetPathParent(npa)
 										pad = wu.GetPathParent(pad)
 										pan := wu.GetPathFileName(npa)
@@ -1556,7 +1557,7 @@ func GoLibDirFindNeedDir(dir string, existsDirMap, notexistsDirMap map[string][]
 		maes := regexp.MustCompile("import\\s+\"(.*?)\"").FindStringSubmatch(string(ctt))
 		if len(maes) >= 2 {
 			mastr := strings.Trim(maes[1], " \r\n\t")
-			if spre(mastr, "github.com") && cnt(mastr, "/") >= 3 {
+			if spref(mastr, "github.com") && cnt(mastr, "/") >= 3 {
 				mastr = githubuv(mastr)
 			} else if cnt(mastr, "/") >= 3 {
 				mastr = othergituv(mastr)
@@ -1593,7 +1594,7 @@ func GoLibDirFindNeedDir(dir string, existsDirMap, notexistsDirMap map[string][]
 					continue
 				}
 				mastr := malis[j]
-				if spre(mastr, "github.com") && cnt(mastr, "/") >= 3 {
+				if spref(mastr, "github.com") && cnt(mastr, "/") >= 3 {
 					mastr = githubuv(mastr)
 				} else if cnt(mastr, "/") >= 3 {
 					mastr = othergituv(mastr)
@@ -1615,7 +1616,7 @@ func GoLibDirFindNeedDir(dir string, existsDirMap, notexistsDirMap map[string][]
 	maes := regexp.MustCompile("require\\s+([^\r\n\t]+)").FindStringSubmatch(string(ctt2))
 	if len(maes) >= 2 {
 		mastr := strings.Trim(maes[1], " \r\n\ta-zA-Z0-9")
-		if spre(mastr, "github.com") && cnt(mastr, "/") >= 3 {
+		if spref(mastr, "github.com") && cnt(mastr, "/") >= 3 {
 			mastr = githubuv(mastr)
 		} else if cnt(mastr, "/") >= 3 {
 			mastr = othergituv(mastr)
@@ -1648,7 +1649,7 @@ func GoLibDirFindNeedDir(dir string, existsDirMap, notexistsDirMap map[string][]
 				continue
 			}
 			mastr := malis[j]
-			if spre(mastr, "github.com") && cnt(mastr, "/") >= 3 {
+			if spref(mastr, "github.com") && cnt(mastr, "/") >= 3 {
 				mastr = githubuv(mastr)
 			} else if cnt(mastr, "/") >= 3 {
 				mastr = othergituv(mastr)
