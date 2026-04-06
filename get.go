@@ -79,7 +79,7 @@ func checkpkgneedupdate(pkgpath, pkg string) bool {
 		pkgsub = regexp.MustCompile("(.*?/.*?)/.*").FindStringSubmatch(pkgsub)[1]
 	}
 	recheckupcnt := 0
-	pq("checkpkgneedupdate", checkpkgneedupdate, "pkgpath", pkgpath)
+	dpr("checkpkgneedupdate", checkpkgneedupdate, "pkgpath", pkgpath)
 recheckup:
 	ctt, _, _, httpcode, _ := wu.UrlGet("https://api.github.com/repos/"+pkgsub, nil, false, nil, nil, 30*time.Second, 10800*time.Second, nil, "", "")
 	fmt.Println(pkg, "check update api url", httpcode, "https://api.github.com/repos/"+pkgsub)
@@ -97,7 +97,7 @@ recheckup:
 		wu.GetDirMaxModTimeExcl(pkgpath, pkgpath, &t2, regexp.MustCompile("^v[0-9]+$|.*[.]zip$|.*[.]tar.gz$|.*[.]exe$|^[a-zA-Z0-9_\\-]+$"))
 		//P("github mod time", t1, "local mod time", t2)
 		fmt.Println(pkg, "update at:", wu.ISOTime(t1), cttstr, "max file mod time:", wu.ISOTime(t2))
-		pq("pkg update", pkg, "max file time", t2, "last ver time", t1)
+		dpr("pkg update", pkg, "max file time", t2, "last ver time", t1)
 		if t1.After(t2) {
 			if pamt(pkgpath).After(t1) {
 				return false
@@ -196,15 +196,15 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 			}
 		} else {
 			if len(lnstr) > 0 && isa(lnstr[0]) {
-				pq("convert pkg", lnstr, strings.HasPrefix(lnstr, "github.com"), " to github")
+				dpr("convert pkg", lnstr, strings.HasPrefix(lnstr, "github.com"), " to github")
 				if strings.HasPrefix(lnstr, "github.com") == false {
 					ctt := urlctt("https://pkg.go.dev/" + lnstr)
-					pq("query url", "https://pkg.go.dev/"+lnstr, "ctt", len(ctt))
+					dpr("query url", "https://pkg.go.dev/"+lnstr, "ctt", len(ctt))
 					if len(ctt) < 512 {
 						dpr("ctt:", s(ctt))
 					}
 					lis := rx("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
-					pq("regex match", len(lis), "lis", lis)
+					dpr("regex match", len(lis), "lis", lis)
 					fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\n"))
 					for _, li := range lis {
 						li[3] = strs(li[3])
@@ -234,7 +234,7 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 				pkgpath = lnstr[0:i3]
 			}
 			if si(pkgpath, "..") != -1 || si(pkgpath, "/") == -1 {
-				pq("error path", pkgpath)
+				dpr("error path", pkgpath)
 				continue
 			}
 			if strings.HasPrefix(pkgpath, "github.com/") {
@@ -328,7 +328,7 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 							if si(s(szrb[:n]), "Errors") != -1 {
 								haveerr = true
 							}
-							p(s(szrb[:n]))
+							dpr(s(szrb[:n]))
 						}
 						cmd.Wait()
 						if haveerr == true {
@@ -385,7 +385,7 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 											if si(s(szrb[:n]), "Errors") != -1 {
 												haveerr = true
 											}
-											p(s(szrb[:n]))
+											dpr(s(szrb[:n]))
 										}
 										cmd.Wait()
 										if haveerr == true {
@@ -425,30 +425,30 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 							spa := paa(gopath + pkgpath)
 							if tpa != spa {
 								os.MkdirAll(padi(tpa), 0666)
-								pq("make link", "source", spa, "target", paa(gopath+realpkgpath))
+								dpr("make link", "source", spa, "target", paa(gopath+realpkgpath))
 								os.RemoveAll(tpa)
 								if pae(spa) {
 									if runtime.GOOS != "windows" {
 										cmd := exec.Command("ln", "-s", spa, tpa)
 										cmd.Run()
 										ot, _ := cmd.Output()
-										pq(s(ot))
+										dpr(s(ot))
 									} else {
 										if fie(realpkgpath) {
 											cmd := exec.Command("cmd", "/c", "mklink", tpa, spa)
 											cmd.Run()
 											ot, _ := cmd.Output()
-											pq(s(ot))
+											dpr(s(ot))
 										} else {
 											cmd := exec.Command("cmd", "/c", "mklink", "/D", tpa, spa)
 											cmd.Run()
 											ot, _ := cmd.Output()
-											pq(s(ot))
+											dpr(s(ot))
 										}
 										//wu.MakeWindowsLnk(realpkgpath, pkgpath)
 									}
 								} else {
-									pq("source not exist path", spa)
+									dpr("source not exist path", spa)
 								}
 							}
 						}
@@ -499,12 +499,12 @@ func pgkdown(lns []string) {
 			}
 		} else {
 			if len(lnstr) > 0 && isa(lnstr[0]) {
-				pq("convert pkg", lnstr, " to github")
+				dpr("convert pkg", lnstr, " to github")
 				if strings.HasPrefix(lnstr, "github.com") == false {
 					ctt := urlctt("https://pkg.go.dev/" + lnstr)
-					pq("query url", "https://pkg.go.dev/"+lnstr, "ctt", len(ctt))
+					dpr("query url", "https://pkg.go.dev/"+lnstr, "ctt", len(ctt))
 					lis := rx("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
-					pq("regex match", len(lis))
+					dpr("regex match", len(lis))
 					fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\n"))
 					for _, li := range lis {
 						li[3] = strs(li[3])
@@ -534,7 +534,7 @@ func pgkdown(lns []string) {
 				pkgpath = lnstr[0:i3]
 			}
 			if si(pkgpath, "..") != -1 || si(pkgpath, "/") == -1 {
-				pq("error path", pkgpath)
+				dpr("error path", pkgpath)
 				continue
 			}
 			if strings.HasPrefix(pkgpath, "github.com/") {
@@ -594,7 +594,7 @@ func pgkdown(lns []string) {
 						}
 					}
 					if httpcode == 200 {
-						pq("下载成功")
+						dpr("下载成功")
 					} else if downtrycnt < 3 {
 						downtrycnt += 1
 						time.Sleep(15 * time.Second)
@@ -635,19 +635,19 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 			lnstr = lnstr[si(lnstr, "//")+2:]
 		}
 		realpkgpath := ""
-		//pq("lni", lni, "lns", len(lns), cnt(lnstr, "/"), lnstr)
+		//dpr("lni", lni, "lns", len(lns), cnt(lnstr, "/"), lnstr)
 		if spref(lnstr, "github.com") {
 			if cnt(lnstr, "/") >= 3 {
 				lnstr, findversion = githubuvget(lnstr)
 			}
 		} else {
 			if len(lnstr) > 0 && isa(lnstr[0]) {
-				pq("convert pkg", lnstr, " to github")
+				dpr("convert pkg", lnstr, " to github")
 				if strings.HasPrefix(lnstr, "github.com") == false {
 					ctt := urlctt("https://pkg.go.dev/" + lnstr)
-					pq("query url", "https://pkg.go.dev/"+lnstr, "ctt", len(ctt))
+					dpr("query url", "https://pkg.go.dev/"+lnstr, "ctt", len(ctt))
 					lis := rx("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
-					pq("regex match", len(lis))
+					dpr("regex match", len(lis))
 					fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\n"))
 					for _, li := range lis {
 						li[3] = strs(li[3])
@@ -677,7 +677,7 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 				pkgpath = lnstr[0:i3]
 			}
 			if si(pkgpath, "..") != -1 || si(pkgpath, "/") == -1 {
-				//pq("error path", pkgpath)
+				//dpr("error path", pkgpath)
 				continue
 			}
 			if strings.HasPrefix(pkgpath, "github.com/") {
@@ -766,14 +766,14 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 							ctt, _, _, httpcode, _ := wu.UrlGet(tagurl, nil, false, nil, nil, 30*time.Second, 10800*time.Second, nil, "", "")
 							fmt.Println("tagurl httpcode", httpcode, tagurl)
 							if httpcode == 200 {
-								p("findversion", findversion, "vendorpath", vendorpath)
+								dpr("findversion", findversion, "vendorpath", vendorpath)
 								//wu.WriteFile("aaa.txt", ctt)
 								cttstr := string(ctt)
-								//p(cttstr)
+								//dpr(cttstr)
 								vre := regexp.MustCompile("\"name\":\\s*\"([^\"]+)\"")
 								vmas := vre.FindAllStringSubmatch(cttstr, -1)
 								for i := 0; i < len(vmas); i += 1 {
-									p(pkgsub, "version", vmas[i][1])
+									dpr(pkgsub, "version", vmas[i][1])
 								}
 								// l1 := strings.Index(cttstr, "\"name\":\"")
 								// cttstr = cttstr[l1+len("\"name\":\""):]
@@ -842,7 +842,7 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 					}
 
 					if httpcode == 200 {
-						p("extract to", savepath+"/"+findversion+"/")
+						dpr("extract to", savepath+"/"+findversion+"/")
 						cmd := exec.Command("C:\\Program Files\\7-Zip\\7z.exe", "x", "-o"+savepath+"/"+findversion+"/", ""+savepath+"\\"+findversion+"/"+finastd(pkgname+ver)+".zip")
 						cmd.Stderr = cmd.Stdout
 						opi, _ := cmd.StdoutPipe()
@@ -859,7 +859,7 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 							if si(s(szrb[:n]), "Errors") != -1 {
 								haveerr = true
 							}
-							p(s(szrb[:n]))
+							dpr(s(szrb[:n]))
 						}
 						cmd.Wait()
 						if haveerr == true {
@@ -882,8 +882,8 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 							dds, _ := os.ReadDir(gopath + pkgpath + "/" + findversion + "/")
 							for _, dd := range dds {
 								if dd.IsDir() && regexp.MustCompile("^v[0-9]+$").MatchString(dd.Name()) == false {
-									p("move dir:", savepath+"/"+findversion+"/"+dd.Name(), savepath+"/"+findversion+"/")
-									p("move dir result", wu.MoveDir(savepath+"/"+findversion+"/"+dd.Name(), savepath+"/"+findversion+"/"))
+									dpr("move dir:", savepath+"/"+findversion+"/"+dd.Name(), savepath+"/"+findversion+"/")
+									dpr("move dir result", wu.MoveDir(savepath+"/"+findversion+"/"+dd.Name(), savepath+"/"+findversion+"/"))
 								}
 							}
 							if !wu.FileExists(gopath + pkgpath + "/" + findversion + "/" + finastd(pkgname+ver) + ".zip") {
@@ -909,30 +909,30 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 							spa := paa(gopath + pkgpath)
 							if tpa != spa {
 								os.MkdirAll(padi(tpa), 0666)
-								pq("make link", "source", spa, "target", paa(gopath+realpkgpath))
+								dpr("make link", "source", spa, "target", paa(gopath+realpkgpath))
 								os.RemoveAll(tpa)
 								if pae(spa) {
 									if runtime.GOOS != "windows" {
 										cmd := exec.Command("ln", "-s", spa, tpa)
 										cmd.Run()
 										ot, _ := cmd.Output()
-										pq(s(ot))
+										dpr(s(ot))
 									} else {
 										if fie(realpkgpath) {
 											cmd := exec.Command("cmd", "/c", "mklink", tpa, spa)
 											cmd.Run()
 											ot, _ := cmd.Output()
-											pq(s(ot))
+											dpr(s(ot))
 										} else {
 											cmd := exec.Command("cmd", "/c", "mklink", "/D", tpa, spa)
 											cmd.Run()
 											ot, _ := cmd.Output()
-											pq(s(ot))
+											dpr(s(ot))
 										}
 										//wu.MakeWindowsLnk(realpkgpath, pkgpath)
 									}
 								} else {
-									pq("source not exist path", spa)
+									dpr("source not exist path", spa)
 								}
 							}
 						}
@@ -947,7 +947,7 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 						}
 					}
 				} else {
-					pq("it is newest or have modified skip")
+					dpr("it is newest or have modified skip")
 				}
 			} else {
 				ppath := gopath + pkgpath + "/"
@@ -972,7 +972,7 @@ func pgklsv(lns []string, reservpkg, forcereget bool, findversion s) {
 			lnstr = lnstr[si(lnstr, "//")+2:]
 		}
 
-		pq(cnt(lnstr, "/"), lnstr)
+		dpr(cnt(lnstr, "/"), lnstr)
 		if spref(lnstr, "github.com") {
 			if cnt(lnstr, "/") >= 3 {
 				lnstr, findversion = githubuvget(lnstr)
@@ -1062,11 +1062,11 @@ func pgklsv(lns []string, reservpkg, forcereget bool, findversion s) {
 							if httpcode == 200 {
 								//wu.WriteFile("aaa.txt", ctt)
 								cttstr := string(ctt)
-								//p(cttstr)
+								//dpr(cttstr)
 								vre := regexp.MustCompile("\"name\":\\s*\"([^\"]+)\"")
 								vmas := vre.FindAllStringSubmatch(cttstr, -1)
 								for i := 0; i < len(vmas); i += 1 {
-									p(pkgsub, "version", vmas[i][1])
+									dpr(pkgsub, "version", vmas[i][1])
 								}
 							}
 						}
@@ -1095,7 +1095,7 @@ func githubpkgunzip(pkgs []s) {
 			lnstr = lnstr[si(lnstr, "//")+2:]
 		}
 
-		pq(cnt(lnstr, "/"), lnstr)
+		dpr(cnt(lnstr, "/"), lnstr)
 		var findversion s
 		mas := regexp.MustCompile(("[/\\\\](v[0-9]+)[/\\\\]")).FindStringSubmatch(lnstr)
 		if len(mas) > 0 {
@@ -1139,7 +1139,7 @@ func githubpkgunzip(pkgs []s) {
 						if si(s(szrb[:n]), "Errors") != -1 {
 							haveerr = true
 						}
-						p(s(szrb[:n]))
+						dpr(s(szrb[:n]))
 					}
 					cmd.Wait()
 					time.Sleep(1 * time.Second)
@@ -1153,8 +1153,8 @@ func githubpkgunzip(pkgs []s) {
 						dpr(dds, dde)
 						for _, dd := range dds {
 							if dd.IsDir() && regexp.MustCompile("^v[0-9]+$").MatchString(dd.Name()) == false {
-								p("move dir:", gopath+pkgpath+"/"+findversion+"/"+dd.Name(), gopath+pkgpath+"/"+findversion+"/")
-								p("move dir result", wu.MoveDir(gopath+pkgpath+"/"+findversion+"/"+dd.Name(), gopath+pkgpath+"/"+findversion+"/"))
+								dpr("move dir:", gopath+pkgpath+"/"+findversion+"/"+dd.Name(), gopath+pkgpath+"/"+findversion+"/")
+								dpr("move dir result", wu.MoveDir(gopath+pkgpath+"/"+findversion+"/"+dd.Name(), gopath+pkgpath+"/"+findversion+"/"))
 							}
 						}
 						if !wu.FileExists(gopath + pkgpath + "/" + findversion + "/" + finastd(pkgname+ver) + ".zip") {
@@ -1219,7 +1219,7 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 					}
 					GoLibDirFindNeedDir(ckdirs[i], exists, notexists)
 				}
-				p("notexists", len(notexists))
+				dpr("notexists", len(notexists))
 				strls := []string{}
 				for k, _ := range notexists {
 					//LP("not exists", k, string(v))
@@ -1253,7 +1253,7 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 								if gl == deppkg {
 									gl = trs(gl[:sim(gl, "//")])
 									gl2 := ssp(gl, " ")
-									p(pkgpath, "vender", gl2)
+									dpr(pkgpath, "vender", gl2)
 									if len(gl2) != 2 {
 										continue
 									}
@@ -1317,11 +1317,11 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 										if httpcode == 200 {
 											//wu.WriteFile("aaa.txt", ctt)
 											cttstr := string(ctt)
-											//p(cttstr)
+											//dpr(cttstr)
 											vre := regexp.MustCompile("\"name\":\\s*\"([^\"]+)\"")
 											vmas := vre.FindAllStringSubmatch(cttstr, -1)
 											for i := 0; i < len(vmas); i += 1 {
-												p(pkgsub, "version", vmas[i][1])
+												dpr(pkgsub, "version", vmas[i][1])
 											}
 										}
 									}
@@ -1376,7 +1376,7 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 										if si(s(szrb[:n]), "Errors") != -1 {
 											haveerr = true
 										}
-										p(s(szrb[:n]))
+										dpr(s(szrb[:n]))
 									}
 									cmd.Wait()
 									if haveerr == true {
@@ -1392,8 +1392,8 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 									dpr(dds, dde)
 									for _, dd := range dds {
 										if dd.IsDir() {
-											p("move dir:", gopath+pkgpath+"/vendor/"+vpkgpath+"/"+dd.Name(), gopath+pkgpath+"/vendor/"+vpkgpath+"/")
-											p("move dir result", wu.MoveDir(gopath+pkgpath+"/vendor/"+vpkgpath+"/"+dd.Name(), gopath+pkgpath+"/vendor/"+vpkgpath+"/"))
+											dpr("move dir:", gopath+pkgpath+"/vendor/"+vpkgpath+"/"+dd.Name(), gopath+pkgpath+"/vendor/"+vpkgpath+"/")
+											dpr("move dir result", wu.MoveDir(gopath+pkgpath+"/vendor/"+vpkgpath+"/"+dd.Name(), gopath+pkgpath+"/vendor/"+vpkgpath+"/"))
 										}
 									}
 									if !wu.FileExists(gopath + vpkgpath + "/" + pkgname + ver + ".zip") {
@@ -1564,7 +1564,7 @@ func GoLibDirFindNeedDir(dir string, existsDirMap, notexistsDirMap map[string][]
 			}
 			if !(wu.DirExists(gopath+mastr) || wu.DirExists(goroot+`\src\`+mastr)) {
 				if time.Now().Unix()-startm.Unix() >= 3 {
-					pq("check gopath i", i, "total", len(dirgofiles), gopath+mastr, goroot+`\src\`+mastr, dirgofiles[i])
+					dpr("check gopath i", i, "total", len(dirgofiles), gopath+mastr, goroot+`\src\`+mastr, dirgofiles[i])
 				}
 				notexistsDirMap[mastr] = []byte(dirgofiles[i] + "\n" + maes[1])
 			} else {
@@ -1601,7 +1601,7 @@ func GoLibDirFindNeedDir(dir string, existsDirMap, notexistsDirMap map[string][]
 				}
 				if !(wu.DirExists(gopath+mastr) || wu.DirExists(goroot+`\src\`+mastr)) {
 					if time.Now().Unix()-startm.Unix() >= 3 {
-						pq("check gopath j", j, "total", len(malis), "i", i, "total", len(dirgofiles), gopath+mastr, goroot+`\src\`+mastr, dirgofiles[i])
+						dpr("check gopath j", j, "total", len(malis), "i", i, "total", len(dirgofiles), gopath+mastr, goroot+`\src\`+mastr, dirgofiles[i])
 						startm = time.Now()
 					}
 					notexistsDirMap[mastr] = gg
@@ -1622,7 +1622,7 @@ func GoLibDirFindNeedDir(dir string, existsDirMap, notexistsDirMap map[string][]
 			mastr = othergituv(mastr)
 		}
 		if !(wu.DirExists(gopath+mastr) || wu.DirExists(goroot+`\src\`+mastr)) {
-			pq("check gopath", gopath+mastr, goroot+`\src\`+mastr)
+			dpr("check gopath", gopath+mastr, goroot+`\src\`+mastr)
 			notexistsDirMap[mastr] = []byte(dir + "/go.mod\n" + maes[1])
 		} else {
 			existsDirMap[mastr] = []byte(dir + "/go.mod\n" + maes[1])
@@ -1639,7 +1639,7 @@ func GoLibDirFindNeedDir(dir string, existsDirMap, notexistsDirMap map[string][]
 				malis[j] = malis[j][:strings.Index(malis[j], " ")]
 				if strings.Index(endstr, " ") != -1 {
 					if !(wu.DirExists(gopath+malis[j]) || wu.DirExists(goroot+`\src\`+malis[j])) {
-						pq("check gopath", gopath+malis[j], goroot+`\src\`+malis[j])
+						dpr("check gopath", gopath+malis[j], goroot+`\src\`+malis[j])
 						malis[j] = endstr[:strings.Index(endstr, " ")]
 						malis[j] = strings.Trim(malis[j], " \r\n\t")
 					}
@@ -1655,7 +1655,7 @@ func GoLibDirFindNeedDir(dir string, existsDirMap, notexistsDirMap map[string][]
 				mastr = othergituv(mastr)
 			}
 			if !(wu.DirExists(gopath+mastr) || wu.DirExists(goroot+`\src\`+mastr)) {
-				pq("check gopath:", gopath+mastr, goroot+`\src\`+mastr)
+				dpr("check gopath:", gopath+mastr, goroot+`\src\`+mastr)
 				notexistsDirMap[mastr] = gg
 			} else {
 				existsDirMap[mastr] = gg
@@ -1782,7 +1782,7 @@ recheck:
 		}
 		GoLibDirFindNeedDir(ckdirs[i], exists, notexists)
 	}
-	//p("go package not exists", len(notexists), notexists)
+	//dpr("go package not exists", len(notexists), notexists)
 	strls := []string{}
 	for k, _ := range notexists {
 		k2 := strs(string(k))
@@ -1809,7 +1809,7 @@ recheck:
 		for k, v := range notexists {
 			exists[k] = v
 		}
-		//pq("recheck")
+		//dpr("recheck")
 		goto recheck
 	}
 	for k, _ := range exists {
@@ -1842,9 +1842,9 @@ func fixls(pkgpaths []s, reservepkg, forcereget bool) {
 		}
 		GoLibDirFindNeedDir(ckdirs[i], exists, notexists)
 	}
-	// p("already exist go packages:\n")
+	// dpr("already exist go packages:\n")
 	// for k, _ := range exists {
-	// 	p(k)
+	// 	dpr(k)
 	// }
 	notexists2 := []s{}
 	for k, _ := range notexists {
@@ -1853,8 +1853,8 @@ func fixls(pkgpaths []s, reservepkg, forcereget bool) {
 			notexists2 = append(notexists2, string(k))
 		}
 	}
-	p("\nnot exist go packages:", len(notexists2))
+	dpr("\nnot exist go packages:", len(notexists2))
 	for _, k := range notexists2 {
-		p(string(k))
+		dpr(string(k))
 	}
 }

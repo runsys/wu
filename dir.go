@@ -19,7 +19,7 @@ func distat() {
 	// var xipt s
 	// var xisit d
 	// var xitit d
-	// sorm[int64](dcmp, func(i int) {
+	// qsm[int64](dcmp, func(i int) {
 	// 	xipt = xinas[i]
 	// 	xisit = xisis[i]
 	// 	xitit = xitis[i]
@@ -127,7 +127,7 @@ func distat() {
 		var fipt s
 		var fisit d
 		var fitit d
-		sorm[int64](dcmp, func(i int) {
+		qsm[int64](dcmp, func(i int) {
 			fipt = finas[i]
 			fisit = fisis[i]
 			fitit = fitis[i]
@@ -153,7 +153,7 @@ func distat() {
 		}
 
 		ff.Write(z("wudistat按照文件日期排序:\n"))
-		sorm[int64](dcmp, func(i int) {
+		qsm[int64](dcmp, func(i int) {
 			fipt = finas[i]
 			fisit = fisis[i]
 			fitit = fitis[i]
@@ -176,7 +176,7 @@ func distat() {
 		}
 
 		ff.Write(z("wudistat按照文件名称排序:\n"))
-		sorm[string](scmp, func(i int) {
+		qsm[string](scmp, func(i int) {
 			fipt = finas[i]
 			fisit = fisis[i]
 			fitit = fitis[i]
@@ -213,7 +213,7 @@ func distat() {
 		var pat s
 		var sit d
 		var tit d
-		sorm[int64](dcmp, func(i int) {
+		qsm[int64](dcmp, func(i int) {
 			pat = names[i]
 			sit = sis[i]
 			tit = tis[i]
@@ -239,7 +239,7 @@ func distat() {
 		}
 
 		ff.Write(z("wudistat按照目录日期排序:\n"))
-		sorm[int64](dcmp, func(i int) {
+		qsm[int64](dcmp, func(i int) {
 			pat = names[i]
 			sit = sis[i]
 			tit = tis[i]
@@ -262,7 +262,7 @@ func distat() {
 		}
 
 		ff.Write(z("wudistat按照目录名称排序:\n"))
-		sorm[string](scmp, func(i int) {
+		qsm[string](scmp, func(i int) {
 			pat = names[i]
 			sit = sis[i]
 			tit = tis[i]

@@ -222,9 +222,8 @@ func getBackupDirCleanFiles(rulepathp string, files, dirs, rootdirs []string) (n
 }
 
 func BackupFileWithSha1(src, target string, bcheck bool) (srcsha1 string, bok bool) {
-	//l("backup from", src, "to", target)
 	if src == target {
-		L("source target are same", src, target)
+		wpr("source target are same", src, target)
 		return "", false
 	}
 	target = strings.Replace(target, "\\", "/", -1)
@@ -241,7 +240,8 @@ func BackupFileWithSha1(src, target string, bcheck bool) (srcsha1 string, bok bo
 		os.MkdirAll(tarfdir, 0666)
 		compactrmpushf, compactrmpushfe := os.OpenFile(target+".wubak", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
 		if compactrmpushfe != nil {
-			p("open target for write error", target)
+			wpr("open target for write error", target)
+			return "", false
 		}
 		endpos, _ := oldrmpushf.Seek(0, os.SEEK_END)
 		if endpos > 0 {
@@ -265,7 +265,7 @@ func BackupFileWithSha1(src, target string, bcheck bool) (srcsha1 string, bok bo
 				}
 				_, we := compactrmpushf.Write(readbuf[:readlen])
 				if we != nil {
-					p("Write target error", target)
+					wpr("Write target error", target)
 					return "", false
 				}
 				i += readlen
@@ -290,9 +290,8 @@ func BackupFileWithSha1(src, target string, bcheck bool) (srcsha1 string, bok bo
 }
 
 func BackupFileWithSha1WithCttCmp(src, target string, bcheck bool) (srcsha1 string, bok bool) {
-	//l("backup from", src, "to", target)
 	if src == target {
-		L("source target are same", src, target)
+		wpr("source target are same", src, target)
 		return "", false
 	}
 	target = strings.Replace(target, "\\", "/", -1)
@@ -309,7 +308,8 @@ func BackupFileWithSha1WithCttCmp(src, target string, bcheck bool) (srcsha1 stri
 		os.MkdirAll(tarfdir, 0666)
 		compactrmpushf, compactrmpushfe := os.OpenFile(target+"", os.O_CREATE|os.O_RDWR, 0666)
 		if compactrmpushfe != nil {
-			p("open target for write error", target)
+			wpr("open target for write error", target)
+			return "", false
 		}
 		endpos, _ := oldrmpushf.Seek(0, os.SEEK_END)
 		if endpos > 0 {
@@ -344,7 +344,7 @@ func BackupFileWithSha1WithCttCmp(src, target string, bcheck bool) (srcsha1 stri
 							totalcp += int(rdoklen)
 							if time.Now().Unix()-startt.Unix() >= 8 {
 								startt = time.Now()
-								fmt.Println("Same content", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
+								dpr("Same content", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
 								totalcp = 0
 							}
 							continue
@@ -357,14 +357,14 @@ func BackupFileWithSha1WithCttCmp(src, target string, bcheck bool) (srcsha1 stri
 				_, we := compactrmpushf.Write(readbuf[:readlen])
 				if we != nil {
 					compactrmpushf.Close()
-					p("Write target error", target)
+					wpr("Write target error", target)
 					return "", false
 				}
 				i += readlen
 				totalcp += int(readlen)
 				if time.Now().Unix()-startt.Unix() >= 8 {
 					startt = time.Now()
-					fmt.Println("BackupFile", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
+					dpr("BackupFile", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
 					totalcp = 0
 				}
 			}
@@ -397,7 +397,7 @@ func EraseDirFirst4KB(dir string, rt *time.Time, curcnt *int) {
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				fmt.Println("Erase dirctory Count", curcnt, dir, dinfo.Name())
+				dpr("Erase dirctory Count", curcnt, dir, dinfo.Name())
 			}
 			if subfi.IsDir() {
 				dirn := dir + subfi.Name()
@@ -438,7 +438,7 @@ func EraseDirLast4KB(dir string, rt *time.Time, curcnt *int) {
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				fmt.Println("Erase dirctory Count", curcnt, dir, dinfo.Name())
+				dpr("Erase dirctory Count", curcnt, dir, dinfo.Name())
 			}
 			if subfi.IsDir() {
 				dirn := dir + subfi.Name()
@@ -475,7 +475,7 @@ func EraseDir(dir string, rt *time.Time, curcnt *int) {
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				fmt.Println("Erase dirctory Count", curcnt, dir, dinfo.Name())
+				dpr("Erase dirctory Count", curcnt, dir, dinfo.Name())
 			}
 			if subfi.IsDir() {
 				dirn := dir + subfi.Name()
@@ -553,7 +553,7 @@ func BackupFolder(srcroot, tarroot, curssrcdir, tar string, bimerge, sha1check, 
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				fmt.Println("BackupFile Count", docpcount, "/", curcount, "/", totalcount, curssrcdir, dinfo.Name())
+				dpr("BackupFile Count", docpcount, "/", curcount, "/", totalcount, curssrcdir, dinfo.Name())
 			}
 			if exclsrcpaths != nil {
 				bskip := false
@@ -588,7 +588,7 @@ func BackupFolder(srcroot, tarroot, curssrcdir, tar string, bimerge, sha1check, 
 				srcst, srcste := os.Stat(srcfp)
 				tarst, tarste := os.Stat(tarfp)
 				if srcste != nil {
-					pq(srcfp, srcste)
+					dpr(srcfp, srcste)
 				}
 				if needcfsm[srcfp] == false && srcst.ModTime().After(timemin) && srcst.ModTime().Before(timemax) {
 					// tarfdir := wu.GetFilePathDir(tarfp)
@@ -693,10 +693,10 @@ func BackupFolder(srcroot, tarroot, curssrcdir, tar string, bimerge, sha1check, 
 					}
 					curcount += 1
 					if curcount%100 == 0 {
-						fmt.Println("BackupFile Count", docpcount, "/", curcount, "/", totalcount)
+						dpr("BackupFile Count", docpcount, "/", curcount, "/", totalcount)
 					}
 				} else {
-					pq("wu skip:", srcfp)
+					dpr("wu skip:", srcfp)
 				}
 			}
 		}
@@ -719,7 +719,7 @@ func GetFolderSha1(srcroot, curssrcdir string, fsham *[]byte, rt *time.Time, now
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				fmt.Println("Get Sha1 current", *nowcnt, curssrcdir, dinfo.Name())
+				dpr("Get Sha1 current", *nowcnt, curssrcdir, dinfo.Name())
 			}
 			if subfi.IsDir() {
 				GetFolderSha1(srcroot, curssrcdir+subfi.Name()+"/", fsham, rt, nowcnt, deam)
@@ -755,7 +755,7 @@ func VerifyFolderSha1(srcroot, curssrcdir string, notsamebm, newbm map[string]st
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				fmt.Println("Get Sha1 current", *nowcnt, curssrcdir, dinfo.Name())
+				dpr("Get Sha1 current", *nowcnt, curssrcdir, dinfo.Name())
 			}
 			if subfi.IsDir() {
 				VerifyFolderSha1(srcroot, curssrcdir+subfi.Name()+"/", notsamebm, newbm, rt, nowcnt, loadsha1s, allfiles, hf)
@@ -784,7 +784,7 @@ func VerifyFolderSha1(srcroot, curssrcdir string, notsamebm, newbm map[string]st
 
 func BackupFileWithCheckCtt(src, target string, ttre *regexp.Regexp) bool {
 	if src == target {
-		L("source target are same", src, target)
+		wpr("source target are same", src, target)
 		return false
 	}
 	target = strings.Replace(target, "\\", "/", -1)
@@ -823,7 +823,7 @@ func BackupFileWithCheckCtt(src, target string, ttre *regexp.Regexp) bool {
 						var compactrmpushfe error
 						compactrmpushf, compactrmpushfe = os.OpenFile(target+".wubkf", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
 						if compactrmpushfe != nil {
-							p("Open target file for write error", target)
+							wpr("Open target file for write error", target)
 							return false
 						}
 						if compactrmpushf == nil {
@@ -836,7 +836,7 @@ func BackupFileWithCheckCtt(src, target string, ttre *regexp.Regexp) bool {
 				}
 				_, we := compactrmpushf.Write(readbuf[:readlen])
 				if we != nil {
-					p("Write target error", target)
+					wpr("Write target error", target)
 					compactrmpushf.Close()
 					return false
 				}
@@ -844,7 +844,7 @@ func BackupFileWithCheckCtt(src, target string, ttre *regexp.Regexp) bool {
 				totalcp += int(readlen)
 				if time.Now().Unix()-startt.Unix() >= 8 {
 					startt = time.Now()
-					fmt.Println("BackupFile", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
+					dpr("BackupFile", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
 					totalcp = 0
 				}
 			}
@@ -877,7 +877,7 @@ func CopyOut(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin, 
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				fmt.Println("Copy Out", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
+				dpr("Copy Out", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
 			}
 			if subfi.IsDir() {
 				CopyOut(srcroot, curssrcdir+subfi.Name()+"/", tarroot, tmmin, tmmax, smin, smax, rt, nowcnt, cntfound, pathregexre, contentregexre)
@@ -914,7 +914,7 @@ func MoveOut(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin, 
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				fmt.Println("Copy Out", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
+				dpr("Copy Out", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
 			}
 			if subfi.IsDir() {
 				MoveOut(srcroot, curssrcdir+subfi.Name()+"/", tarroot, tmmin, tmmax, smin, smax, rt, nowcnt, cntfound, pathregexre, contentregexre)
@@ -951,7 +951,7 @@ func DirName2FileName(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Tim
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				fmt.Println("Copy Out", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
+				dpr("Copy Out", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
 			}
 			if subfi.IsDir() {
 				DirName2FileName(srcroot, curssrcdir+subfi.Name()+"/", tarroot, tmmin, tmmax, smin, smax, rt, nowcnt, cntfound, pathregexre, contentregexre)
@@ -1029,7 +1029,7 @@ func CopyDir(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin, 
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				//fmt.Println("Search Dir", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
+				//dpr("Search Dir", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
 			}
 			if subfi.IsDir() {
 				CopyDir(srcroot, curssrcdir+subfi.Name()+"/", tarroot, tmmin, tmmax, smin, smax, rt, nowcnt, cntfound, pathregexre, contentregexre)
@@ -1071,7 +1071,7 @@ func CopyDirTask(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, sm
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				//fmt.Println("Search Dir", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
+				//dpr("Search Dir", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
 			}
 			if subfi.IsDir() {
 				CopyDirTask(srcroot, curssrcdir+subfi.Name()+"/", tarroot, tmmin, tmmax, smin, smax, rt, nowcnt, cntfound, pathregexre, contentregexre, oldok)
@@ -1118,7 +1118,7 @@ func CopyDirTask(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, sm
 
 func BackupFileWithCheckCttTask(src, target string, ttre *regexp.Regexp, beg int64, srcroot string) bool {
 	if src == target {
-		L("source target are same", src, target)
+		wpr("source target are same", src, target)
 		return false
 	}
 	if beg < 0 {
@@ -1166,7 +1166,7 @@ func BackupFileWithCheckCttTask(src, target string, ttre *regexp.Regexp, beg int
 						var compactrmpushfe error
 						compactrmpushf, compactrmpushfe = os.OpenFile(target, os.O_CREATE|os.O_WRONLY, 0666)
 						if compactrmpushfe != nil {
-							p("Open target file for write error", target)
+							wpr("Open target file for write error", target)
 							return false
 						}
 						if compactrmpushf == nil {
@@ -1174,7 +1174,7 @@ func BackupFileWithCheckCttTask(src, target string, ttre *regexp.Regexp, beg int
 						}
 						_, ske := compactrmpushf.Seek(beg, os.SEEK_SET)
 						if ske != nil {
-							log.P(ske)
+							wpr(ske)
 							return false
 						}
 						pass = true
@@ -1184,7 +1184,7 @@ func BackupFileWithCheckCttTask(src, target string, ttre *regexp.Regexp, beg int
 				}
 				_, we := compactrmpushf.Write(readbuf[:readlen])
 				if we != nil {
-					p("Write target error", target)
+					wpr("Write target error", target)
 					compactrmpushf.Close()
 					return false
 				}
@@ -1197,7 +1197,7 @@ func BackupFileWithCheckCttTask(src, target string, ttre *regexp.Regexp, beg int
 						panic(err2)
 					}
 					startt = time.Now()
-					fmt.Println("BackupFile", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
+					dpr("BackupFile", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
 					totalcp = 0
 				}
 			}
@@ -1223,7 +1223,7 @@ func BackupFileWithCheckCttTask(src, target string, ttre *regexp.Regexp, beg int
 
 func MoveFileWithCheckCtt(src, target string, ttre *regexp.Regexp) bool {
 	if src == target {
-		L("source target are same", src, target)
+		wpr("source target are same", src, target)
 		return false
 	}
 	if os.Rename(src, target) == nil {
@@ -1264,7 +1264,7 @@ func MoveFileWithCheckCtt(src, target string, ttre *regexp.Regexp) bool {
 						var compactrmpushfe error
 						compactrmpushf, compactrmpushfe = os.OpenFile(target+".wubkf", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
 						if compactrmpushfe != nil {
-							p("Open target file for write error", target)
+							wpr("Open target file for write error", target)
 							return false
 						}
 						if compactrmpushf == nil {
@@ -1277,7 +1277,7 @@ func MoveFileWithCheckCtt(src, target string, ttre *regexp.Regexp) bool {
 				}
 				_, we := compactrmpushf.Write(readbuf[:readlen])
 				if we != nil {
-					p("Write target error", target)
+					wpr("Write target error", target)
 					compactrmpushf.Close()
 					return false
 				}
@@ -1285,7 +1285,7 @@ func MoveFileWithCheckCtt(src, target string, ttre *regexp.Regexp) bool {
 				totalcp += int(readlen)
 				if time.Now().Unix()-startt.Unix() >= 8 {
 					startt = time.Now()
-					fmt.Println("BackupFile", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
+					dpr("BackupFile", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
 					totalcp = 0
 				}
 			}
@@ -1321,7 +1321,7 @@ func MoveDir(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin, 
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				//fmt.Println("Search Dir", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
+				//dpr("Search Dir", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
 			}
 			if subfi.IsDir() {
 				MoveDir(srcroot, curssrcdir+subfi.Name()+"/", tarroot, tmmin, tmmax, smin, smax, rt, nowcnt, cntfound, pathregexre, contentregexre)
@@ -1362,7 +1362,7 @@ func Cleanwubkf(srcroot, curssrcdir string, tmmin, tmmax time.Time, rt *time.Tim
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				fmt.Println("Clean wubkf", *dcnt, *nowcnt, curssrcdir, dinfo.Name())
+				dpr("Clean wubkf", *dcnt, *nowcnt, curssrcdir, dinfo.Name())
 			}
 			if subfi.IsDir() {
 				Cleanwubkf(srcroot, curssrcdir+subfi.Name()+"/", tmmin, tmmax, rt, nowcnt, dcnt)
@@ -1372,10 +1372,8 @@ func Cleanwubkf(srcroot, curssrcdir string, tmmin, tmmax time.Time, rt *time.Tim
 					srcfp := curssrcdir + subfi.Name()
 					re := os.Remove(srcfp)
 					if re != nil {
-						fmt.Println(re, srcfp)
-						L("clean wubkf", re, srcfp)
-					} else {
-						L("clean wubkf", srcfp)
+						dpr(re, srcfp)
+						wpr("clean wubkf", re, srcfp)
 					}
 					*dcnt += 1
 				}
@@ -1398,7 +1396,7 @@ func GetOnllyInTarget(srcroot, curssrcdir, tar string, nointar *[]string, rt *ti
 			}
 			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
 				*rt = time.Now()
-				fmt.Println("only in target count", *curcnt, "/", *ttcnt, curssrcdir, dinfo.Name())
+				dpr("only in target count", *curcnt, "/", *ttcnt, curssrcdir, dinfo.Name())
 			}
 			if subfi.IsDir() {
 				GetOnllyInTarget(srcroot, curssrcdir+subfi.Name()+"/", tar, nointar, rt, curcnt, ttcnt)
@@ -1476,7 +1474,7 @@ func BackupDir(rules, source, target string, tmin time.Time) error {
 					if ru != "" {
 						tre, rre := regexp.Compile(ru)
 						if rre != nil {
-							fmt.Println("rule error:", li)
+							wpr("rule error:", li)
 						} else {
 							dmr[ru] = tre
 						}
@@ -1486,7 +1484,7 @@ func BackupDir(rules, source, target string, tmin time.Time) error {
 					if ru != "" {
 						tre, rre := regexp.Compile(ru)
 						if rre != nil {
-							fmt.Println("rule error:", li)
+							wpr("rule error:", li)
 						} else {
 							dar[ru] = tre
 							xar[ru] = &wmrt{re: tre, rep: ru}
@@ -1499,7 +1497,7 @@ func BackupDir(rules, source, target string, tmin time.Time) error {
 						ruls[1] = strings.Trim(ruls[1], " \r\n\t")
 						tre, rre := regexp.Compile(ruls[0])
 						if rre != nil {
-							fmt.Println("rule error:", li)
+							wpr("rule error:", li)
 						} else {
 							wmr[ruls[0]] = &wmrt{re: tre, rep: ruls[1]}
 						}
@@ -1509,7 +1507,7 @@ func BackupDir(rules, source, target string, tmin time.Time) error {
 					if ru != "" {
 						tre, rre := regexp.Compile(ru)
 						if rre != nil {
-							fmt.Println("rule error:", li)
+							wpr("rule error:", li)
 						} else {
 							war[ru] = tre
 							xar[ru] = &wmrt{re: tre, rep: ru}
@@ -1520,7 +1518,7 @@ func BackupDir(rules, source, target string, tmin time.Time) error {
 					if ru != "" {
 						tre, rre := regexp.Compile(ru)
 						if rre != nil {
-							fmt.Println("rule error:", li)
+							wpr("rule error:", li)
 						} else {
 							fmr[ru] = tre
 						}
@@ -1530,7 +1528,7 @@ func BackupDir(rules, source, target string, tmin time.Time) error {
 					if ru != "" {
 						tre, rre := regexp.Compile(ru)
 						if rre != nil {
-							fmt.Println("rule error:", li)
+							wpr("rule error:", li)
 						} else {
 							far[ru] = tre
 							xar[ru] = &wmrt{re: tre, rep: ru}
@@ -1661,7 +1659,7 @@ func BackupDir(rules, source, target string, tmin time.Time) error {
 						}
 						srct, _ := time.Parse(time.RFC3339, dinfo.ModTime().Format(time.RFC3339))
 						if tarste != nil || tarst == nil || tarste == nil && dinfoe == nil && (dinfo.Size() != tarst.Size() || tart.Unix() != srct.Unix()) {
-							p("backup from", srcfp, "to", tarfp)
+							wpr("backup from", srcfp, "to", tarfp)
 							MonBackupFile(srcfp, tarfp)
 							cpcount += 1
 						}
@@ -1669,7 +1667,7 @@ func BackupDir(rules, source, target string, tmin time.Time) error {
 						// 	log.Println("BackupFile Count", cpcount)
 						// }
 					} else {
-						l("skip:", srcfp)
+						dpr("skip:", srcfp)
 					}
 				}
 			}
@@ -1677,7 +1675,7 @@ func BackupDir(rules, source, target string, tmin time.Time) error {
 		return nil
 	}
 	rl := BackupFolder(src, src, tar, tmin)
-	p("backup count", cpcount)
+	dpr("backup count", cpcount)
 	return rl
 }
 
@@ -1726,7 +1724,7 @@ func MonBackupFile(src, target string) bool {
 					totalcp += int(readlen)
 					if time.Now().Unix()-startt.Unix() >= 8 {
 						startt = time.Now()
-						fmt.Println("BackupFile", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
+						dpr("BackupFile", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
 						totalcp = 0
 
 					}
@@ -1739,12 +1737,12 @@ func MonBackupFile(src, target string) bool {
 				rltm := IsoTimeOfFileName(tst.ModTime())
 				ren := os.Rename(target, target+rltm+".wubkf")
 				if ren != nil {
-					P("rename error:", ren, "source", target)
+					wpr("rename error:", ren, "source", target)
 				}
 			}
 			ren := os.Rename(target+".wubkf", target)
 			if ren != nil {
-				P("rename error:", ren, "source", target+".wubkf")
+				wpr("rename error:", ren, "source", target+".wubkf")
 			}
 			if srcfste == nil {
 				os.Chtimes(target, time.Unix(srcfst.ModTime().Unix(), 0), time.Unix(srcfst.ModTime().Unix(), 0))
@@ -1776,11 +1774,9 @@ func MonFolderDoBackup() {
 				if wu.PathExists(k) {
 					sp = k
 					bd = v
-					fmt.Println(time.Now().Format("2006-01-02T15.04.05"), "backup", k, "to", v.target)
 					delete(bakupfiles, k)
 					break
 				} else {
-					p("remove not exists path", k)
 					delete(bakupfiles, k)
 				}
 			}
@@ -1814,7 +1810,7 @@ func GetCleanRuleFunc(rulepath string) (ld func(string) bool, iscleanf func(stri
 	xar := make(map[string]*wmrt, 0)
 
 	loadcleanrules := func(rulepath string) bool {
-		fmt.Println("load rules", rulepath)
+		dpr("load rules", rulepath)
 		pmr = make(map[string]string, 0)
 		par = make(map[string]string, 0)
 		fmr = make(map[string]*regexp.Regexp, 0)
@@ -1848,7 +1844,7 @@ func GetCleanRuleFunc(rulepath string) (ld func(string) bool, iscleanf func(stri
 					if ru != "" {
 						tre, rre := regexp.Compile(ru)
 						if rre != nil {
-							fmt.Println("rule error:", li)
+							wpr("rule error:", li)
 						} else {
 							dmr[ru] = tre
 						}
@@ -1858,7 +1854,7 @@ func GetCleanRuleFunc(rulepath string) (ld func(string) bool, iscleanf func(stri
 					if ru != "" {
 						tre, rre := regexp.Compile(ru)
 						if rre != nil {
-							fmt.Println("rule error:", li)
+							wpr("rule error:", li)
 						} else {
 							dar[ru] = tre
 							xar[ru] = &wmrt{re: tre, rep: ru}
@@ -1871,7 +1867,7 @@ func GetCleanRuleFunc(rulepath string) (ld func(string) bool, iscleanf func(stri
 						ruls[1] = strings.Trim(ruls[1], " \r\n\t")
 						tre, rre := regexp.Compile(ruls[0])
 						if rre != nil {
-							fmt.Println("rule error:", li)
+							wpr("rule error:", li)
 						} else {
 							wmr[ruls[0]] = &wmrt{re: tre, rep: ruls[1]}
 						}
@@ -1881,7 +1877,7 @@ func GetCleanRuleFunc(rulepath string) (ld func(string) bool, iscleanf func(stri
 					if ru != "" {
 						tre, rre := regexp.Compile(ru)
 						if rre != nil {
-							fmt.Println("rule error:", li)
+							wpr("rule error:", li)
 						} else {
 							war[ru] = tre
 							xar[ru] = &wmrt{re: tre, rep: ru}
@@ -1892,7 +1888,7 @@ func GetCleanRuleFunc(rulepath string) (ld func(string) bool, iscleanf func(stri
 					if ru != "" {
 						tre, rre := regexp.Compile(ru)
 						if rre != nil {
-							fmt.Println("rule error:", li)
+							wpr("rule error:", li)
 						} else {
 							fmr[ru] = tre
 						}
@@ -1902,7 +1898,7 @@ func GetCleanRuleFunc(rulepath string) (ld func(string) bool, iscleanf func(stri
 					if ru != "" {
 						tre, rre := regexp.Compile(ru)
 						if rre != nil {
-							fmt.Println("rule error:", li)
+							wpr("rule error:", li)
 						} else {
 							far[ru] = tre
 							xar[ru] = &wmrt{re: tre, rep: ru}
@@ -2002,23 +1998,22 @@ func MonFolder(src, tar string) {
 	if runtime.GOOS != "windows" {
 		fn, fe := fsnotify.NewWatcher()
 		if fe != nil {
-			fmt.Println("folder monitor error", fe)
+			wpr("folder monitor error", fe)
 			return
 		}
 		var odirs []string
-		p("wu get all dirs start", time.Now())
+		dpr("wu get all dirs start", time.Now())
 		wu.GetDirAllFilesAndDirs(src, nil, &odirs)
 		for _, src := range odirs {
 			fn.Add(src)
 		}
-		p("wu get all dirs finish", time.Now())
-		fmt.Println("wartch dirs:", len(odirs))
+		dpr("wu get all dirs finish", time.Now())
+		dpr("watch dirs:", odirs)
 		go func() {
 			for {
 				select {
 				case ev := <-fn.Events:
 					if strings.HasPrefix(ev.Name, "qt_temp.") == false {
-						fmt.Println("c", ev.Name)
 						subpath := ev.Name[len(src):]
 						akp := wu.StdPath(src + subpath)
 						sst, se := os.Stat(akp)
@@ -2035,7 +2030,7 @@ func MonFolder(src, tar string) {
 										loadignores(ignorepath)
 									}
 								} else {
-									l("skip:", akp)
+									dpr("skip:", akp)
 								}
 							} else if ev.Op&fsnotify.Write == fsnotify.Write {
 								if iscleanfile(akp) == false && isignorefile(akp) == false {
@@ -2049,7 +2044,7 @@ func MonFolder(src, tar string) {
 										loadignores(ignorepath)
 									}
 								} else {
-									l("skip:", akp)
+									dpr("skip:", akp)
 								}
 							} else if ev.Op&fsnotify.Remove == fsnotify.Remove {
 							} else if ev.Op&fsnotify.Rename == fsnotify.Rename {
@@ -2064,7 +2059,7 @@ func MonFolder(src, tar string) {
 										loadignores(ignorepath)
 									}
 								} else {
-									l("skip:", akp)
+									dpr("skip:", akp)
 								}
 							}
 						} else if se == nil {
@@ -2080,17 +2075,7 @@ func MonFolder(src, tar string) {
 }
 
 func main() {
-	// tt, _ := time.Parse(time.RFC3339, "2024-02-13T23:26:43+08:00")
-	// //hi=31088273
-	// //low=205880192
-	// ii := (31088273 << 32) | 205880192
-	// p(tt.Format(time.RFC3339), tt.Unix(), ii-116444736000000000, tt.Unix())
-	// os.Chtimes(`D:\work\doc\钨铜合金(WCu)、WC(碳化钨) 特性与用途 - 知乎.mhtml`, tt, tt)
-	// os.Chtimes(`M:\wu.log`, tt, tt)
-	// os.Chtimes(`E:\bug.txt`, tt, tt)
-	// return
-	if len(os.Args) == 1 {
-		fmt.Println(`wu command tool:
+	help := `wu command tool:
 hash:
 [--source=source directory; -s=;s=]
 [--target=target directory ;-t=;t=]
@@ -2153,14 +2138,14 @@ other:
 [mirrorsite save_path [urlregex=url_regex] download_site_url]
 [dl [save_dir] download_site_urls [save name]]
 [ls dir; list dir files with size date dir1_file0;]
-[repath rename_fullpath_regex重命名查找正则表达式 full_path_regex_replace_with(#num)  search_file_expression]
-[ren rename_fullpath_regex重命名查找正则表达式 file_name_regex_replace_with(#num)  search_file_expression]
-[fnrepts filename_repalce_regex_find regex_replace(<empty>for empty,repeat time suffix) search_file_expression]
-[fnrepns filename_repalce_regex_find regex_replace(<empty>for empty,repeat num suffix) search_file_expression]
-[rc replace_content_regex_find替换文件内容正则表达式_多行前缀(?ism) regex_replace_with(#num) search_file_expression]
+[FullPathRename|fpr rename_fullpath_regex重命名查找正则表达式 full_path_regex_replace_with(#num)  search_file_expression]
+[PathNameRename|pnr  rename_fullpath_regex重命名查找正则表达式 file_name_regex_replace_with(#num)  search_file_expression]
+[FileNameAddTimeSuffixRename|fnatsr filename_add_time_repalce_regex_find regex_replace(<empty>for empty,repeat time suffix) search_file_expression]
+[FileNameOrdinalNumberRename|pnonr filename_add_ordinal_number_repalce_regex_find regex_replace(<empty>for empty,repeat num suffix) search_file_expression]
+[ReplaceFileContent|rfc replace_content_regex_find替换文件内容正则表达式_多行前缀(?ism) regex_replace_with(#num) search_file_expression]
 [zip zip_archive_save_path search_file_expression]
 [erase directory_to_erase;!!!every file in the folder will be erase!!!]
-[sm	seaarch_move_target_path search_file_expression]
+[SearchFileMove|sfm	seaarch_move_target_dir search_file_expression]
 [cp source_path target_path;it can be with size time cr pr;]
 [cptask|cpt source_path target_path;it can be with size time cr pr;copy with task file for maybe break]
 [mv	source_path target_path]
@@ -2200,8 +2185,10 @@ other:
 [gointerface go_analysis_package_interface_dir(分析go包类型及函数)]
 [gopkgdep go_package_dependents_dir(分析go包类型及函数)]
 [gocreatevender|gocv go_create_vender_package_dir]
-[gozipmark mark zip go source with (go)]
-[godirmark mark dir go source with (go)]
+[gozipmark mark_crrent_dir_zips_have_go_source_with_(go)]
+[godirmark mark_crrent_subdirs_have_go_source_with_(go)]
+[MarkDirByChildPathRegex|mdbcpr mark regex_for_current_dir]
+[ListDirByChildPathRegex|ldbcpr regex_for_current_dir]
 [dirname2filename dir_name_move_to_file_name_dir文件夹名字附加到文件名 search_file_parameter;short command dn2fn;]
 [copyout copy_out_dir搜索并且复制出文件目录 search_file_parameter;short command co;]
 [moveout move_out_dir搜索并移动出文件目录 search_file_parameter;short command mo;]
@@ -2269,6 +2256,7 @@ other:
 [FileLinesRegexFilterSort|flrfs filepath regex]
 [FileLinesRegexRemove|flrrm filepath regex]
 [FileLinesRegexRemoveSort|flrrms filepath regex]
+[FileLinesCompare|flc file1 file2]
 [FileTableSortColumn|ftsc filepath sep col]
 [FileTableRegexFilter|ftrf filepath sep  regex col]
 [FileTableRegexRemove|ftrr filepath sep  regex col]
@@ -2280,6 +2268,12 @@ other:
 [deflate file_path [out_file_path]]
 [enxz file_path [out_file_path]]
 [dexz file_path [out_file_path]]
+[DirFilesToStringAndJoin|dftsj dir]
+[FilesToStringAndJoin|ftsj filen...]
+[FilesJoin|fj filen...]
+[FileSplit|fs sepsize filen...]
+[GenerateGoDoByTypeFunc|ggdbtf Type1|Type2|... BaseBaseRet DefaultErrorExpr [[ObjectTypePrefix] [ObjObjRet=] [ObjsObjRet=] [ObjObjsRet=] [ObjsObjsRet=] [ObjBaseRet=] [ObjsBasesRet=] [ObjsBaseRet=] [ObjBasesRet=] [BaseObjRet=] [BasesObjsRet=] [BasesObjRet=] [BaseObjsRet=] [BaseBaseRet=] [BasesBasesRet=] [BasesBaseRet=] [BaseBasesRet=] [ObjNilRet=] [BaseNilRet=] [NilObjRet=] [NilBaseRet=] ]
+[ReplaceManyTimes|rmt file_be_replace replace_find_and_repplace_with_file(Find|Regex=\nReplace=[#1 is regex match 1...]\n...)]
 [version show_version]
 source directory's wubkignore.rules file:
 	#:注解
@@ -2308,7 +2302,9 @@ wu -s=. -t=D:/test4/ -mon
 wu -s=. -t=D:/test4/ -tl=120
 by wlb uwlb@qq.com 20240819-20260308
 wlb软件交流QQ群:626303483
-`)
+`
+	if len(os.Args) == 1 {
+		fmt.Println(help)
 		return
 	}
 	var fixfromtm time.Time
@@ -2320,13 +2316,1034 @@ wlb软件交流QQ群:626303483
 	var timemin, timemax time.Time = time.Unix(0, 0), time.Unix(math.MaxInt64/2, 0)
 	var unknows []string
 	var sortp int
-
 	var fnrepts_find, fnrepts_repw string
 	var fnrepns_find, fnrepns_repw string
 	var ren_find, ren_repw string
-
 	ff = true
 	switch os.Args[1] {
+	case "help":
+		if len(os.Args) == 2 {
+			fmt.Println(help)
+			return
+		} else {
+			filterregex := os.Args[2]
+			re, ree := regexp.Compile("(?ism)" + filterregex)
+			if ree != nil {
+				pr("regex error", ree)
+				return
+			}
+			helpls := ssp(help, "\n")
+			for _, li := range helpls {
+				if re.MatchString(li) {
+					fmt.Println(li)
+				}
+			}
+			return
+		}
+	case "ReplaceManyTimes", "rmt":
+		ctt := fir(os.Args[2])
+		repfdwith := []string{}
+		var Find, Replace, Regex string
+		if fie(os.Args[3]) {
+			def := fir(os.Args[3])
+			for i := 0; i < len(def); i += 1 {
+				if i+len("Find=") < len(def) && bytes.Compare(def[i:i+len("Find=")], z("Find=")) == 0 {
+					i = i + len("Find=")
+					j := i
+					for ; j < len(def); j += 1 {
+						for j < len(def) && def[j] != '\n' {
+							j += 1
+						}
+						if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Rep")], z("Rep")) == 0 || bytes.Compare(def[j+1:j+1+len("Fin")], z("Fin")) == 0) {
+							break
+						}
+					}
+					Find = strs(s(def[i:j]))
+					repfdwith = append(repfdwith, "sf:"+Find)
+				} else if i+len("Replace=") < len(def) && bytes.Compare(def[i:i+len("Replace=")], z("Replace=")) == 0 {
+					i = i + len("Replace=")
+					j := i
+					for ; j < len(def); j += 1 {
+						for j < len(def) && def[j] != '\n' {
+							j += 1
+						}
+						if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Rep")], z("Rep")) == 0 || bytes.Compare(def[j+1:j+1+len("Fin")], z("Fin")) == 0) {
+							break
+						}
+					}
+					Replace = strs(s(def[i:j]))
+					repfdwith = append(repfdwith, Replace)
+				} else if i+len("Regex=") < len(def) && bytes.Compare(def[i:i+len("Regex=")], z("Regex=")) == 0 {
+					i = i + len("Regex=")
+					j := i
+					for ; j < len(def); j += 1 {
+						for j < len(def) && def[j] != '\n' {
+							j += 1
+						}
+						if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Rep")], z("Rep")) == 0 || bytes.Compare(def[j+1:j+1+len("Fin")], z("Fin")) == 0) {
+							break
+						}
+					}
+					Regex = strs(s(def[i:j]))
+					repfdwith = append(repfdwith, "rxf:"+Regex)
+				} else {
+					for i < len(def) && def[i] != '\n' {
+						i += 1
+					}
+				}
+			}
+		}
+		for i := 0; i < len(repfdwith); i += 2 {
+			if strings.HasPrefix(repfdwith[i], "sf:") {
+				repfdwith[i] = repfdwith[i][3:]
+				pr("Find", repfdwith[i], "Replace", repfdwith[i+1])
+				ctt = bytes.Replace(ctt, z(repfdwith[i]), z(repfdwith[i+1]), -1)
+			} else if strings.HasPrefix(repfdwith[i], "rxf:") {
+				repfdwith[i] = repfdwith[i][4:]
+				pr("Regex", repfdwith[i], "Replace", repfdwith[i+1])
+				ctt = zrprxexp(ctt, repfdwith[i], repfdwith[i+1], -1)
+			}
+		}
+		fiw(os.Args[2]+".reprl", ctt)
+		pr("完成")
+		return
+	case "GenerateGoDoByTypeFunc", "ggdbtf":
+		var ErrRet string
+		if len(os.Args) >= 5 {
+			ErrRet = os.Args[4]
+		}
+		var objpre, ObjsObjsRet, ObjsObjRet, ObjObjRet, ObjObjsRet, ObjsBasesRet, ObjsBaseRet, ObjBaseRet, ObjBasesRet, BasesObjsRet, BasesObjRet, BaseObjRet, BaseObjsRet, BasesBasesRet, BasesBaseRet, BaseBaseRet, BaseBasesRet, ObjNilRet, BaseNilRet, NilObjRet, NilBaseRet, NilNilRet string
+		BaseBaseRet = os.Args[3]
+		if len(os.Args) >= 6 {
+			objpre = os.Args[5]
+		}
+		for i := 0; i < len(os.Args); i += 1 {
+			if strings.HasPrefix(os.Args[i], "ObjsBasesRet=") {
+				ObjBaseRet = os.Args[i][len("ObjsBasesRet="):]
+				ObjBaseRet = strings.ReplaceAll(ObjBaseRet, "\\n", "\n")
+				ObjBaseRet = strings.ReplaceAll(ObjBaseRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "ObjsBaseRet=") {
+				ObjBaseRet = os.Args[i][len("ObjsBaseRet="):]
+				ObjBaseRet = strings.ReplaceAll(ObjBaseRet, "\\n", "\n")
+				ObjBaseRet = strings.ReplaceAll(ObjBaseRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "ObjBaseRet=") {
+				ObjBaseRet = os.Args[i][len("ObjBaseRet="):]
+				ObjBaseRet = strings.ReplaceAll(ObjBaseRet, "\\n", "\n")
+				ObjBaseRet = strings.ReplaceAll(ObjBaseRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "ObjBasesRet=") {
+				ObjBaseRet = os.Args[i][len("ObjBasesRet="):]
+				ObjBaseRet = strings.ReplaceAll(ObjBaseRet, "\\n", "\n")
+				ObjBaseRet = strings.ReplaceAll(ObjBaseRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "ObjsObjsRet=") {
+				ObjObjRet = os.Args[i][len("ObjsObjsRet="):]
+				ObjObjRet = strings.ReplaceAll(ObjObjRet, "\\n", "\n")
+				ObjObjRet = strings.ReplaceAll(ObjObjRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "ObjsObjRet=") {
+				ObjObjRet = os.Args[i][len("ObjsObjRet="):]
+				ObjObjRet = strings.ReplaceAll(ObjObjRet, "\\n", "\n")
+				ObjObjRet = strings.ReplaceAll(ObjObjRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "ObjObjRet=") {
+				ObjObjRet = os.Args[i][len("ObjObjRet="):]
+				ObjObjRet = strings.ReplaceAll(ObjObjRet, "\\n", "\n")
+				ObjObjRet = strings.ReplaceAll(ObjObjRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "ObjObjsRet=") {
+				ObjObjRet = os.Args[i][len("ObjObjsRet="):]
+				ObjObjRet = strings.ReplaceAll(ObjObjRet, "\\n", "\n")
+				ObjObjRet = strings.ReplaceAll(ObjObjRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "BasesObjsRet=") {
+				BaseObjRet = os.Args[i][len("BasesObjsRet="):]
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\n", "\n")
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "BasesObjRet=") {
+				BaseObjRet = os.Args[i][len("BasesObjRet="):]
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\n", "\n")
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "BaseObjRet=") {
+				BaseObjRet = os.Args[i][len("BaseObjRet="):]
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\n", "\n")
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "BaseObjsRet=") {
+				BaseObjRet = os.Args[i][len("BaseObjsRet="):]
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\n", "\n")
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "BasesBasesRet=") {
+				BaseObjRet = os.Args[i][len("BasesBasesRet="):]
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\n", "\n")
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "BasesBaseRet=") {
+				BaseObjRet = os.Args[i][len("BasesBaseRet="):]
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\n", "\n")
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "BaseBaseRet=") {
+				BaseObjRet = os.Args[i][len("BaseBaseRet="):]
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\n", "\n")
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "BaseBasesRet=") {
+				BaseObjRet = os.Args[i][len("BaseBasesRet="):]
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\n", "\n")
+				BaseObjRet = strings.ReplaceAll(BaseObjRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "ObjNilRet=") {
+				ObjNilRet = os.Args[i][len("ObjNilRet="):]
+				ObjNilRet = strings.ReplaceAll(ObjNilRet, "\\n", "\n")
+				ObjNilRet = strings.ReplaceAll(ObjNilRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "BaseNilRet=") {
+				BaseNilRet = os.Args[i][len("BaseNilRet="):]
+				BaseNilRet = strings.ReplaceAll(BaseNilRet, "\\n", "\n")
+				BaseNilRet = strings.ReplaceAll(BaseNilRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "NilObjRet=") {
+				NilObjRet = os.Args[i][len("NilObjRet="):]
+				NilObjRet = strings.ReplaceAll(NilObjRet, "\\n", "\n")
+				NilObjRet = strings.ReplaceAll(NilObjRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "NilBaseRet=") {
+				NilBaseRet = os.Args[i][len("NilBaseRet="):]
+				NilBaseRet = strings.ReplaceAll(NilBaseRet, "\\n", "\n")
+				NilBaseRet = strings.ReplaceAll(NilBaseRet, "\\t", "\t")
+			} else if strings.HasPrefix(os.Args[i], "NilNilRet=") {
+				NilNilRet = os.Args[i][len("NilNilRet="):]
+				NilNilRet = strings.ReplaceAll(NilNilRet, "\\n", "\n")
+				NilNilRet = strings.ReplaceAll(NilNilRet, "\\t", "\t")
+			} else if fie(os.Args[i]) {
+				def := fir(os.Args[i])
+				for i := 0; i < len(def); i += 1 {
+					if i+len("ObjsBasesRet=") < len(def) && bytes.Compare(def[i:i+len("ObjsBasesRet=")], z("ObjsBasesRet=")) == 0 {
+						i = i + len("ObjsBasesRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						ObjsBasesRet = strs(s(def[i:j]))
+					} else if i+len("ObjsBaseRet=") < len(def) && bytes.Compare(def[i:i+len("ObjsBaseRet=")], z("ObjsBaseRet=")) == 0 {
+						i = i + len("ObjsBaseRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						ObjsBaseRet = strs(s(def[i:j]))
+					} else if i+len("ObjBaseRet=") < len(def) && bytes.Compare(def[i:i+len("ObjBaseRet=")], z("ObjBaseRet=")) == 0 {
+						i = i + len("ObjBaseRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						ObjBaseRet = strs(s(def[i:j]))
+					} else if i+len("ObjBasesRet=") < len(def) && bytes.Compare(def[i:i+len("ObjBasesRet=")], z("ObjBasesRet=")) == 0 {
+						i = i + len("ObjBasesRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						ObjBasesRet = strs(s(def[i:j]))
+					} else if i+len("ObjsObjsRet=") < len(def) && bytes.Compare(def[i:i+len("ObjsObjsRet=")], z("ObjsObjsRet=")) == 0 {
+						i = i + len("ObjsObjsRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						ObjsObjsRet = strs(s(def[i:j]))
+					} else if i+len("ObjsObjRet=") < len(def) && bytes.Compare(def[i:i+len("ObjsObjRet=")], z("ObjsObjRet=")) == 0 {
+						i = i + len("ObjsObjRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						ObjsObjRet = strs(s(def[i:j]))
+					} else if i+len("ObjObjRet=") < len(def) && bytes.Compare(def[i:i+len("ObjObjRet=")], z("ObjObjRet=")) == 0 {
+						i = i + len("ObjObjRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						ObjObjRet = strs(s(def[i:j]))
+					} else if i+len("ObjObjsRet=") < len(def) && bytes.Compare(def[i:i+len("ObjObjsRet=")], z("ObjObjsRet=")) == 0 {
+						i = i + len("ObjObjsRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						ObjObjsRet = strs(s(def[i:j]))
+					} else if i+len("BasesObjsRet=") < len(def) && bytes.Compare(def[i:i+len("BasesObjsRet=")], z("BasesObjsRet=")) == 0 {
+						i = i + len("BasesObjsRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						BasesObjsRet = strs(s(def[i:j]))
+					} else if i+len("BasesObjRet=") < len(def) && bytes.Compare(def[i:i+len("BasesObjRet=")], z("BasesObjRet=")) == 0 {
+						i = i + len("BasesObjRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						BasesObjRet = strs(s(def[i:j]))
+					} else if i+len("BaseObjRet=") < len(def) && bytes.Compare(def[i:i+len("BaseObjRet=")], z("BaseObjRet=")) == 0 {
+						i = i + len("BaseObjRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						BaseObjRet = strs(s(def[i:j]))
+					} else if i+len("BaseObjsRet=") < len(def) && bytes.Compare(def[i:i+len("BaseObjsRet=")], z("BaseObjsRet=")) == 0 {
+						i = i + len("BaseObjsRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						BaseObjsRet = strs(s(def[i:j]))
+					} else if i+len("BasesBasesRet=") < len(def) && bytes.Compare(def[i:i+len("BasesBasesRet=")], z("BasesBasesRet=")) == 0 {
+						i = i + len("BasesBasesRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						BasesBasesRet = strs(s(def[i:j]))
+					} else if i+len("BasesBaseRet=") < len(def) && bytes.Compare(def[i:i+len("BasesBaseRet=")], z("BasesBaseRet=")) == 0 {
+						i = i + len("BasesBaseRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						BasesBaseRet = strs(s(def[i:j]))
+					} else if i+len("BaseBaseRet=") < len(def) && bytes.Compare(def[i:i+len("BaseBaseRet=")], z("BaseBaseRet=")) == 0 {
+						i = i + len("BaseBaseRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						BaseBaseRet = strs(s(def[i:j]))
+					} else if i+len("BaseBasesRet=") < len(def) && bytes.Compare(def[i:i+len("BaseBasesRet=")], z("BaseBasesRet=")) == 0 {
+						i = i + len("BaseBasesRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						BaseBasesRet = strs(s(def[i:j]))
+					} else if i+len("ObjNilRet=") < len(def) && bytes.Compare(def[i:i+len("ObjNilRet=")], z("ObjNilRet=")) == 0 {
+						i = i + len("ObjNilRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						ObjNilRet = strs(s(def[i:j]))
+					} else if i+len("BaseNilRet=") < len(def) && bytes.Compare(def[i:i+len("BaseNilRet=")], z("BaseNilRet=")) == 0 {
+						i = i + len("BaseNilRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						BaseNilRet = strs(s(def[i:j]))
+					} else if i+len("NilObjRet=") < len(def) && bytes.Compare(def[i:i+len("NilObjRet=")], z("NilObjRet=")) == 0 {
+						i = i + len("NilObjRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						NilObjRet = strs(s(def[i:j]))
+					} else if i+len("NilBaseRet=") < len(def) && bytes.Compare(def[i:i+len("NilBaseRet=")], z("NilBaseRet=")) == 0 {
+						i = i + len("NilBaseRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						NilBaseRet = strs(s(def[i:j]))
+					} else if i+len("NilNilRet=") < len(def) && bytes.Compare(def[i:i+len("NilNilRet=")], z("NilNilRet=")) == 0 {
+						i = i + len("NilNilRet=")
+						j := i
+						for ; j < len(def); j += 1 {
+							for j < len(def) && def[j] != '\n' {
+								j += 1
+							}
+							if j+4 < len(def) && (bytes.Compare(def[j+1:j+1+len("Obj")], z("Obj")) == 0 || bytes.Compare(def[j+1:j+1+len("Bas")], z("Bas")) == 0 || bytes.Compare(def[j+1:j+1+len("Nil")], z("Nil")) == 0) {
+								break
+							}
+						}
+						NilNilRet = strs(s(def[i:j]))
+					} else {
+						for i < len(def) && def[i] != '\n' {
+							i += 1
+						}
+					}
+				}
+				break
+			}
+		}
+		pr(">ObjsObjsRet", ObjsObjsRet)
+		pr(">ObjsObjRet", ObjsObjRet)
+		pr(">ObjObjRet", ObjObjRet)
+		pr(">ObjObjsRet", ObjObjsRet)
+		pr(">ObjsBasesRet", ObjsBasesRet)
+		pr(">ObjsBaseRet", ObjsBaseRet)
+		pr(">ObjBaseRet", ObjBaseRet)
+		pr(">ObjBasesRet", ObjBasesRet)
+		pr(">BasesObjsRet", BasesObjsRet)
+		pr(">BasesObjRet", BasesObjRet)
+		pr(">BaseObjRet", BaseObjRet)
+		pr(">BaseObjsRet", BaseObjsRet)
+		pr(">BasesBasesRet", BasesBasesRet)
+		pr(">BasesBaseRet", BasesBaseRet)
+		pr(">BaseBaseRet", BaseBaseRet)
+		pr(">BaseBasesRet", BaseBasesRet)
+		pr(">ObjNilRet", ObjNilRet)
+		pr(">BaseNilRet", BaseNilRet)
+		pr(">NilObjRet", NilObjRet)
+		pr(">NilBaseRet", NilBaseRet)
+		pr(">NilNilRet", NilNilRet)
+
+		ts := strings.Split(os.Args[2], "|")
+		ts1 := []s{}
+		ts2 := []s{}
+		for _, tna := range ts {
+			if objpre != "" && strings.HasPrefix(tna, objpre) {
+				ts2 = append(ts2, tna)
+			} else {
+				ts1 = append(ts1, tna)
+			}
+		}
+		ts2 = append(ts2, "nil")
+		ts1 = append(ts1, "nil")
+		funccode := []byte{}
+		funccode = append(funccode, z(res("\t", 0)+"func GenerateFunc(left,right any) (out any) {\n")...)
+		funccode = append(funccode, z(res("\t", 1)+"switch obj1:=left.(type) {\n")...)
+		tpl := func(a string) string {
+			if strings.HasPrefix(a, "[]") {
+				return a
+			} else {
+				return "[]" + a
+			}
+		}
+		objispl := func(a string) bool {
+			a = strr(a, " \t[]")
+			if strings.HasSuffix(a, "s") {
+				return true
+			}
+			return false
+		}
+		baispl := func(a string) bool {
+			if strings.HasPrefix(a, "[]") {
+				return true
+			}
+			return false
+		}
+		tma := func(tys ...string) string {
+			nums := []int{}
+			for _, ty := range tys {
+				nz := []byte{}
+				for i := 0; i < len(ty); i += 1 {
+					if uuisd(ty[i]) {
+						nz = append(nz, ty[i])
+					}
+				}
+				nums = append(nums, sI(s(nz)))
+			}
+			sort.Ints(nums)
+			for _, ty := range tys {
+				if strings.Index(ty, Is(nums[len(nums)-1])) != -1 {
+					return strl(ty, "[]")
+				}
+			}
+			return strl(tys[0], "[]")
+		}
+		tmas := func(tys ...string) string {
+			nums := []int{}
+			for _, ty := range tys {
+				nz := []byte{}
+				for i := 0; i < len(ty); i += 1 {
+					if uuisd(ty[i]) {
+						nz = append(nz, ty[i])
+					}
+				}
+				nums = append(nums, sI(s(nz)))
+			}
+			sort.Ints(nums)
+			for _, ty := range tys {
+				if strings.Index(ty, Is(nums[len(nums)-1])) != -1 {
+					if strings.HasPrefix(ty, "[]") {
+						return ty
+					} else {
+						return "[]" + ty
+					}
+				}
+			}
+			if strings.HasPrefix(tys[0], "[]") {
+				return tys[0]
+			} else {
+				return "[]" + tys[0]
+			}
+		}
+		for _, tna2 := range ts2 {
+			if tna2 != "nil" {
+				funccode = append(funccode, z(res("\t", 1)+"case "+tna2+":\n")...)
+				funccode = append(funccode, z(res("\t", 2)+"switch obj2:=right.(type) {\n")...)
+				for _, tna22 := range ts2 {
+					if tna22 != "nil" {
+						funccode = append(funccode, z(res("\t", 2)+"case "+tna22+":\n")...)
+						var ret string
+						if objispl(tna2) && objispl(tna22) {
+							ret = res("\t", 3) + strings.ReplaceAll(ObjsObjsRet, "TypeMaxs", tmas(tna2, tna22)) + "\n"
+							ret = strings.ReplaceAll(ret, "TypeMax", tma(tna2, tna22))
+							ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1s", tpl(tna2)), "Obj2s", tpl(tna22))
+							ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1", tna2), "Obj2", tna22)
+							ret = strings.ReplaceAll(ret, "Type1", tna2)
+							ret = strings.ReplaceAll(ret, "Type2", tna22)
+						} else if objispl(tna2) && objispl(tna22) == false {
+							ret = res("\t", 3) + strings.ReplaceAll(ObjsObjRet, "TypeMaxs", tmas(tna2, tna22)) + "\n"
+							ret = strings.ReplaceAll(ret, "TypeMax", tma(tna2, tna22))
+							ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1s", tpl(tna2)), "Obj2s", tpl(tna22))
+							ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1", tna2), "Obj2", tna22)
+							ret = strings.ReplaceAll(ret, "Type1", tna2)
+							ret = strings.ReplaceAll(ret, "Type2", tna22)
+						} else if objispl(tna2) == false && objispl(tna22) == false {
+							ret = res("\t", 3) + strings.ReplaceAll(ObjObjRet, "TypeMaxs", tmas(tna2, tna22)) + "\n"
+							ret = strings.ReplaceAll(ret, "TypeMax", tma(tna2, tna22))
+							ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1s", tpl(tna2)), "Obj2s", tpl(tna22))
+							ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1", tna2), "Obj2", tna22)
+							ret = strings.ReplaceAll(ret, "Type1", tna2)
+							ret = strings.ReplaceAll(ret, "Type2", tna22)
+						} else if objispl(tna2) == false && objispl(tna22) {
+							ret = res("\t", 3) + strings.ReplaceAll(ObjObjsRet, "TypeMaxs", tmas(tna2, tna22)) + "\n"
+							ret = strings.ReplaceAll(ret, "TypeMax", tma(tna2, tna22))
+							ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1s", tpl(tna2)), "Obj2s", tpl(tna22))
+							ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1", tna2), "Obj2", tna22)
+							ret = strings.ReplaceAll(ret, "Type1", tna2)
+							ret = strings.ReplaceAll(ret, "Type2", tna22)
+						}
+						retls := ssp(strs(ret), "\n")
+						delta := 0
+						for _, rli := range retls {
+							rli = strs(rli)
+							if len(rli) > 0 && rli[0] == '}' {
+								delta -= 1
+							}
+							funccode = append(funccode, z(res("\t", 3+delta))...)
+							funccode = append(funccode, z(rli)...)
+							if len(rli) > 0 && rli[len(rli)-1] == '{' {
+								delta += 1
+							}
+							funccode = append(funccode, '\n')
+						}
+					} else {
+						if ObjNilRet != "" {
+							funccode = append(funccode, z(res("\t", 2)+"case nil:\n")...)
+							ret := res("\t", 3) + strings.ReplaceAll(ObjNilRet, "Obj1s", tpl(tna2)) + "\n"
+							ret = strings.ReplaceAll(ret, "Obj1", tna2)
+							ret = strings.ReplaceAll(ret, "Type1", tna2)
+							ret = strings.ReplaceAll(ret, "Type2", "nil")
+							retls := ssp(strs(ret), "\n")
+							delta := 0
+							for _, rli := range retls {
+								rli = strs(rli)
+								funccode = append(funccode, z(res("\t", 3+delta))...)
+								funccode = append(funccode, z(rli)...)
+								if len(rli) > 0 && rli[len(rli)-1] == '{' {
+									delta += 1
+								} else if len(rli) > 0 && rli[0] == '}' {
+									delta -= 1
+								}
+							}
+							funccode = append(funccode, '\n')
+						}
+						funccode = append(funccode, z(res("\t", 2)+"default:\n")...)
+						funccode = append(funccode, z(res("\t", 3)+"switch ba2:=right.(type) {\n")...)
+						for _, tna1 := range ts1 {
+							if tna1 != "nil" {
+								funccode = append(funccode, z(res("\t", 3)+"case "+tna1+":\n")...)
+								var ret string
+								if objispl(tna2) && baispl(tna1) {
+									ret = res("\t", 4) + strings.ReplaceAll(ObjsBasesRet, "TypeMaxs", tmas(tna2, tna1)) + "\n"
+									ret = strings.ReplaceAll(ret, "TypeMax", tma(tna2, tna1))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1s", tpl(tna2)), "Base2s", tpl(tna1))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1", tna2), "Base2", tna1)
+									ret = strings.ReplaceAll(ret, "Type1", tna2)
+									ret = strings.ReplaceAll(ret, "Type2", tna2)
+								} else if objispl(tna2) && baispl(tna1) == false {
+									ret = res("\t", 4) + strings.ReplaceAll(ObjsBaseRet, "TypeMaxs", tmas(tna2, tna1)) + "\n"
+									ret = strings.ReplaceAll(ret, "TypeMax", tma(tna2, tna1))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1s", tpl(tna2)), "Base2s", tpl(tna1))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1", tna2), "Base2", tna1)
+									ret = strings.ReplaceAll(ret, "Type1", tna2)
+									ret = strings.ReplaceAll(ret, "Type2", tna2)
+								} else if objispl(tna2) == false && baispl(tna1) == false {
+									ret = res("\t", 4) + strings.ReplaceAll(ObjBaseRet, "TypeMaxs", tmas(tna2, tna1)) + "\n"
+									ret = strings.ReplaceAll(ret, "TypeMax", tma(tna2, tna1))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1s", tpl(tna2)), "Base2s", tpl(tna1))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1", tna2), "Base2", tna1)
+									ret = strings.ReplaceAll(ret, "Type1", tna2)
+									ret = strings.ReplaceAll(ret, "Type2", tna2)
+								} else if objispl(tna2) == false && baispl(tna1) {
+									ret = res("\t", 4) + strings.ReplaceAll(ObjBasesRet, "TypeMaxs", tmas(tna2, tna1)) + "\n"
+									ret = strings.ReplaceAll(ret, "TypeMax", tma(tna2, tna1))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1s", tpl(tna2)), "Base2s", tpl(tna1))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Obj1", tna2), "Base2", tna1)
+									ret = strings.ReplaceAll(ret, "Type1", tna2)
+									ret = strings.ReplaceAll(ret, "Type2", tna2)
+								}
+								retls := ssp(strs(ret), "\n")
+								delta := 0
+								for _, rli := range retls {
+									rli = strs(rli)
+									if len(rli) > 0 && rli[0] == '}' {
+										delta -= 1
+									}
+									funccode = append(funccode, z(res("\t", 4+delta))...)
+									funccode = append(funccode, z(rli)...)
+									if len(rli) > 0 && rli[len(rli)-1] == '{' {
+										delta += 1
+									}
+									funccode = append(funccode, '\n')
+								}
+							}
+						}
+						if ObjNilRet != "" {
+							funccode = append(funccode, z(res("\t", 3)+"case nil:\n")...)
+							ret := res("\t", 4) + strings.ReplaceAll(ObjNilRet, "Obj1s", tpl(tna2)) + "\n"
+							ret = strings.ReplaceAll(ret, "Obj1", tna2)
+							ret = strings.ReplaceAll(ret, "Type1", tna22)
+							ret = strings.ReplaceAll(ret, "Type2", "nil")
+							retls := ssp(strs(ret), "\n")
+							delta := 0
+							for _, rli := range retls {
+								rli = strs(rli)
+								funccode = append(funccode, z(res("\t", 3+delta))...)
+								funccode = append(funccode, z(rli)...)
+								if len(rli) > 0 && rli[len(rli)-1] == '{' {
+									delta += 1
+								} else if len(rli) > 0 && rli[0] == '}' {
+									delta -= 1
+								}
+							}
+							funccode = append(funccode, '\n')
+						}
+						funccode = append(funccode, z(res("\t", 3)+"default:\n")...)
+						funccode = append(funccode, z(res("\t", 4)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", "tna22"), "Type2", "ba2")+"\n")...)
+						funccode = append(funccode, z(res("\t", 3)+"}\n")...)
+					}
+				}
+				funccode = append(funccode, z(res("\t", 2)+"}\n")...)
+			} else {
+				if NilObjRet != "" || NilBaseRet != "" || NilNilRet != "" {
+					funccode = append(funccode, z(res("\t", 1)+"case nil:\n")...)
+					if NilObjRet != "" || NilNilRet != "" {
+						if NilObjRet != "" {
+							funccode = append(funccode, z(res("\t", 2)+"switch obj2:=ObjTypes.(type) {\n")...)
+							for _, tna22 := range ts2 {
+								if tna22 != "nil" {
+									funccode = append(funccode, z(res("\t", 2)+"case "+tna22+":\n")...)
+									ret := res("\t", 3) + strings.ReplaceAll(NilObjRet, "Obj2s", tpl(tna2)) + "\n"
+									ret = strings.ReplaceAll(ret, "Obj2", tna2)
+									ret = strings.ReplaceAll(ret, "Type1", "nil")
+									ret = strings.ReplaceAll(ret, "Type2", tna22)
+									retls := ssp(strs(ret), "\n")
+									delta := 0
+									for _, rli := range retls {
+										rli = strs(rli)
+										funccode = append(funccode, z(res("\t", 3+delta))...)
+										funccode = append(funccode, z(rli)...)
+										if len(rli) > 0 && rli[len(rli)-1] == '{' {
+											delta += 1
+										} else if len(rli) > 0 && rli[0] == '}' {
+											delta -= 1
+										}
+									}
+									funccode = append(funccode, '\n')
+								} else {
+									if NilNilRet != "" {
+										funccode = append(funccode, z(res("\t", 2)+"case nil:\n")...)
+										funccode = append(funccode, z(res("\t", 3)+NilNilRet+"\n")...)
+									}
+									funccode = append(funccode, z(res("\t", 2)+"default:\n")...)
+									funccode = append(funccode, z(res("\t", 3)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", "nil"), "Type2", "obj2")+"\n")...)
+								}
+							}
+						} else if NilNilRet != "" {
+							for _, tna22 := range ts2 {
+								if tna22 != "nil" {
+								} else {
+									if NilNilRet != "" {
+										funccode = append(funccode, z(res("\t", 2)+"case nil:\n")...)
+										funccode = append(funccode, z(res("\t", 3)+NilNilRet+"\n")...)
+									}
+									funccode = append(funccode, z(res("\t", 2)+"default:\n")...)
+									funccode = append(funccode, z(res("\t", 3)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", "nil"), "Type2", "nil")+"\n")...)
+								}
+							}
+						}
+						funccode = append(funccode, z(res("\t", 2)+"}\n")...)
+					}
+					if NilBaseRet != "" || NilNilRet != "" {
+						funccode = append(funccode, z(res("\t", 2)+"switch ba2:=BaseTypes.(type) {\n")...)
+						if NilBaseRet != "" {
+							for _, tna1 := range ts1 {
+								if tna1 != "nil" {
+									funccode = append(funccode, z(res("\t", 2)+"case "+tna1+":\n")...)
+									ret := res("\t", 3) + strings.ReplaceAll(ObjBaseRet, "Base2s", tpl(tna1)) + "\n"
+									ret = strings.ReplaceAll(ret, "Base2", tna1)
+									ret = strings.ReplaceAll(ret, "Type1", "nil")
+									ret = strings.ReplaceAll(ret, "Type2", tna1)
+									retls := ssp(strs(ret), "\n")
+									delta := 0
+									for _, rli := range retls {
+										rli = strs(rli)
+										funccode = append(funccode, z(res("\t", 3+delta))...)
+										funccode = append(funccode, z(rli)...)
+										if len(rli) > 0 && rli[len(rli)-1] == '{' {
+											delta += 1
+										} else if len(rli) > 0 && rli[0] == '}' {
+											delta -= 1
+										}
+									}
+									funccode = append(funccode, '\n')
+								} else {
+									if NilNilRet != "" {
+										funccode = append(funccode, z(res("\t", 2)+"case nil:\n")...)
+										funccode = append(funccode, z(res("\t", 3)+NilNilRet+"\n")...)
+									}
+									funccode = append(funccode, z(res("\t", 2)+"default:\n")...)
+									funccode = append(funccode, z(res("\t", 3)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", "nil"), "Type2", "ba2")+"\n")...)
+								}
+							}
+						} else if NilNilRet != "" {
+							for _, tna22 := range ts2 {
+								if tna22 != "nil" {
+								} else {
+									if NilNilRet != "" {
+										funccode = append(funccode, z(res("\t", 2)+"case nil:\n")...)
+										funccode = append(funccode, z(res("\t", 3)+NilNilRet+"\n")...)
+									}
+									funccode = append(funccode, z(res("\t", 2)+"default:\n")...)
+									funccode = append(funccode, z(res("\t", 3)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", "nil"), "Type2", "nil")+"\n")...)
+								}
+							}
+						}
+						funccode = append(funccode, z(res("\t", 2)+"}\n")...)
+					}
+				}
+				funccode = append(funccode, z(res("\t", 1)+"default:\n")...)
+				funccode = append(funccode, z(res("\t", 2)+"switch ba1:=left.(type) {\n")...)
+				for _, tna1 := range ts1 {
+					if tna1 != "nil" {
+						funccode = append(funccode, z(res("\t", 2)+"case "+tna1+":\n")...)
+						funccode = append(funccode, z(res("\t", 3)+"switch obj2:=right.(type) {\n")...)
+						for _, tna22 := range ts2 {
+							if tna22 != "nil" {
+								funccode = append(funccode, z(res("\t", 3)+"case "+tna22+":\n")...)
+								var ret string
+								if baispl(tna1) && objispl(tna22) {
+									ret = res("\t", 4) + strings.ReplaceAll(BasesObjsRet, "TypeMaxs", tmas(tna1, tna22)) + "\n"
+									ret = strings.ReplaceAll(ret, "TypeMax", tma(tna1, tna22))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1s", tpl(tna1)), "Obj2s", tpl(tna22))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1", tna1), "Obj2", tna22)
+									ret = strings.ReplaceAll(ret, "Type1", tna1)
+									ret = strings.ReplaceAll(ret, "Type2", tna1)
+								} else if baispl(tna1) && objispl(tna22) == false {
+									ret = res("\t", 4) + strings.ReplaceAll(BasesObjRet, "TypeMaxs", tmas(tna1, tna22)) + "\n"
+									ret = strings.ReplaceAll(ret, "TypeMax", tma(tna1, tna22))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1s", tpl(tna1)), "Obj2s", tpl(tna22))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1", tna1), "Obj2", tna22)
+									ret = strings.ReplaceAll(ret, "Type1", tna1)
+									ret = strings.ReplaceAll(ret, "Type2", tna1)
+								} else if baispl(tna1) == false && objispl(tna22) == false {
+									ret = res("\t", 4) + strings.ReplaceAll(BaseObjRet, "TypeMaxs", tmas(tna1, tna22)) + "\n"
+									ret = strings.ReplaceAll(ret, "TypeMax", tma(tna1, tna22))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1s", tpl(tna1)), "Obj2s", tpl(tna22))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1", tna1), "Obj2", tna22)
+									ret = strings.ReplaceAll(ret, "Type1", tna1)
+									ret = strings.ReplaceAll(ret, "Type2", tna1)
+								} else if baispl(tna1) == false && objispl(tna22) {
+									ret = res("\t", 4) + strings.ReplaceAll(BaseObjsRet, "TypeMaxs", tmas(tna1, tna22)) + "\n"
+									ret = strings.ReplaceAll(ret, "TypeMax", tma(tna1, tna22))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1s", tpl(tna1)), "Obj2s", tpl(tna22))
+									ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1", tna1), "Obj2", tna22)
+									ret = strings.ReplaceAll(ret, "Type1", tna1)
+									ret = strings.ReplaceAll(ret, "Type2", tna1)
+								}
+								retls := ssp(strs(ret), "\n")
+								delta := 0
+								for _, rli := range retls {
+									rli = strs(rli)
+									if len(rli) > 0 && rli[0] == '}' {
+										delta -= 1
+									}
+									funccode = append(funccode, z(res("\t", 4+delta))...)
+									funccode = append(funccode, z(rli)...)
+									if len(rli) > 0 && rli[len(rli)-1] == '{' {
+										delta += 1
+									}
+									funccode = append(funccode, '\n')
+								}
+							} else {
+								if BaseNilRet != "" {
+									funccode = append(funccode, z(res("\t", 3)+"case nil:\n")...)
+									ret := res("\t", 4) + strings.ReplaceAll(BaseNilRet, "Base1s", tpl(tna1)) + "\n"
+									ret = strings.ReplaceAll(ret, "Base1", tna1)
+									ret = strings.ReplaceAll(ret, "Type1", tna1)
+									ret = strings.ReplaceAll(ret, "Type2", "nil")
+									retls := ssp(strs(ret), "\n")
+									delta := 0
+									for _, rli := range retls {
+										rli = strs(rli)
+										funccode = append(funccode, z(res("\t", 3+delta))...)
+										funccode = append(funccode, z(rli)...)
+										if len(rli) > 0 && rli[len(rli)-1] == '{' {
+											delta += 1
+										} else if len(rli) > 0 && rli[0] == '}' {
+											delta -= 1
+										}
+									}
+									funccode = append(funccode, '\n')
+								}
+								funccode = append(funccode, z(res("\t", 3)+"default:\n")...)
+								funccode = append(funccode, z(res("\t", 4)+"switch ba2:=right.(type) {\n")...)
+								for _, tna2 := range ts1 {
+									if tna2 != "nil" {
+										funccode = append(funccode, z(res("\t", 4)+"case "+tna2+":\n")...)
+										var ret string
+										if baispl(tna1) && baispl(tna2) {
+											ret = res("\t", 5) + strings.ReplaceAll(BasesBasesRet, "TypeMaxs", tmas(tna1, tna2)) + "\n"
+											ret = strings.ReplaceAll(ret, "TypeMax", tma(tna1, tna2))
+											ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1s", tpl(tna1)), "Base2s", tpl(tna2))
+											ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1", tna1), "Base2", tna2)
+											ret = strings.ReplaceAll(ret, "Type1", tna1)
+											ret = strings.ReplaceAll(ret, "Type2", tna2)
+										} else if baispl(tna1) && baispl(tna2) == false {
+											ret = res("\t", 5) + strings.ReplaceAll(BasesBaseRet, "TypeMaxs", tmas(tna1, tna2)) + "\n"
+											ret = strings.ReplaceAll(ret, "TypeMax", tma(tna1, tna2))
+											ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1s", tpl(tna1)), "Base2s", tpl(tna2))
+											ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1", tna1), "Base2", tna2)
+											ret = strings.ReplaceAll(ret, "Type1", tna1)
+											ret = strings.ReplaceAll(ret, "Type2", tna2)
+										} else if baispl(tna1) == false && baispl(tna2) == false {
+											ret = res("\t", 5) + strings.ReplaceAll(BaseBaseRet, "TypeMaxs", tmas(tna1, tna2)) + "\n"
+											ret = strings.ReplaceAll(ret, "TypeMax", tma(tna1, tna2))
+											ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1s", tpl(tna1)), "Base2s", tpl(tna2))
+											ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1", tna1), "Base2", tna2)
+											ret = strings.ReplaceAll(ret, "Type1", tna1)
+											ret = strings.ReplaceAll(ret, "Type2", tna2)
+										} else if baispl(tna1) == false && baispl(tna2) {
+											ret = res("\t", 5) + strings.ReplaceAll(BaseBasesRet, "TypeMaxs", tmas(tna1, tna2)) + "\n"
+											ret = strings.ReplaceAll(ret, "TypeMax", tma(tna1, tna2))
+											ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1s", tpl(tna1)), "Base2s", tpl(tna2))
+											ret = strings.ReplaceAll(strings.ReplaceAll(ret, "Base1", tna1), "Base2", tna2)
+											ret = strings.ReplaceAll(ret, "Type1", tna1)
+											ret = strings.ReplaceAll(ret, "Type2", tna2)
+										}
+										retls := ssp(strs(ret), "\n")
+										delta := 0
+										for _, rli := range retls {
+											rli = strs(rli)
+											if len(rli) > 0 && rli[0] == '}' {
+												delta -= 1
+											}
+											funccode = append(funccode, z(res("\t", 5+delta))...)
+											funccode = append(funccode, z(rli)...)
+											if len(rli) > 0 && rli[len(rli)-1] == '{' {
+												delta += 1
+											}
+											funccode = append(funccode, '\n')
+										}
+									}
+								}
+								if BaseNilRet != "" {
+									funccode = append(funccode, z(res("\t", 4)+"case nil:\n")...)
+									ret := res("\t", 5) + strings.ReplaceAll(BaseNilRet, "Base1s", tpl(tna1)) + "\n"
+									ret = strings.ReplaceAll(BaseNilRet, "Base1", tna1)
+									ret = strings.ReplaceAll(BaseNilRet, "Type1", tna1)
+									ret = strings.ReplaceAll(BaseNilRet, "Type2", "nil")
+									retls := ssp(strs(ret), "\n")
+									delta := 0
+									for _, rli := range retls {
+										rli = strs(rli)
+										if len(rli) > 0 && rli[0] == '}' {
+											delta -= 1
+										}
+										funccode = append(funccode, z(res("\t", 3+delta))...)
+										funccode = append(funccode, z(rli)...)
+										if len(rli) > 0 && rli[len(rli)-1] == '{' {
+											delta += 1
+										}
+									}
+									funccode = append(funccode, '\n')
+								}
+								funccode = append(funccode, z(res("\t", 4)+"default:\n")...)
+								funccode = append(funccode, z(res("\t", 5)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", tna22), "Type2", "ba2")+"\n")...)
+								funccode = append(funccode, z(res("\t", 4)+"}\n")...)
+							}
+						}
+						funccode = append(funccode, z(res("\t", 3)+"}\n")...)
+					}
+				}
+				funccode = append(funccode, z(res("\t", 2)+"}\n")...)
+			}
+		}
+		funccode = append(funccode, z(res("\t", 1)+"}\n")...)
+		funccode = append(funccode, z(res("\t", 0)+"}\n")...)
+		pr(s(funccode))
+		return
+	case "FileLinesCompare", "flc":
+		notin2, notin1, sames := FileLinesCompare(os.Args[2], os.Args[3])
+		outfile := "FileLinesCompare" + nowfnt() + ".log"
+		ff := opennewf(outfile)
+		ff.Write(z("not in 2 " + os.Args[3] + " lines:\n"))
+		for _, li := range notin2 {
+			ff.Write(z(li + "\n"))
+		}
+		ff.Write(z("not in 1 " + os.Args[2] + " lines:\n"))
+		for _, li := range notin1 {
+			ff.Write(z(li + "\n"))
+		}
+		ff.Write(z("same lines:\n"))
+		for _, li := range sames {
+			ff.Write(z(li + "\n"))
+		}
+		ff.Close()
+		pr("成功输出到文件:", outfile)
+		return
+	case "DirFilesToStringAndJoin", "dftsj":
+		ens, _ := os.ReadDir(os.Args[2])
+		ctt := []byte{}
+		for _, en := range ens {
+			if !en.IsDir() {
+				ctt = append(ctt, z(senq(s(fir(os.Args[2]+"/"+en.Name())))+",\n")...)
+			}
+		}
+		fiw(os.Args[2]+"dirfiles.tostring.join", ctt)
+		return
+	case "FilesToStringAndJoin", "ftsj":
+		ctt := []byte{}
+		for i := 2; i < len(os.Args); i += 1 {
+			ctt = append(ctt, z(senq(s(fir(os.Args[i])))+"\n,")...)
+		}
+		fiw(os.Args[2]+"files.tostring.join", ctt)
+		return
+	case "FilesJoin", "fj":
+		ff := opennewf("filesjoin.log")
+		for i := 2; i < len(os.Args); i += 1 {
+			ff.Write(fir(os.Args[2]))
+		}
+		ff.Close()
+		return
+	case "FileSplit", "fs":
+		ff := openf(os.Args[2])
+		ffsize := fsize(ff)
+		sepsize := sd(os.Args[3])
+		buf := make([]byte, 256*1024)
+		for i := d0; i < ffsize; i = sepsize {
+			ff2 := opennewf(os.Args[2] + "." + ds(i/sepsize))
+			for j := d0; j < sepsize; j += 1 {
+				rd := d(256 * 1024)
+				if sepsize-j < 256*1024 {
+					rd = sepsize - j
+				}
+				rdn, rde := ff.Read(buf[:rd])
+				if rde == nil {
+					ff2.Write(buf[:rdn])
+				} else {
+					wpr("read error", rde, "sepsize", sepsize, "sepcur", j, "motherfilesize", ffsize)
+					break
+				}
+			}
+			ff2.Close()
+		}
+		ff.Close()
+		return
 	case "enxz":
 		ctt := fir(os.Args[2])
 		enflatectt := enxz(ctt, nil)
@@ -2370,14 +3387,10 @@ wlb软件交流QQ群:626303483
 	case "MemIndexDirHttp", "midh":
 		port := Is(1024 + rand.Intn(65536-10024))
 		MemIndexDirHttp(os.Args[2], port)
-		pr("addr:", "http://127.0.0.1:"+Is(port))
-		OpenURL("http://127.0.0.1:" + Is(port))
 		return
 	case "MemIndexDirHttps", "midhs":
 		port := Is(1024 + rand.Intn(65536-10024))
 		MemIndexDirHttps(os.Args[2], port)
-		pr("addr:", "https://127.0.0.1:"+Is(port))
-		OpenURL("https://127.0.0.1:" + Is(port))
 		return
 	case "DirSumSha256":
 		embeddedChecksum, err := DirSumSha256(os.Args[2])
@@ -2514,7 +3527,7 @@ wlb软件交流QQ群:626303483
 				he = strl(he, "[{()}]0x")
 				zv = append(zv, byte(hI(he)))
 			}
-			fmt.Println(string(zv))
+			pr(string(zv))
 		} else if si(hexstr, " ") != -1 {
 			ls := ssp(hexstr, " ")
 			zv := []byte{}
@@ -2524,13 +3537,13 @@ wlb软件交流QQ群:626303483
 				he = strl(he, "[{()}]0x,")
 				zv = append(zv, byte(hI(he)))
 			}
-			fmt.Println(string(zv))
+			pr(string(zv))
 		} else {
 			zv := []byte{}
 			for i := 0; i+2 < len(hexstr); i += 2 {
 				zv = append(zv, byte(hI(hexstr[i:i+2])))
 			}
-			fmt.Println(string(zv))
+			pr(string(zv))
 		}
 		return
 	case "hex":
@@ -2545,7 +3558,7 @@ wlb软件交流QQ群:626303483
 		for _, bi := range str {
 			hv = append(hv, z(byh(byte(bi))+" ")...)
 		}
-		fmt.Println(s(hv))
+		pr(s(hv))
 		return
 	case "dedec":
 		decstr := os.Args[2]
@@ -2561,7 +3574,7 @@ wlb软件交流QQ群:626303483
 				he = strl(he, "[{()}]0x")
 				zv = append(zv, byte(sI(he)))
 			}
-			fmt.Println(string(zv))
+			pr(string(zv))
 		} else if si(decstr, " ") != -1 {
 			ls := ssp(decstr, " ")
 			zv := []byte{}
@@ -2571,13 +3584,13 @@ wlb软件交流QQ群:626303483
 				he = strl(he, "[{()}]0x,")
 				zv = append(zv, byte(sI(he)))
 			}
-			fmt.Println(string(zv))
+			pr(string(zv))
 		} else {
 			zv := []byte{}
 			for i := 0; i+2 < len(decstr); i += 2 {
 				zv = append(zv, byte(sI(decstr[i:i+2])))
 			}
-			fmt.Println(string(zv))
+			pr(string(zv))
 		}
 		return
 	case "dec":
@@ -2589,21 +3602,21 @@ wlb软件交流QQ群:626303483
 		for _, bi := range str {
 			hv = append(hv, z(bydec(byte(bi))+" ")...)
 		}
-		fmt.Println(s(hv))
+		pr(s(hv))
 		return
 	case "deb64":
 		decstr := os.Args[2]
 		if fie(decstr) {
 			decstr = s(fir(decstr))
 		}
-		fmt.Println(string(zdeb64(z(decstr))))
+		pr(string(zdeb64(z(decstr))))
 		return
 	case "b64":
 		str := s(os.Args[2])
 		if fie(str) {
 			str = s(fir(str))
 		}
-		fmt.Println(s(zenb64(z(str))))
+		pr(s(zenb64(z(str))))
 		return
 	case "gocretevendor", "gocv":
 		arg := os.Args[1]
@@ -2740,7 +3753,7 @@ wlb软件交流QQ群:626303483
 			})
 			var afi []string
 			diflrx(dirpath, dirpath, regexp.MustCompile(".*?[.]go$"), &afi)
-			fmt.Println("找到go文件", len(afi))
+			dpr("找到go文件", len(afi))
 			importre := regexp.MustCompile("(?smi)^import\\s*[(](.*?)[)]")
 			importre2 := regexp.MustCompile("(?smi)^import\\s+\"(.*?)\"")
 			re3 := regexp.MustCompile("\"\\s*//.*")
@@ -3826,7 +4839,10 @@ wlb软件交流QQ群:626303483
 		}
 		//fmt.Println("SampleRate, ChannelNum, DepthBytes", SampleRate, ChannelNum, DepthBytes)
 		context, err := oto.NewContext(SampleRate, ChannelNum, DepthBytes, 44100)
-		fmt.Println("err", err)
+		if err != nil {
+			wpr(err)
+			return
+		}
 		player := context.NewPlayer()
 		player.Write(pcm)
 		player.Close()
@@ -3885,7 +4901,7 @@ wlb软件交流QQ群:626303483
 				break
 			}
 		}
-		fmt.Println(fas)
+		pr(fas)
 		return
 	case "wavfilt1freq":
 		wavpath := os.Args[2]
@@ -3908,7 +4924,7 @@ wlb软件交流QQ群:626303483
 			snd1.SetSamples(outpcm)
 			wav.WriteFile(snd1, save)
 		} else {
-			fmt.Println(outpcm)
+			pr(outpcm)
 		}
 		return
 	case "wavfiltfreqrange":
@@ -3934,7 +4950,7 @@ wlb软件交流QQ群:626303483
 			snd1.SetSamples(outpcm)
 			wav.WriteFile(snd1, save)
 		} else {
-			fmt.Println(outpcm)
+			pr(outpcm)
 		}
 		return
 	case "pcmhexfilt1freq":
@@ -3987,7 +5003,7 @@ wlb软件交流QQ群:626303483
 			snd1.SetSamples(outpcm)
 			wav.WriteFile(snd1, save)
 		} else {
-			fmt.Println(outpcm)
+			pr(outpcm)
 		}
 		return
 	case "pcmdecfilt1freq":
@@ -4037,7 +5053,7 @@ wlb软件交流QQ群:626303483
 			snd1.SetSamples(outpcm)
 			wav.WriteFile(snd1, save)
 		} else {
-			fmt.Println(outpcm)
+			pr(outpcm)
 		}
 		return
 	case "pcmhexfiltfreqrange":
@@ -4092,7 +5108,7 @@ wlb软件交流QQ群:626303483
 			snd1.SetSamples(outpcm)
 			wav.WriteFile(snd1, save)
 		} else {
-			fmt.Println(outpcm)
+			pr(outpcm)
 		}
 		return
 	case "pcmdecfiltfreqrange":
@@ -4144,11 +5160,11 @@ wlb软件交流QQ群:626303483
 			snd1.SetSamples(outpcm)
 			wav.WriteFile(snd1, save)
 		} else {
-			fmt.Println(outpcm)
+			pr(outpcm)
 		}
 		return
 	case "godirmark":
-		var dir string
+		var dir string = dicur()
 		if len(os.Args) > 2 {
 			dir = os.Args[2]
 		}
@@ -4157,10 +5173,10 @@ wlb软件交流QQ群:626303483
 		totalcnt := 0
 		for _, di := range dirs {
 			var fs []string
-			wu.GetDirAllFile(di, regexp.MustCompile(".*[.]go$"), &fs)
+			wu.GetDirOneFile(di, regexp.MustCompile(".*[.]go$"), &fs)
 			if len(fs) > 0 {
 				di = strr(di, "/\\")
-				dpr("test dir", di)
+				dpr("found dir", di)
 				if strings.HasSuffix(di, "(go)") == false {
 					wu.MoveDir(di, di+"(go)")
 					docnt += 1
@@ -4170,8 +5186,51 @@ wlb软件交流QQ群:626303483
 		}
 		dpr("共标记go源码目录:", docnt, "共有:", totalcnt)
 		return
+	case "MarkDirByChildPathRegex", "mdbcpr":
+		var dir string = dicur()
+		if len(os.Args) > 4 {
+			dir = os.Args[4]
+		}
+		dirs := wu.GetDirSubDirName(dir, ".*")
+		docnt := 0
+		totalcnt := 0
+		mark := os.Args[2]
+		re := rx(os.Args[3])
+		for _, di := range dirs {
+			var fs []string
+			wu.GetDirOneFile(di, re, &fs)
+			if len(fs) > 0 {
+				di = strr(di, "/\\")
+				dpr("found dir", di)
+				if strings.HasSuffix(di, mark) == false {
+					wu.MoveDir(di, di+mark)
+					docnt += 1
+				}
+				totalcnt += 1
+			}
+		}
+		dpr("共标记go源码目录:", docnt, "共有:", totalcnt)
+		return
+	case "ListDirByChildPathRegex", "ldbcpr":
+		var dir string = dicur()
+		if len(os.Args) > 3 {
+			dir = os.Args[3]
+		}
+		dirs := wu.GetDirSubDirName(dir, ".*")
+		docnt := 0
+		totalcnt := 0
+		re := rx(os.Args[2])
+		for _, di := range dirs {
+			var fs []string
+			wu.GetDirOneFile(di, re, &fs)
+			if len(fs) > 0 {
+				pr(di)
+			}
+		}
+		dpr("共标记go源码目录:", docnt, "共有:", totalcnt)
+		return
 	case "gozipmark":
-		var dir string
+		var dir string = dicur()
 		if len(os.Args) > 2 {
 			dir = os.Args[2]
 		}
@@ -4190,10 +5249,12 @@ wlb软件交流QQ群:626303483
 				for _, fi := range files {
 					if strings.HasSuffix(fi, ".go") {
 						gocnt += 1
+						break
 					}
 				}
 				if gocnt > 0 {
 					docnt += 1
+					pr("found zip", di)
 					digoz := firpdot(di, "(go).")
 					os.Rename(di, digoz)
 				}
@@ -4258,7 +5319,6 @@ wlb软件交流QQ群:626303483
 						buf := make([]byte, 256*1024)
 						for {
 							n, err := metadata.Read(buf)
-							//fmt.Println("pfs3 n", n, err)
 							if n == 0 {
 								break
 							}
@@ -4363,7 +5423,6 @@ wlb软件交流QQ群:626303483
 						buf := make([]byte, 256*1024)
 						for {
 							n, err := metadata.Read(buf)
-							//fmt.Println("pfs3 n", n, err)
 							if n == 0 {
 								break
 							}
@@ -4419,7 +5478,6 @@ wlb软件交流QQ群:626303483
 			panic("parameter have == error")
 		}
 		if arg == "version" {
-			p(runtime.GOOS + "/20241230-20260128")
 			return
 		} else if strings.HasPrefix(arg, "--source=") {
 			if src == "" {
@@ -4503,7 +5561,6 @@ wlb软件交流QQ群:626303483
 				sha1spwd2 = append(sha1spwd2, arg[len("-sp="):])
 			}
 		} else if strings.HasPrefix(arg, "--sha1spwd") {
-			fmt.Println("input sha1s 16 ytes password:")
 			sha1spwdb, _ := terminal.ReadPassword(int(os.Stdin.Fd()))
 			if sha1spwd == "" {
 				sha1spwd = string(sha1spwdb)
@@ -4511,7 +5568,6 @@ wlb软件交流QQ群:626303483
 				sha1spwd2 = append(sha1spwd2, string(sha1spwdb))
 			}
 		} else if strings.HasPrefix(arg, "sha1spwd") {
-			fmt.Println("input sha1s 16 ytes password:")
 			sha1spwdb, _ := terminal.ReadPassword(int(os.Stdin.Fd()))
 			if sha1spwd == "" {
 				sha1spwd = string(sha1spwdb)
@@ -4519,7 +5575,6 @@ wlb软件交流QQ群:626303483
 				sha1spwd2 = append(sha1spwd2, string(sha1spwdb))
 			}
 		} else if strings.HasPrefix(arg, "-sp") {
-			fmt.Println("input sha1s 16 ytes password:")
 			sha1spwdb, _ := terminal.ReadPassword(int(os.Stdin.Fd()))
 			sha1spwd = string(sha1spwdb)
 		} else if arg == "hashdir" {
@@ -4572,7 +5627,7 @@ wlb软件交流QQ群:626303483
 			}
 			var fi []s
 			var fis d
-			sorm[d](dcmp, func(p I) {
+			qsm[d](dcmp, func(p I) {
 				fi = files[p]
 				fis = fisizs[p]
 			}, func(p, j I) {
@@ -4620,7 +5675,7 @@ wlb软件交流QQ群:626303483
 			monitor = true
 		} else if i == 1 && arg == "rm" {
 			rm = "true"
-		} else if i == 1 && arg == "sm" { //search move
+		} else if i == 1 && (arg == "SearchFileMove" || arg == "sfm") { //search move
 			sm = distd(os.Args[i+1])
 			i += 1
 		} else if strings.HasPrefix(arg, "--comparesha1sfile=") {
@@ -4949,13 +6004,13 @@ wlb软件交流QQ群:626303483
 					oldok := wu.BackupFilesTaskRead(fidi(cpsrc))
 					wu.BackupFileTask(cpsrc, cptar, oldok[""], fidi(cpsrc))
 					cntfound += 1
-					fmt.Println("删除任务记录:", os.Remove(fidi(cpsrc)+".wucpt"))
+					pr("删除任务记录:", os.Remove(fidi(cpsrc)+".wucpt"))
 				} else {
 					oldok := wu.BackupFilesTaskRead(cpsrc)
 					CopyDirTask(distd(cpsrc), distd(cpsrc), distd(cptar), timemin, timemax, sizemin, sizemax, &rt, &cnt, &cntfound, pathregexre, contentregexre, oldok)
-					fmt.Println("删除任务记录:", os.Remove(distd(cpsrc)+".wucpt"))
+					pr("删除任务记录:", os.Remove(distd(cpsrc)+".wucpt"))
 				}
-				fmt.Println("Copy task OK. count", cntfound)
+				pr("Copy task OK. count", cntfound)
 				return
 			}
 		} else if arg == "mv" {
@@ -4983,7 +6038,7 @@ wlb软件交流QQ群:626303483
 					maxlen = maxlentmp
 				}
 			}
-			fmt.Println("完毕,maxlen", maxlen)
+			pr("完毕,maxlen", maxlen)
 			return
 		} else if arg == "filinemaxlen" || arg == "film" { //prefix max length
 			//wu prefixmaxlen "\t" file
@@ -4998,12 +6053,12 @@ wlb软件交流QQ群:626303483
 					maxlen = maxlentmp
 				}
 			}
-			fmt.Println("完毕,maxlen", maxlen)
+			pr("完毕,maxlen", maxlen)
 			return
 		} else if arg == "mvls" {
 			fils := wu.StdPath(os.Args[i+1])
 			if fie(fils) == false {
-				pq("file not exist:", fils)
+				dpr("file not exist:", fils)
 				return
 			}
 			rt := wu.AbsDir(os.Args[i+2])
@@ -5023,30 +6078,26 @@ wlb软件交流QQ群:626303483
 					if ste == nil {
 						if st.IsDir() {
 							if opt == "osh" { //output linux sh
-								p("sh add move dir", pa, tar+pa[len(rt):])
 								osh = append(osh, z("mkdir -p \""+padi(tar+pa[len(rt):])+"\"\nmv \""+pa+"\" \""+tar+pa[len(rt):]+"\"\n")...)
 							} else {
-								p("move dir", pa, tar+pa[len(rt):])
 								wu.MoveDir(pa, tar+pa[len(rt):])
 							}
 						} else {
 							if opt == "osh" { //output linux sh
-								p("sh add move file", pa, tar+pa[len(rt):])
 								osh = append(osh, z("mkdir -p \""+padi(tar+pa[len(rt):])+"\"\nmv \""+pa+"\" \""+tar+pa[len(rt):]+"\"\n")...)
 							} else {
-								p("move file", pa, tar+pa[len(rt):])
 								wu.MoveFile(pa, tar+pa[len(rt):])
 							}
 						}
 					} else {
-						p("not found path", pa, ste)
+						wpr("not found path", pa, ste)
 					}
 				} else {
-					p("skip root not same path", pa, "root", rt)
+					wpr("skip root not same path", pa, "root", rt)
 				}
 			}
 			if len(osh) != 0 {
-				pq("wwrite mv sh to wuoutosh.sh")
+				dpr("wwrite mv sh to wuoutosh.sh")
 				fiw("wuoutosh.sh", osh)
 			}
 			return
@@ -5067,15 +6118,15 @@ wlb软件交流QQ群:626303483
 			spa := paa(os.Args[i+1])
 			tpa := paa(os.Args[i+2])
 			if tpa != spa {
-				pq("make link", "source", spa, "target", paa(os.Args[i+2]))
+				dpr("make link", "source", spa, "target", paa(os.Args[i+2]))
 				os.RemoveAll(os.Args[i+2])
 				if runtime.GOOS != "windows" {
 					if pae(spa) {
 						cmd := exec.Command("ln", "-s", pastd(spa), pastd(os.Args[i+2]))
 						ot, _ := cmd.Output()
-						pq(s(ot))
+						dpr(s(ot))
 					} else {
-						pq("source not exist path", spa)
+						dpr("source not exist path", spa)
 					}
 				} else {
 					if pae(spa) {
@@ -5083,20 +6134,20 @@ wlb软件交流QQ群:626303483
 							cmd := exec.Command("cmd", "/c", "mklink", pastd(os.Args[i+2]), pastd(spa))
 							cmd.Run()
 							ot, _ := cmd.Output()
-							pq(s(ot))
+							dpr(s(ot))
 						} else {
 							cmd := exec.Command("cmd", "/c", "mklink", "/D", pastd(os.Args[i+2]), pastd(spa))
 							cmd.Run()
 							ot, _ := cmd.Output()
-							pq(s(ot))
+							dpr(s(ot))
 						}
 					} else {
-						pq("source not exist path", spa)
+						dpr("source not exist path", spa)
 					}
 					//wu.MakeWindowsLnk(os.Args[i+2], os.Args[i+1])
 				}
 			} else {
-				pq("make link source target same", spa)
+				dpr("make link source target same", spa)
 			}
 			return
 		} else if arg == "msl" || arg == "mslf" {
@@ -5108,7 +6159,7 @@ wlb软件交流QQ群:626303483
 			spart := paa(os.Args[i+1])
 			tpart := paa(os.Args[i+2])
 			if tpart != spart {
-				pq("make source subdir link", "source", spart, "target", tpart)
+				dpr("make source subdir link", "source", spart, "target", tpart)
 				es := dird(spart)
 				for _, e := range es {
 					if e.Name() == "." || e.Name() == ".." || e.Name() == "" {
@@ -5126,9 +6177,9 @@ wlb软件交流QQ群:626303483
 						if pae(spa) {
 							cmd := exec.Command("ln", "-s", pastd(spa), pastd(tpa))
 							ot, _ := cmd.Output()
-							pq(s(ot))
+							wpr(s(ot))
 						} else {
-							pq("source not exist path", spa)
+							wpr("source not exist path", spa)
 						}
 					} else {
 						if pae(spa) {
@@ -5136,22 +6187,22 @@ wlb软件交流QQ群:626303483
 								cmd := exec.Command("cmd", "/c", "mklink", pastd(tpa), pastd(spa))
 								cmd.Run()
 								ot, _ := cmd.Output()
-								pq(s(ot))
+								wpr(s(ot))
 							} else {
 								cmd := exec.Command("cmd", "/c", "mklink", "/D", pastd(tpa), pastd(spa))
 								cmd.Run()
 								ot, _ := cmd.Output()
-								pq(s(ot))
+								wpr(s(ot))
 							}
 						} else {
-							pq("source not exist path", spa)
+							wpr("source not exist path", spa)
 						}
 						//wu.MakeWindowsLnk(tpa, os.Args[i+1])
 					}
 				}
 
 			} else {
-				pq("make subdir link source target same", spart)
+				wpr("make subdir link source target same", spart)
 			}
 			return
 		} else if arg == "del" {
@@ -5170,7 +6221,7 @@ wlb软件交流QQ群:626303483
 					paths = append(paths, os.Args[i])
 				}
 			}
-			wu.CmpHashPath(paths[0], paths[1], save)
+			wu.CmpPathHash(paths[0], paths[1], save)
 			return
 		} else if arg == "get" {
 			get = "true"
@@ -5513,12 +6564,11 @@ wlb软件交流QQ群:626303483
 			i += 1
 		} else if arg == "cu" {
 			rs := []rune(os.Args[i+1])
-			fmt.Println(rs)
 			ss := z{}
 			for _, u := range rs {
 				ss = append(ss, z(fmt.Sprintf("%x", u))...)
 			}
-			fmt.Println(s(ss))
+			pr(s(ss))
 			return
 		} else if arg == "uc" {
 			if strings.Index(os.Args[i+1], "x") != -1 {
@@ -5527,7 +6577,7 @@ wlb软件交流QQ群:626303483
 				for _, x := range xs {
 					rs = append(rs, rune(hI(x)))
 				}
-				fmt.Println(string(rs))
+				pr(string(rs))
 				return
 			} else {
 				xs := ssp(os.Args[i+1], "u")
@@ -5535,7 +6585,7 @@ wlb软件交流QQ群:626303483
 				for _, x := range xs {
 					rs = append(rs, rune(sI(x)))
 				}
-				fmt.Println(string(rs))
+				pr(string(rs))
 				return
 			}
 		} else if arg == "fsp" { //split file;分割文件;
@@ -5590,7 +6640,7 @@ wlb软件交流QQ群:626303483
 				}
 			}
 			fr.Close()
-			fmt.Println("文件分割完毕")
+			pr("文件分割完毕")
 			return
 		} else if arg == "fmg" { //merge file; 合并文件;
 			subfilepath := os.Args[i+1]
@@ -5617,7 +6667,7 @@ wlb软件交流QQ群:626303483
 				for j := 1; j < 6; j += 1 {
 					subpath := pathpre + fmt.Sprintf("%0"+Is(j)+"d", i)
 					if fie(subpath) {
-						fmt.Println("found subfile path:", subpath)
+						pr("found subfile path:", subpath)
 						bdo = true
 						subf, subfe := os.OpenFile(subpath, os.O_RDONLY, 0666)
 						if subfe != nil {
@@ -5651,7 +6701,7 @@ wlb软件交流QQ群:626303483
 				}
 			}
 			fw.Close()
-			fmt.Println("文件合并完毕")
+			pr("文件合并完毕")
 			return
 		} else if arg == "fcr" { //file content replace by regex
 			filepath := os.Args[i+1]
@@ -5703,7 +6753,7 @@ wlb软件交流QQ群:626303483
 				if len(maes) > 0 {
 					repcnt += 1
 					if repcnt%100000 == 0 {
-						fmt.Println("替换找到", repcnt)
+						pr("替换找到", repcnt)
 					}
 					rl := zrprxma(buf[:maes[len(maes)-1][1]], maes, repwith)
 					if i+rdn < ed {
@@ -5733,7 +6783,7 @@ wlb软件交流QQ群:626303483
 			fw.Close()
 			fr.Close()
 			//os.Move(filepath+".rep",filepath)
-			fmt.Println("替换文件内容完毕:", filepath+".rep")
+			pr("替换文件内容完毕:", filepath+".rep")
 			return
 		} else if arg == "fcrd" { //file content replace by regex
 			filepath := os.Args[i+1]
@@ -5785,7 +6835,7 @@ wlb软件交流QQ群:626303483
 				if len(maes) > 0 {
 					repcnt += 1
 					if repcnt%100000 == 0 {
-						fmt.Println("替换找到", repcnt)
+						pr("替换找到", repcnt)
 					}
 					rl := zrprxma(buf[:maes[len(maes)-1][1]], maes, repwith)
 					if i+rdn < ed {
@@ -5815,7 +6865,7 @@ wlb软件交流QQ群:626303483
 			fw.Close()
 			fr.Close()
 			os.Rename(filepath+".rep", filepath)
-			fmt.Println("替换文件内容完毕:", filepath)
+			pr("替换文件内容完毕:", filepath)
 			return
 		} else if arg == "frp" {
 			filepath := os.Args[i+1]
@@ -5834,7 +6884,7 @@ wlb软件交流QQ群:626303483
 			}
 			buf := make([]byte, rdn)
 			ff.Read(buf)
-			fmt.Println(buf)
+			pr(buf)
 			ff.Close()
 			return
 		} else if arg == "fwp" {
@@ -5855,7 +6905,7 @@ wlb软件交流QQ群:626303483
 				E(wer)
 			}
 			ff.Close()
-			fmt.Println("指定位置写入数据成功")
+			pr("指定位置写入数据成功")
 			return
 		} else if arg == "ftrunc" {
 			filepath := os.Args[i+1]
@@ -5870,7 +6920,7 @@ wlb软件交流QQ群:626303483
 				E(er)
 			}
 			ff.Close()
-			fmt.Println("截断文件长度为", size, "成功")
+			pr("截断文件长度为", size, "成功")
 		} else if arg == "fcopyout" {
 			filepath := os.Args[i+1]
 			copyoutbeg := sd(os.Args[i+2])
@@ -5905,7 +6955,7 @@ wlb软件交流QQ群:626303483
 						}
 						outf.Close()
 						ff.Close()
-						fmt.Println("已经复制出数据到文件", outpath)
+						pr("已经复制出数据到文件", outpath)
 						return
 					} else {
 						ppr(ske)
@@ -5916,7 +6966,7 @@ wlb软件交流QQ群:626303483
 					return
 				}
 			}
-			fmt.Println("错误参数", filepath, copyoutbeg, copyouted, outpath)
+			pr("错误参数", filepath, copyoutbeg, copyouted, outpath)
 			return
 		} else if arg == "fcopyin" {
 			targetfile := os.Args[i+1]
@@ -6027,23 +7077,23 @@ wlb软件交流QQ群:626303483
 			ff.Close()
 			srcf.Close()
 			return
-		} else if arg == "rn" {
+		} else if arg == "FullPathRename" || arg == "fpr" {
 			repath = os.Args[i+1]
 			repath_repw = os.Args[i+2]
 			i += 2
-		} else if arg == "ren" {
+		} else if arg == "PathNameRename" || arg == "pnr" {
 			ren_find = os.Args[i+1]
 			ren_repw = os.Args[i+2]
 			i += 2
-		} else if arg == "fnrepts" {
+		} else if arg == "FileNameAddTimeSuffixRename" || arg == "fnatsr" {
 			fnrepts_find = os.Args[i+1]
 			fnrepts_repw = os.Args[i+2]
 			i += 2
-		} else if arg == "fnrepns" {
+		} else if arg == "FileNameOrdinalNumberRename" || arg == "pnonr" {
 			fnrepns_find = os.Args[i+1]
 			fnrepns_repw = os.Args[i+2]
 			i += 2
-		} else if arg == "rc" {
+		} else if arg == "ReplaceFileContent" || arg == "rfc" {
 			rcfind = os.Args[i+1]
 			rcrep = os.Args[i+2]
 			i += 2
@@ -6077,42 +7127,44 @@ wlb软件交流QQ群:626303483
 					log.Println(cmd.Run())
 				}
 				if fie(gitdi+srcpa+"/.gitignore") == false {
-					fiw(gitdi+srcpa+"/.gitignore", []byte(`*.o
-*.obj
-*.lo
-*.pyc
-*.pyo
+					fiw(gitdi+srcpa+"/.gitignore", []byte(`**/*.o
+**/*.obj
+**/*.lo
+**/*.pyc
+**/*.pyo
 # python动态链接库
 #*.pyd
 **/.git/
-*.exe
-*.pdb
-*.log
-*.pch
+**/*.pdb
+**/*.log
+**/*.pch
 **/*.tlog/
-*.idb
-*~
-*.ipch
-*.VC.db
+**/*.idb
+**/*~
+**/*.ipch
+**/*.bak
+**/*.VC.db
 **/.vs/
 **/.qtc_clangd/
-*.ilk
-/archives/
-/backup/
-/netdisk/
-/go/src/github.com/runsys/mwdb/test/
-*.sdf
-/book/
-/mdx词典/
-*.apk
-*~
+**/*.ilk
+**/*archive/
+**/*archives/
+**/*backup/
+**/bin/
+**/*temp/
+**/netdisk/
+**/*.sdf
+**/*book/
+**/mdx词典/
+**/*.apk
 #c动态链接库
-#*.dll
-*.test
-*.pack
-**temp/
-**cache/
-*.7z
+**/*.dll
+**/*.exe
+**/*.test
+**/*.pack
+**/*temp/
+**/*cache/
+**/*.7z
 `))
 				}
 				if die(gitdipa) {
@@ -6334,7 +7386,7 @@ wlb软件交流QQ群:626303483
 			for _, li := range ls {
 				size += pasi(s(li))
 			}
-			p("all files size:", sihu(size))
+			dpr("all files size:", sihu(size))
 			return
 		} else if arg == "lr" {
 			find := os.Args[i+1]
@@ -6349,7 +7401,7 @@ wlb软件交流QQ群:626303483
 					fiispas = append(fiispas, allfs...)
 					continue
 				}
-				p("path", pa)
+				dpr("path", pa)
 				fsls := fir(pa)
 				ls := zsp(fsls, "\n")
 				for k, li := range ls {
@@ -6361,7 +7413,7 @@ wlb软件交流QQ群:626303483
 					}
 				}
 				fiw(pa, bytes.Join(ls, z("\n")))
-				p("done:", pa)
+				dpr("done:", pa)
 			}
 			return
 		} else if arg == "ls" {
@@ -6387,7 +7439,7 @@ wlb软件交流QQ群:626303483
 							ls = append(ls, z(sihu(0)+" "+tiso(time.Unix(0, 0))+" "+Is(bnI(rd.IsDir()))+" "+rd.Name()+"\n")...)
 						}
 					}
-					p(s(ls))
+					dpr(s(ls))
 				}
 			} else {
 				var fis []string
@@ -6402,7 +7454,7 @@ wlb软件交流QQ群:626303483
 						ls = append(ls, z(sihu(0)+" "+tiso(time.Unix(0, 0))+" "+"-1"+" "+pa[len(path):]+"\n")...)
 					}
 				}
-				p(s(ls))
+				dpr(s(ls))
 			}
 			return
 		} else if arg == "lsn" {
@@ -6428,7 +7480,7 @@ wlb软件交流QQ群:626303483
 							ls = append(ls, z(rd.Name()+"\n")...)
 						}
 					}
-					p(s(ls))
+					dpr(s(ls))
 				}
 			} else {
 				var fis []string
@@ -6443,7 +7495,7 @@ wlb软件交流QQ群:626303483
 						ls = append(ls, z(pa[len(path):]+"\n")...)
 					}
 				}
-				p(s(ls))
+				dpr(s(ls))
 			}
 			return
 		} else if arg == "spider" {
@@ -6530,12 +7582,12 @@ wlb软件交流QQ群:626303483
 					return errors.New("output writor error")
 				}
 				speedf := func(bps, pt f) error {
-					p("speed", sihu(bps)+"/s", "percent", fround(pt, 2)+"%")
+					dpr("speed", sihu(bps)+"/s", "percent", fround(pt, 2)+"%")
 					return nil
 				}
 				checkheadf := func(head http.Header) bool {
 					headstr := map[string][]string(head)
-					fmt.Println(headstr)
+					pr("head", headstr)
 					return true
 				}
 				dpr("开始下载", u)
@@ -6569,7 +7621,7 @@ wlb软件交流QQ群:626303483
 				}
 			}
 			u8u := z(s(us))
-			p("unicode utf8 length", savepath, len(u8u))
+			dpr("unicode utf8 length", savepath, len(u8u))
 			fiw(savepath, u8u)
 			return
 		} else if arg == "csl" {
@@ -6604,7 +7656,7 @@ wlb软件交流QQ群:626303483
 	}
 
 	if len(unknows) > 0 {
-		p("Unknow parameter", strings.Join(unknows, " \n"))
+		wpr("Unknow parameter", strings.Join(unknows, " \n"))
 		return
 	}
 
@@ -6754,10 +7806,10 @@ wlb软件交流QQ群:626303483
 			wu.SearchDir(searchdir, searchdir, "", timemin, timemax, sizemin, sizemax, &rt, &cnt, &cntfound, pathregexre, pathexclre, namere, contentregexre, &ffs, nil, nil, ff, fd, 0, deep, false)
 			for _, f := range ffs {
 				if fie(f) {
-					pq("move file:", f, "to", sm+f[len(searchdir):])
+					wpr("move file:", f, "to", sm+f[len(searchdir):])
 					wu.MoveFile(f, sm+f[len(searchdir):])
 				} else {
-					pq("move dir:", f, "to", sm+f[len(searchdir):])
+					wpr("move dir:", f, "to", sm+f[len(searchdir):])
 					wu.MoveDir(f, sm+f[len(searchdir):])
 				}
 			}
@@ -6833,7 +7885,7 @@ wlb软件交流QQ群:626303483
 		ffs := []string{}
 		wu.SearchDir(searchdir, searchdir, "", timemin, timemax, sizemin, sizemax, &rt, &cnt, &cntfound, pathregexre, pathexclre, namere, contentregexre, &ffs, nil, nil, ff, fd, 0, deep, false)
 		for _, f := range ffs {
-			P("delete:", f)
+			wpr("delete:", f)
 			if wu.FileExists(f) {
 				os.Remove(f)
 			} else {
@@ -6845,7 +7897,7 @@ wlb软件交流QQ群:626303483
 	}
 	if cat != "" {
 		ctt, _ := ioutil.ReadFile(catpath)
-		p(s(ctt))
+		pr(s(ctt))
 		return
 	}
 	if mkdir != "" {
@@ -6868,20 +7920,20 @@ wlb软件交流QQ群:626303483
 		cnt := 0
 		lp("Warning!!! this action will erase all data in folder", erasedir, "after 5 second.\nstop by CTRL+C")
 		time.Sleep(5 * time.Second)
-		p("Erase directory files first 4KB")
+		wpr("Erase directory files first 4KB")
 		EraseDirFirst4KB(erasedir, &t, &cnt)
-		p("Erase directory files first 4KB finish")
-		p("Erase directory files last 4KB")
+		wpr("Erase directory files first 4KB finish")
+		wpr("Erase directory files last 4KB")
 		EraseDirLast4KB(erasedir, &t, &cnt)
-		p("Erase directory files last 4KB finish")
-		p("Rand erase large files data 2%")
+		wpr("Erase directory files last 4KB finish")
+		wpr("Rand erase large files data 2%")
 		EraseDir(erasedir, &t, &cnt)
-		p("Rand erase large files data 2% finish")
+		wpr("Rand erase large files data 2% finish")
 		return
 	}
 	if timeloop != 0 {
 		for true {
-			p("开始备份", time.Now())
+			dpr("开始备份", time.Now())
 			rulepath := src + "wubkignore.rules"
 			src = wu.ToAbsolutePath(src)
 			srcls := strings.Split(src, "/")
@@ -6889,7 +7941,7 @@ wlb软件交流QQ群:626303483
 				srcls = srcls[:len(srcls)-1]
 			}
 			rulepath = strings.Join(srcls, "/") + "/" + "wubkignore.rules"
-			p("rule path", rulepath)
+			dpr("rule path", rulepath)
 			ctt, _ := ioutil.ReadFile(rulepath)
 			BackupDir(string(ctt), src, tar, timemin)
 			for si, src := range srcs {
@@ -6900,14 +7952,14 @@ wlb软件交流QQ群:626303483
 					srcls = srcls[:len(srcls)-1]
 				}
 				rulepath = strings.Join(srcls, "/") + "/" + "wubkignore.rules"
-				p("rule path", rulepath)
+				dpr("rule path", rulepath)
 				ctt, _ := ioutil.ReadFile(rulepath)
 				BackupDir(string(ctt), src, tars[si], timemin)
 			}
-			p("备份完成", time.Now())
+			dpr("备份完成", time.Now())
 			time.Sleep(time.Duration(timeloop) * time.Second)
 		}
-		p("定时备份完成")
+		dpr("定时备份完成")
 		return
 	}
 	if sourefiles != "" {
@@ -6921,16 +7973,16 @@ wlb软件交流QQ群:626303483
 					tarp := tar + tiso[0][len(src):]
 					srcinfo, srce := os.Stat(tiso[0])
 					tarinfo, tare := os.Stat(tarp)
-					P(tiso[0], tarp)
+					wpr(tiso[0], tarp)
 					if srce == nil && tare != nil || srce == nil && tare == nil && srcinfo.ModTime().Unix() > tarinfo.ModTime().Unix() && abs[int64](srcinfo.ModTime().Unix()-tarinfo.ModTime().Unix()) > 1 || srce == nil && tare == nil && abs[int64](srcinfo.ModTime().Unix()-tarinfo.ModTime().Unix()) > 1 && overwritenewer || srce == nil && tare == nil && abs[int64](srcinfo.ModTime().Unix()-tarinfo.ModTime().Unix()) <= 1 && srcinfo.Size() != tarinfo.Size() {
 						if tare == nil && modtimeonly {
 							if cnt%100 == 0 {
-								p("modtimeonly", cnt, "from", tiso[0], "to", tarp, srcinfo.ModTime().Format(time.RFC3339))
+								dpr("modtimeonly", cnt, "from", tiso[0], "to", tarp, srcinfo.ModTime().Format(time.RFC3339))
 							}
 							os.Chtimes(tarp, time.Unix(srcinfo.ModTime().Unix(), 0), time.Unix(srcinfo.ModTime().Unix(), 0))
 						} else {
 							if cnt%100 == 0 {
-								p("backup", cnt, "from", tiso[0], "to", tarp)
+								dpr("backup", cnt, "from", tiso[0], "to", tarp)
 							}
 							BackupFileWithSha1(tiso[0], tarp, false)
 						}
@@ -6939,7 +7991,7 @@ wlb软件交流QQ群:626303483
 				}
 			}
 		} else {
-			fmt.Println(fe)
+			wpr(fe)
 		}
 		fmt.Println("备份文件数量", cnt)
 		return
@@ -6958,12 +8010,12 @@ wlb软件交流QQ群:626303483
 					if srce == nil && tare != nil || srce == nil && tare == nil && srcinfo.ModTime().Unix() > tarinfo.ModTime().Unix() && abs[int64](srcinfo.ModTime().Unix()-tarinfo.ModTime().Unix()) > 1 || srce == nil && tare == nil && abs[int64](srcinfo.ModTime().Unix()-tarinfo.ModTime().Unix()) > 1 && overwritenewer || srce == nil && tare == nil && abs[int64](srcinfo.ModTime().Unix()-tarinfo.ModTime().Unix()) <= 1 && srcinfo.Size() != tarinfo.Size() {
 						if tare == nil && modtimeonly {
 							if cnt%100 == 0 {
-								p("modtimeonly", cnt, "from", srcp, "to", tiso[0], srcinfo.ModTime().Format(time.RFC3339), time.Unix(srcinfo.ModTime().Unix(), 0).Format(time.RFC3339), tarinfo.ModTime().Format(time.RFC3339), time.Unix(tarinfo.ModTime().Unix(), 0).Format(time.RFC3339))
+								dpr("modtimeonly", cnt, "from", srcp, "to", tiso[0], srcinfo.ModTime().Format(time.RFC3339), time.Unix(srcinfo.ModTime().Unix(), 0).Format(time.RFC3339), tarinfo.ModTime().Format(time.RFC3339), time.Unix(tarinfo.ModTime().Unix(), 0).Format(time.RFC3339))
 							}
 							os.Chtimes(tiso[0], time.Unix(srcinfo.ModTime().Unix(), 0), time.Unix(srcinfo.ModTime().Unix(), 0))
 						} else {
 							if cnt%100 == 0 {
-								p("backup", cnt, "from", srcp, "to", tiso[0])
+								dpr("backup", cnt, "from", srcp, "to", tiso[0])
 							}
 							BackupFileWithSha1(srcp, tiso[0], false)
 						}
@@ -6972,7 +8024,7 @@ wlb软件交流QQ群:626303483
 				}
 			}
 		} else {
-			fmt.Println(fe)
+			wpr(fe)
 		}
 		fmt.Println("备份文件数量", cnt)
 		return
@@ -6993,25 +8045,20 @@ wlb软件交流QQ群:626303483
 				if len(tiso) > 0 {
 					if strings.IndexAny(tiso[0], "*?|\"><") == -1 {
 						if strings.HasSuffix(li, "/") {
-							LP("remove dir", li)
-							fmt.Println("remove dir", li)
+							dpr("remove dir", li)
 							rde := os.RemoveAll(li)
 							if rde != nil {
-								fmt.Println("remove dir error", rde, li)
-								fmt.Println("list error")
+								wpr("remove dir error", rde, li)
 							} else {
 								cnt += 1
 							}
 						} else {
-							fmt.Println("remove file", tiso[0])
-							L("remove file", tiso[0])
 							if time.Now().Unix()-st.Unix() >= 8 {
 								st = time.Now()
 								fmt.Println("remove file", tiso[0])
 							}
 							rde := os.Remove(tiso[0])
 							if rde != nil {
-								fmt.Println("remove file error", rde, li)
 								fmt.Println("remove file error", rde, li)
 							} else {
 								cnt += 1
@@ -7021,9 +8068,9 @@ wlb软件交流QQ群:626303483
 				}
 			}
 		} else {
-			fmt.Println(fe)
+			wpr(fe)
 		}
-		fmt.Println("删除文件数量", cnt) //, "删除目录数量", cntfound)
+		dpr("删除文件数量", cnt) //, "删除目录数量", cntfound)
 		return
 	}
 	if cleanwubkf != "" {
@@ -7048,7 +8095,7 @@ wlb软件交流QQ群:626303483
 		if contentregex != "" {
 			contentregexre = regexp.MustCompile(contentregex)
 		}
-		pq("pathregexre", pathregexre, "searchdir", searchdir, "copyoutdir", copyoutdir)
+		wpr("pathregexre", pathregexre, "searchdir", searchdir, "copyoutdir", copyoutdir)
 		CopyOut(searchdir, searchdir, copyoutdir, timemin, timemax, sizemin, sizemax, &rt, &cnt, &cntfound, pathregexre, contentregexre)
 		fmt.Println("copy out OK. count", cntfound)
 		return
@@ -7067,7 +8114,7 @@ wlb软件交流QQ群:626303483
 		if contentregex != "" {
 			contentregexre = regexp.MustCompile(contentregex)
 		}
-		pq("pathregexre", pathregexre, "searchdir", searchdir, "moveoutdir", moveoutdir)
+		wpr("pathregexre", pathregexre, "searchdir", searchdir, "moveoutdir", moveoutdir)
 		MoveOut(searchdir, searchdir, moveoutdir, timemin, timemax, sizemin, sizemax, &rt, &cnt, &cntfound, pathregexre, contentregexre)
 		fmt.Println("move out OK. count", cntfound)
 		return
@@ -7086,7 +8133,7 @@ wlb软件交流QQ群:626303483
 		if contentregex != "" {
 			contentregexre = regexp.MustCompile(contentregex)
 		}
-		pq("pathregexre", pathregexre, "searchdir", searchdir, "dirname2filenamedir", dirname2filenamedir)
+		wpr("pathregexre", pathregexre, "searchdir", searchdir, "dirname2filenamedir", dirname2filenamedir)
 		DirName2FileName(dirname2filenamedir, dirname2filenamedir, dirname2filenamedir, timemin, timemax, sizemin, sizemax, &rt, &cnt, &cntfound, pathregexre, contentregexre)
 		fmt.Println("dir name add to file name OK. count", cntfound)
 		return
@@ -7136,7 +8183,7 @@ wlb软件交流QQ群:626303483
 		fmt.Println("zip OK. count", cntfound)
 		return
 	}
-	if repath != "" && ff && (searchdir != "" || pathregex != "" || nameregex != "" || contentregex != "" || timemin.IsZero() || timemax.Unix() != math.MaxInt64/2 || sizemin != 0 || sizemax != math.MaxInt64 || deep != math.MaxInt64) {
+	if repath != "" && (searchdir != "" || pathregex != "" || nameregex != "" || contentregex != "" || timemin.IsZero() || timemax.Unix() != math.MaxInt64/2 || sizemin != 0 || sizemax != math.MaxInt64 || deep != math.MaxInt64) {
 		if searchdir == "" {
 			searchdir = wu.CurDir()
 		}
@@ -7181,23 +8228,29 @@ wlb软件交流QQ群:626303483
 		wu.SearchDir(searchdir, searchdir, "", timemin, timemax, sizemin, sizemax, &rt, &cnt, &cntfound, pathregexre, pathexclre, namere, contentregexre, &ffs, nil, nil, ff, fd, 0, deep, false)
 		for _, f := range ffs {
 			f2 := zrprxexp(z(f), repath, repath_repw, -1)
-			pq("rename:", f, "to", s(f2), "rep_expr", repath_repw)
+			wpr("rename:", f, "to", s(f2), "rep_expr", repath_repw)
 			if s(f2) != repath_repw {
-				if fie(s(f2)) {
+				if fie(s(f)) {
 					f2s := firpdot(s(f2), "_"+ds(now().UnixNano())+".")
-					wu.MoveFile(f, s(f2s))
+					mve := fimv(f, s(f2s))
+					if mve != nil {
+						pr("移动文件错误", s(f), "to", s(f2s), "error", mve)
+					}
 				} else {
-					wu.MoveFile(f, s(f2))
+					mve := dimv(f, s(f2))
+					if mve != nil {
+						pr("移动目录错误", s(f), "to", s(f2), "error", mve)
+					}
 				}
 			} else {
-				wpr("匹配失败")
+				wpr("匹配失败原路径", s(f2))
 			}
 		}
 		fmt.Println("Rename OK. count", cntfound)
 		return
 	}
 
-	if ren_find != "" && ff && (searchdir != "" || pathregex != "" || nameregex != "" || contentregex != "" || timemin.IsZero() || timemax.Unix() != math.MaxInt64/2 || sizemin != 0 || sizemax != math.MaxInt64 || deep != math.MaxInt64) {
+	if ren_find != "" && (searchdir != "" || pathregex != "" || nameregex != "" || contentregex != "" || timemin.IsZero() || timemax.Unix() != math.MaxInt64/2 || sizemin != 0 || sizemax != math.MaxInt64 || deep != math.MaxInt64) {
 		if searchdir == "" {
 			searchdir = wu.CurDir()
 		}
@@ -7241,23 +8294,29 @@ wlb软件交流QQ群:626303483
 		ffs := []string{}
 		wu.SearchDir(searchdir, searchdir, "", timemin, timemax, sizemin, sizemax, &rt, &cnt, &cntfound, pathregexre, pathexclre, namere, contentregexre, &ffs, nil, nil, ff, fd, 0, deep, false)
 		for _, f := range ffs {
-			fdi := fidi(f)
-			fna := fina(f)
+			fdi := padi(f)
+			fna := pana(f)
 			fnp := fdi + srprxexp(fna, ren_find, ren_repw, -1)
-			if fie(s(fnp)) {
+			if fie(s(f)) {
 				f2s := firpdot(s(fnp), "_"+ds(now().UnixNano())+".")
 				fmt.Println("rename from", f, "to", f2s)
-				wu.MoveFile(f, s(f2s))
+				er := fimv(f, s(f2s))
+				if er != nil {
+					fmt.Println(er)
+				}
 			} else {
 				fmt.Println("rename from", f, "to", fnp)
-				wu.MoveFile(f, s(fnp))
+				er := dimv(f, s(fnp))
+				if er != nil {
+					fmt.Println(er)
+				}
 			}
 		}
 		fmt.Println("文件名替换数量", cntfound)
 		return
 	}
 
-	if fnrepts_find != "" && ff && (searchdir != "" || pathregex != "" || nameregex != "" || contentregex != "" || timemin.IsZero() || timemax.Unix() != math.MaxInt64/2 || sizemin != 0 || sizemax != math.MaxInt64 || deep != math.MaxInt64) {
+	if fnrepts_find != "" && (searchdir != "" || pathregex != "" || nameregex != "" || contentregex != "" || timemin.IsZero() || timemax.Unix() != math.MaxInt64/2 || sizemin != 0 || sizemax != math.MaxInt64 || deep != math.MaxInt64) {
 		if searchdir == "" {
 			searchdir = wu.CurDir()
 		}
@@ -7308,23 +8367,23 @@ wlb软件交流QQ群:626303483
 			fnrepts_repw = ""
 		}
 		for _, f := range ffs {
-			fdi := fidi(f)
-			fna := fina(f)
+			fdi := padi(f)
+			fna := pana(f)
 			fnpa := fdi + fnrepts_findre.ReplaceAllString(fna, fnrepts_repw)
-			if fie(s(fnpa)) {
+			if fie(s(f)) {
 				f2s := firpdot(s(fnpa), "_"+ds(now().UnixNano())+".")
 				fmt.Println("rename from", f, "to", f2s, "primer path", fnpa)
-				wu.MoveFile(f, s(f2s))
+				fimv(f, s(f2s))
 			} else {
 				fmt.Println("rename from", f, "to", fnpa)
-				wu.MoveFile(f, s(fnpa))
+				dimv(f, s(fnpa))
 			}
 		}
 		fmt.Println("文件名替换数量", cntfound)
 		return
 	}
 
-	if fnrepns_find != "" && ff && (searchdir != "" || pathregex != "" || nameregex != "" || contentregex != "" || timemin.IsZero() || timemax.Unix() != math.MaxInt64/2 || sizemin != 0 || sizemax != math.MaxInt64 || deep != math.MaxInt64) {
+	if fnrepns_find != "" && (searchdir != "" || pathregex != "" || nameregex != "" || contentregex != "" || timemin.IsZero() || timemax.Unix() != math.MaxInt64/2 || sizemin != 0 || sizemax != math.MaxInt64 || deep != math.MaxInt64) {
 		if searchdir == "" {
 			searchdir = wu.CurDir()
 		}
@@ -7375,10 +8434,10 @@ wlb软件交流QQ群:626303483
 			fnrepns_repw = ""
 		}
 		for _, f := range ffs {
-			fdi := fidi(f)
-			fna := fina(f)
+			fdi := padi(f)
+			fna := pana(f)
 			fnpa := fdi + fnrepns_findre.ReplaceAllString(fna, fnrepns_repw)
-			if fie(s(fnpa)) {
+			if fie(s(f)) {
 				fnum := 1
 				var f2s s
 				for {
@@ -7390,10 +8449,10 @@ wlb软件交流QQ群:626303483
 					}
 				}
 				fmt.Println("rename from", f, "to", f2s, "primer path", fnpa)
-				wu.MoveFile(f, s(f2s))
+				fimv(f, s(f2s))
 			} else {
 				fmt.Println("rename from", f, "to", fnpa)
-				wu.MoveFile(f, s(fnpa))
+				dimv(f, s(fnpa))
 			}
 		}
 		fmt.Println("文件名替换数量", cntfound)
@@ -7444,7 +8503,6 @@ wlb软件交流QQ群:626303483
 		ffs := []string{}
 		wu.SearchDir(searchdir, searchdir, "", timemin, timemax, sizemin, sizemax, &rt, &cnt, &cntfound, pathregexre, pathexclre, namere, contentregexre, &ffs, nil, nil, ff, fd, 0, deep, false)
 		for _, f := range ffs {
-			p(f)
 			ctt, ctte := ioutil.ReadFile(f)
 			if ctte == nil {
 				ctt2 := zrprxexp(ctt, rcfind, rcrep, -1)
@@ -7491,8 +8549,6 @@ wlb软件交流QQ群:626303483
 					if len(oldctt) > 0 {
 						mas := regexp.MustCompile("[\r\n]+//none generated[\r\n]+").FindAllIndex(oldctt, 1)
 						if len(mas) > 0 {
-							pq("len(oldctt)", nfin, len(oldctt))
-							pq("p1", mas)
 							um = oldctt[mas[0][0]:]
 						}
 					}
@@ -7568,7 +8624,7 @@ wlb软件交流QQ群:626303483
 		if sortp == 1 {
 			var fpat s
 			var fmot d
-			sorm[int64](dcmp, func(p int) {
+			qsm[int64](dcmp, func(p int) {
 				fpat = ffs[p]
 				fmot = fsmodtm[p]
 			}, func(lp, ri int) {
@@ -7579,12 +8635,12 @@ wlb软件交流QQ群:626303483
 				fsmodtm[p] = fmot
 			}, fssize, 0, len(fssize)-1)
 			for i, f := range ffs {
-				p(f + "\t" + sihu(fssize[i]) + "\t" + secisosec(fsmodtm[i]))
+				dpr(f + "\t" + sihu(fssize[i]) + "\t" + secisosec(fsmodtm[i]))
 			}
 		} else if sortp == 2 {
 			var fpat s
 			var fsiz d
-			sorm[int64](dcmp, func(p int) {
+			qsm[int64](dcmp, func(p int) {
 				fpat = ffs[p]
 				fsiz = fssize[p]
 			}, func(lp, ri int) {
@@ -7595,12 +8651,12 @@ wlb软件交流QQ群:626303483
 				fssize[p] = fsiz
 			}, fsmodtm, 0, len(fsmodtm)-1)
 			for i, f := range ffs {
-				p(f + "\t" + sihu(fssize[i]) + "\t" + secisosec(fsmodtm[i]))
+				dpr(f + "\t" + sihu(fssize[i]) + "\t" + secisosec(fsmodtm[i]))
 			}
 		} else if sortp == 3 {
 			var fmot d
 			var fsiz d
-			sorm[s](scmp, func(p int) {
+			qsm[s](scmp, func(p int) {
 				fmot = fsmodtm[p]
 				fsiz = fssize[p]
 			}, func(lp, ri int) {
@@ -7611,7 +8667,7 @@ wlb软件交流QQ群:626303483
 				fssize[p] = fsiz
 			}, ffs, 0, len(ffs)-1)
 			for i, f := range ffs {
-				p(f + "\t" + sihu(fssize[i]) + "\t" + secisosec(fsmodtm[i]))
+				dpr(f + "\t" + sihu(fssize[i]) + "\t" + secisosec(fsmodtm[i]))
 			}
 		}
 
@@ -7724,9 +8780,9 @@ wlb软件交流QQ群:626303483
 				ioutil.WriteFile(compressfile+".zflat", encrypted, 0666)
 			}
 		} else {
-			p(ctte)
+			wpr(ctte)
 		}
-		p("压缩完毕")
+		dpr("压缩完毕")
 		return
 	}
 	if compressdir != "" {
@@ -7734,7 +8790,7 @@ wlb软件交流QQ群:626303483
 		cdird := wu.GetPathDir(compressdir)
 		zfp := cdird + cdirn + ".zip"
 		wu.CompressDirToFile(compressdir, zfp, sha1spwd)
-		p("compreess finish.")
+		dpr("compreess finish.")
 		return
 	}
 	if verifydir != "" {
@@ -7945,11 +9001,11 @@ wlb软件交流QQ群:626303483
 				continue
 			}
 			os.Remove(fp)
-			L("cleandir file", fp)
+			dpr("cleandir file", fp)
 		}
 		for _, fp := range needcds {
 			os.RemoveAll(fp)
-			L("cleandir", fp)
+			dpr("cleandir", fp)
 		}
 		return
 	}
@@ -7988,14 +9044,14 @@ wlb软件交流QQ群:626303483
 	if srcaesfile != "" {
 		ent, ente := ioutil.ReadFile(srcaesfile)
 		if ente != nil {
-			fmt.Println(ente.Error())
+			wpr(ente.Error())
 			return
 		}
 		var decrypted []byte
 		if strings.HasSuffix(taraesfile, ".txt") == false {
 			ak, ake := aes.NewCipher([]byte(sha1spwd))
 			if ake != nil {
-				fmt.Println(ake.Error())
+				wpr(ake.Error())
 				return
 			}
 			stream := cipher.NewCTR(ak, make([]byte, ak.BlockSize()))
@@ -8019,14 +9075,14 @@ wlb软件交流QQ群:626303483
 	if taraesfile != "" {
 		ent, ente := ioutil.ReadFile(taraesfile)
 		if ente != nil {
-			fmt.Println(ente.Error())
+			wpr(ente.Error())
 			return
 		}
 		var decrypted []byte
 		if strings.HasSuffix(taraesfile, ".txt") == false {
 			ak, ake := aes.NewCipher([]byte(sha1spwd))
 			if ake != nil {
-				fmt.Println(ake.Error())
+				wpr(ake.Error())
 				return
 			}
 			stream := cipher.NewCTR(ak, make([]byte, ak.BlockSize()))
@@ -8055,22 +9111,22 @@ wlb软件交流QQ群:626303483
 	if sha1check {
 		_, ake := aes.NewCipher([]byte(sha1spwd))
 		if ake != nil {
-			fmt.Println(ake.Error())
+			wpr(ake.Error())
 		}
 	}
 	if src == "" {
-		fmt.Println("source is empty")
+		wpr("source is empty")
 		return
 	}
 	if tar == "" {
-		fmt.Println("taeget is empty")
+		wpr("taeget is empty")
 		return
 	}
 	setlogroot(tar)
 
 	if bimerge {
 		if overwritenewer {
-			fmt.Println("bimerge overwritenewer conflict error")
+			wpr("bimerge overwritenewer conflict error")
 			return
 		}
 	}
@@ -8078,7 +9134,7 @@ wlb软件交流QQ群:626303483
 	var targetmodgreatthansrc []string
 	if sha1spwd != "" {
 		if len(sha1spwd) != 16 {
-			fmt.Println("password size should be 16 byte.")
+			wpr("password size should be 16 byte.")
 			return
 		}
 	}
@@ -8086,7 +9142,7 @@ wlb软件交流QQ群:626303483
 	// os.MkdirAll(src+"log", 0666)
 	// testf, testfe := os.OpenFile(src+"/wu_src_test_create.sha1s.wu.zflat", os.O_CREATE|os.O_RDWR, 0666)
 	// if testfe != nil {
-	// 	fmt.Println("Source folder create file error", testfe)
+	// 	wpr("Source folder create file error", testfe)
 	// 	return
 	// } else {
 	// 	testf.Close()
@@ -8111,12 +9167,7 @@ wlb软件交流QQ群:626303483
 		rltm = IsoTimeFileName()
 	} else if cleantarget {
 		var tfs, tds []string
-		fmt.Println("get target all files")
-		l("get target all files")
 		wu.GetDirAllFilesAndDirs(tar, &tfs, &tds)
-		fmt.Println("deleting no in source files")
-		l("deleting no in source files")
-
 		for _, da := range tds {
 			srcpa := src + da[len(tar):]
 			if needcdsm[srcpa] == true || wu.FolderExists(srcpa) == false {
@@ -8124,8 +9175,7 @@ wlb软件交流QQ群:626303483
 					rt = time.Now()
 					fmt.Println("deleting no in source", da)
 				}
-
-				l("clean from target", da)
+				dpr("removeall path", da)
 				os.RemoveAll(da)
 			}
 		}
@@ -8137,7 +9187,7 @@ wlb软件交流QQ群:626303483
 					rt = time.Now()
 					fmt.Println("deleting no in source", fa)
 				}
-				L("clean from target", fa)
+				dpr("remove path", fa)
 				os.Remove(fa)
 			}
 		}
@@ -8162,7 +9212,7 @@ wlb软件交流QQ群:626303483
 				stream.XORKeyStream(encrypted, srcab)
 				ioutil.WriteFile(src+"/wu_"+rltm+"src.sha1s.wu.zflat", encrypted, 0666)
 			} else {
-				fmt.Println(ake.Error())
+				wpr(ake.Error())
 			}
 			{
 				tarab = wu.FlateEncode(nil, tarab, 9)
@@ -8173,7 +9223,7 @@ wlb软件交流QQ群:626303483
 					stream.XORKeyStream(encrypted, tarab)
 					ioutil.WriteFile(tar+"/wu_"+rltm+"tar.sha1s.wu.zflat", encrypted, 0666)
 				} else {
-					fmt.Println(ake.Error())
+					wpr(ake.Error())
 				}
 			}
 		} else {
