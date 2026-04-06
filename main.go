@@ -3013,7 +3013,7 @@ wlb软件交流QQ群:626303483
 							funccode = append(funccode, '\n')
 						}
 						funccode = append(funccode, z(res("\t", 3)+"default:\n")...)
-						funccode = append(funccode, z(res("\t", 4)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", "tna22"), "Type2", "ba2")+"\n")...)
+						funccode = append(funccode, z(res("\t", 4)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", tna2), "Type2", tna22)+"\n")...)
 						funccode = append(funccode, z(res("\t", 3)+"}\n")...)
 					}
 				}
@@ -3050,7 +3050,7 @@ wlb软件交流QQ群:626303483
 										funccode = append(funccode, z(res("\t", 3)+NilNilRet+"\n")...)
 									}
 									funccode = append(funccode, z(res("\t", 2)+"default:\n")...)
-									funccode = append(funccode, z(res("\t", 3)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", "nil"), "Type2", "obj2")+"\n")...)
+									funccode = append(funccode, z(res("\t", 3)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", "nil"), "Type2", tna22)+"\n")...)
 								}
 							}
 						} else if NilNilRet != "" {
@@ -3097,7 +3097,7 @@ wlb软件交流QQ群:626303483
 										funccode = append(funccode, z(res("\t", 3)+NilNilRet+"\n")...)
 									}
 									funccode = append(funccode, z(res("\t", 2)+"default:\n")...)
-									funccode = append(funccode, z(res("\t", 3)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", "nil"), "Type2", "ba2")+"\n")...)
+									funccode = append(funccode, z(res("\t", 3)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", "nil"), "Type2", tna1)+"\n")...)
 								}
 							}
 						} else if NilNilRet != "" {
@@ -3263,7 +3263,7 @@ wlb软件交流QQ群:626303483
 									funccode = append(funccode, '\n')
 								}
 								funccode = append(funccode, z(res("\t", 4)+"default:\n")...)
-								funccode = append(funccode, z(res("\t", 5)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", tna22), "Type2", "ba2")+"\n")...)
+								funccode = append(funccode, z(res("\t", 5)+strings.ReplaceAll(strings.ReplaceAll(ErrRet, "Type1", tna1), "Type2", tna2)+"\n")...)
 								funccode = append(funccode, z(res("\t", 4)+"}\n")...)
 							}
 						}
