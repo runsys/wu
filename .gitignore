@@ -38,4 +38,8 @@ walog*
 *.html
 gentest/
 gentest2/
-
+**/walogwords.txt.flate
+**/*.zip
+**/*.7z
+**/*.rar
+**/*.tar.*

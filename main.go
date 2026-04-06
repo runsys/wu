@@ -2274,6 +2274,7 @@ other:
 [FileSplit|fs sepsize filen...]
 [GenerateGoDoByTypeFunc|ggdbtf Type1|Type2|... BaseBaseRet DefaultErrorExpr [[ObjectTypePrefix] [ObjObjRet=] [ObjsObjRet=] [ObjObjsRet=] [ObjsObjsRet=] [ObjBaseRet=] [ObjsBasesRet=] [ObjsBaseRet=] [ObjBasesRet=] [BaseObjRet=] [BasesObjsRet=] [BasesObjRet=] [BaseObjsRet=] [BaseBaseRet=] [BasesBasesRet=] [BasesBaseRet=] [BaseBasesRet=] [ObjNilRet=] [BaseNilRet=] [NilObjRet=] [NilBaseRet=] ]
 [ReplaceManyTimes|rmt file_be_replace replace_find_and_repplace_with_file(Find|Regex=\nReplace=[#1 is regex match 1...]\n...)]
+[Help find]
 [version show_version]
 source directory's wubkignore.rules file:
 	#:注解
