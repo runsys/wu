@@ -117,7 +117,7 @@ func mdx_source_rewrite() {
 						body = bytes.Replace(body, z(rpaf), z(replaceall_with[rpai]), -1)
 					}
 					for rrfi, rrf := range regexreplace_find {
-						body = zrprxexpi(body, rrf, regexreplace_with[rrfi], -1)
+						body = zrxrpexpi(body, rrf, regexreplace_with[rrfi], -1)
 					}
 					if len(stdmdxurl_regexfindf) > 0 {
 						for _, rrf := range stdmdxurl_regexfindf {

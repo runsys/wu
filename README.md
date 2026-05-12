@@ -1,6 +1,6 @@
 使用帮助(Help):
 
-wu command tool all comands:
+
 
 wu command tool:
 
@@ -74,7 +74,7 @@ search file:
 
 [--pathregex=path regex;-pr=, pr=]
 
-[--pathexclregex=path exclude regex;-per=, per=, -ex=]
+[--pathexclregex=path exclude regex;per=]
 
 [--contentregex=content regex;-cr=, cr=]
 
@@ -82,11 +82,11 @@ search file:
 
 [--fd=find directory only, default false;-fd=, fd=]
 
-[--deep=search deep;deep=]
+[--depth=search depth;depth=]
 
 [--searchdir=search dir;empty is current folder;-sd=, sd=]
 
-[--sort=0 no sort,1 sort by size,2 sort by modify time, 3 sort by name;sor=]
+[--sort=0 no sort,1 sort by size,2 sort by modify time, 3 sort by name;sort=]
 
 
 
@@ -135,6 +135,8 @@ other:
 [FileNameAddTimeSuffixRename|fnatsr filename_add_time_repalce_regex_find regex_replace(<empty>for empty,repeat time suffix) search_file_expression]
 
 [FileNameOrdinalNumberRename|pnonr filename_add_ordinal_number_repalce_regex_find regex_replace(<empty>for empty,repeat num suffix) search_file_expression]
+
+[FileExtensionReplace|fer old_extension new_extension search_file_expression]
 
 [ReplaceFileContent|rfc replace_content_regex_find替换文件内容正则表达式_多行前缀(?ism) regex_replace_with(#num) search_file_expression]
 
@@ -200,11 +202,11 @@ other:
 
 [lr find_line_regex replace_expr(#num) line_files行数据替换]
 
-[gitc message_string提交到git仓库_多级仓库管理顶层目录名加.git]
+[gitc message_string提交到git仓库_多级仓库管理顶层同名目录名加.git]
 
-[gitmvin (git仓库移动到当前目录, 多级仓库管理顶层目录名加.git)]
+[gitmvin (git仓库移动到当前目录, 多级仓库管理顶层同名目录名加.git)]
 
-[gitmvout (git仓库移动到当前目录, 多级仓库管理顶层目录名加.git)]
+[gitmvout (git仓库移动到当前目录, 多级仓库管理顶层同名目录名加.git)]
 
 [cu "字符串";显示字符串的unicode编码;]
 
@@ -268,16 +270,6 @@ other:
 
 [listreserve regex_for_reserve to_sort_file [out_file]]
 
-[tableuni to_uniuqe_file colum [out_file]]
-
-[tablesortuni to_sort_unique_file colum [out_file]]
-
-[tablestat to_sort_file colum [out_file]]
-
-[tablerm regex_for_remove to_sort_file colum [out_file]]
-
-[tablereserve regex_for_reserve to_sort_file colum [out_file]]
-
 [distat dir_size_stat_path]
 
 [disize dir_size_dir_path]
@@ -328,9 +320,9 @@ other:
 
 [pcmdecfiltfreqrange pcmdata_pcmfile SampleRate=采样率 freqlow=带宽下限频率 freqhi=带宽上限频率 Q=品质因数 save=wavepath]
 
-[http  port=80 path=file_or_content]
+[http  port=80 path=file_or_content (addresss /uplod for upload)]
 
-[https  port=443 path=file_or_content]
+[https  port=443 path=file_or_content (addresss /uplod for upload)]
 
 [sha1filecmp sha1file1(lien_format:file[tab]sha1) sha1file2]
 
@@ -364,7 +356,17 @@ other:
 
 [FileLinesRegexRemoveSort|flrrms filepath regex]
 
-[FileLinesCompare|flc file1 file2]
+[FileLinesCompare|flc filepath1 filepath2]
+
+[FileLinesUnique|flu filepath]
+
+[FileLinesStatItemCount|flsic filepath]
+
+[FileLinesSortUnique|flsu filepath]
+
+[FileLinesRegexMatchDeleteUnique|flrmd filepath regex]
+
+[FileLinesRegexMatchReserveUnique|flrmr filepath regex]
 
 [FileTableSortColumn|ftsc filepath sep col]
 
@@ -375,6 +377,20 @@ other:
 [FileTableDeleteColumn|ftdc filepath sep  col]
 
 [FileTableExchangeColumn|ftec filepath sep colfrom colto]
+
+
+
+[FileTableUnique|ftu to_uniuqe_file colum [out_file]]
+
+[FileTableSortUnique|ftsu to_sort_unique_file colum [out_file]]
+
+[FileTableStatItemCount|ftsic to_sort_file colum [out_file]]
+
+[FileTableRegexMatchDelete|ftrmd regex_for_remove to_sort_file colum [out_file]]
+
+[FileTableRegexMatchReserve|ftrmr regex_for_reserve to_sort_file colum [out_file]]
+
+
 
 [MemIndexDirHttp|idh dir_索引目录并启动网页搜索]
 
@@ -396,9 +412,13 @@ other:
 
 [FileSplit|fs sepsize filen...]
 
-[GenerateGoDoByTypeFunc|ggdbtf Type1|Type2|... BaseBaseRet DefaultErrorExpr [[ObjectTypePrefix] [ObjObjRet=] [ObjsObjRet=] [ObjObjsRet=] [ObjsObjsRet=] [ObjBaseRet=] [ObjsBasesRet=] [ObjsBaseRet=] [ObjBasesRet=] [BaseObjRet=] [BasesObjsRet=] [BasesObjRet=] [BaseObjsRet=] [BaseBaseRet=] [BasesBasesRet=] [BasesBaseRet=] [BaseBasesRet=] [ObjNilRet=] [BaseNilRet=] [NilObjRet=] [NilBaseRet=] ]
+[GenerateGoBaseObjectTypeDoFunc|ggbotdf Type1|Type2|... BaseBaseRet [ErrRet=] [[ObjectTypePrefix] [ObjObjRet=] [ObjsObjRet=] [ObjObjsRet=] [ObjsObjsRet=] [ObjBaseRet=] [ObjsBasesRet=] [ObjsBaseRet=] [ObjBasesRet=] [BaseObjRet=] [BasesObjsRet=] [BasesObjRet=] [BaseObjsRet=] [BaseBaseRet=] [BasesBasesRet=] [BasesBaseRet=] [BaseBasesRet=] [ObjNilRet=] [BaseNilRet=] [NilObjRet=] [NilBaseRet=] ]
+
+[GenerateGoBaseTypeDoFunc|ggbtdf Type1|Type2|... BaseBaseRet [BasesBasesRet] [BasesBaseRet] [BaseBasesRet] [ErrRet=]  [BaseNilRet=] [BasesNilRet=] [NilBaseRet=] [NilBasesRet=] ]
 
 [ReplaceManyTimes|rmt file_be_replace replace_find_and_repplace_with_file(Find|Regex=\nReplace=[#1 is regex match 1...]\n...)]
+
+[FileIndentLinesTrimLineUnique|filtlu filepath [outfilepath]]
 
 [Help find]
 

@@ -8,7 +8,7 @@ import (
 	"sort"
 )
 
-func tableuni() {
+func FileTableUnique() {
 	infp := os.Args[2]
 	col := sI(os.Args[3])
 	var outfp string
@@ -57,7 +57,7 @@ func tableuni() {
 	fmt.Println("排重处理完毕,共有", len(items))
 }
 
-func tablesortuni() {
+func FileTableSortUnique() {
 	infp := os.Args[2]
 	col := sI(os.Args[3])
 	var outfp string
@@ -107,11 +107,12 @@ func tablesortuni() {
 		outf.Write(z(item + "\n"))
 	}
 	outf.Close()
+
 	os.Remove(infp + ".wu.备份")
 	fmt.Println("排重排序处理完毕,共有", len(items))
 }
 
-func tablerm() {
+func FileTableRegexMatchDelete() {
 	regex := os.Args[2]
 	re, ree := regexp.Compile(regex)
 	if ree != nil {
@@ -165,7 +166,7 @@ func tablerm() {
 	fmt.Println("移除匹配条目处理完毕,共有", len(items))
 }
 
-func tablereserve() {
+func FileTableRegexMatchReserve() {
 	regex := os.Args[2]
 	re, ree := regexp.Compile(regex)
 	if ree != nil {
@@ -219,7 +220,7 @@ func tablereserve() {
 	fmt.Println("移除匹配条目处理完毕,共有", len(items))
 }
 
-func tablestat() {
+func FileTableStatItemCount() {
 	infp := os.Args[2]
 	col := sI(os.Args[3])
 	var outfp string
