@@ -2142,7 +2142,7 @@ other:
 [FileNameAddTimeSuffixRename|fnatsr filename_add_time_repalce_regex_find regex_replace(<empty>for empty,repeat time suffix) search_file_expression]
 [FileNameOrdinalNumberRename|pnonr filename_add_ordinal_number_repalce_regex_find regex_replace(<empty>for empty,repeat num suffix) search_file_expression]
 [FileExtensionReplace|fer old_extension new_extension search_file_expression]
-[ReplaceFileContent|rfc replace_content_regex_find替换文件内容正则表达式_多行前缀(?ism) regex_replace_with(#num) search_file_expression]
+[FindFileReplaceContent|ffrc content_find_regex替换文件内容正则表达式_多行前缀(?ism) regex_replace_with(#num) search_file_expression]
 [zip zip_archive_save_path search_file_expression]
 [erase directory_to_erase;!!!every file in the folder will be erase!!!]
 [SearchFileMove|sfm	seaarch_move_target_dir search_file_expression]
@@ -2194,9 +2194,10 @@ other:
 [moveout move_out_dir搜索并移动出文件目录 search_file_parameter;short command mo;]
 [fsp file_split_file_path:分割文件_后缀加.数字 size:分割后每个子文件大小]
 [fmg file_merge_one_child_file:要合并的文件的指纹机路径]
-[fcr file_content_replace_file_path 查找正则表达式_多行前缀(?ism) 替换正则表达式#num]
-[frp file_path显示文件1MB内容路径 show_position文件数据位置]
-[fwp file_path写文件1MB内容路径 show_position文件数据位置 内容文件路径]
+[FilePathReplaceContent|fprc file_content_replace_file_path 查找正则表达式_多行前缀(?ism) 替换正则表达式#num]
+[FilePathShowContent|fpsc file_path显示文件1MB内容路径 show_position文件数据位置]
+[FilePathWriteTextContent|fpwtc file_path写文件1MB内容路径 position文件数据位置 text内容或者文件路径]
+[FilePathWriteHexContent|fpwhc file_path写文件1MB内容路径 position文件数据位置 hextext内容或者文件路径]
 [ftrunc file_path截断文件内容路径 show_position文件数据结束位置]
 [fcopyout source_file_path文件路径 文件数据开始位置 文件数据结束位置 复制出文件路径]
 [fcopyin target_file_path被写文件路径 被写文件数据开始位置 被写文件数据结束位置 要复制的源文件路径]
@@ -2282,7 +2283,10 @@ other:
 [GenerateGoBaseObjectTypeDoFunc|ggbotdf Type1|Type2|... BaseBaseRet [ErrRet=] [[ObjectTypePrefix] [ObjObjRet=] [ObjsObjRet=] [ObjObjsRet=] [ObjsObjsRet=] [ObjBaseRet=] [ObjsBasesRet=] [ObjsBaseRet=] [ObjBasesRet=] [BaseObjRet=] [BasesObjsRet=] [BasesObjRet=] [BaseObjsRet=] [BaseBaseRet=] [BasesBasesRet=] [BasesBaseRet=] [BaseBasesRet=] [ObjNilRet=] [BaseNilRet=] [NilObjRet=] [NilBaseRet=] ]
 [GenerateGoBaseTypeDoFunc|ggbtdf Type1|Type2|... BaseBaseRet [BasesBasesRet] [BasesBaseRet] [BaseBasesRet] [ErrRet=]  [BaseNilRet=] [BasesNilRet=] [NilBaseRet=] [NilBasesRet=] ]
 [ReplaceManyTimes|rmt file_be_replace replace_find_and_repplace_with_file(Find|Regex=\nReplace=[#1 is regex match 1...]\n...)]
-[FileIndentLinesTrimLineUnique|filtlu filepath [outfilepath]]
+[enflate filepath [outfilepath]]
+[deflate filepath [outfilepath]]
+[enxz filepath [outfilepath]]
+[dexz filepath [outfilepath]]
 [Help find]
 [version show_version]
 source directory's wubkignore.rules file:
@@ -2332,6 +2336,50 @@ wlb软件交流QQ群:626303483
 	var ren_find, ren_repw string
 	ff = true
 	switch os.Args[1] {
+	case "enxz":
+		ctt := fir(os.Args[2])
+		t1 := time.Now()
+		enflatectt := enxz(ctt, nil)
+		dpr("use naoseconds", time.Now().UnixNano()-t1.UnixNano())
+		if len(os.Args) >= 4 {
+			fiw(os.Args[3], enflatectt)
+		} else {
+			fiw(os.Args[2]+".xz", enflatectt)
+		}
+		pr("压缩前", len(ctt), "压缩后", len(enflatectt))
+		return
+	case "dexz":
+		ctt := fir(os.Args[2])
+		deflatectt := dexz(ctt, nil)
+		if len(os.Args) >= 4 {
+			fiw(os.Args[3], deflatectt)
+		} else {
+			fiw(os.Args[2]+".dexz", deflatectt)
+		}
+		pr("解压前", len(ctt), "解压后", len(deflatectt))
+		return
+	case "enflate":
+		ctt := fir(os.Args[2])
+		t1 := time.Now()
+		enflatectt := enflate(ctt, 9, nil)
+		dpr("use naoseconds", time.Now().UnixNano()-t1.UnixNano())
+		if len(os.Args) >= 4 {
+			fiw(os.Args[3], enflatectt)
+		} else {
+			fiw(os.Args[2]+".flate", enflatectt)
+		}
+		pr("压缩前", len(ctt), "压缩后", len(enflatectt))
+		return
+	case "deflate":
+		ctt := fir(os.Args[2])
+		deflatectt := deflate(ctt, nil)
+		if len(os.Args) >= 4 {
+			fiw(os.Args[3], deflatectt)
+		} else {
+			fiw(os.Args[2]+".deflate", deflatectt)
+		}
+		pr("解压前", len(ctt), "解压后", len(deflatectt))
+		return
 	case "FileLinesUnique", "flu":
 		StringsSave(FileLinesUnique(os.Args[2]), os.Args[2]+".flu")
 		return
@@ -3765,46 +3813,6 @@ wlb软件交流QQ群:626303483
 		}
 		ff.Close()
 		return
-	case "enxz":
-		ctt := fir(os.Args[2])
-		enflatectt := enxz(ctt, nil)
-		if len(os.Args) >= 4 {
-			fiw(os.Args[3], enflatectt)
-		} else {
-			fiw(os.Args[2]+".xz", enflatectt)
-		}
-		pr("压缩前", len(ctt), "压缩后", len(enflatectt))
-		return
-	case "dexz":
-		ctt := fir(os.Args[2])
-		deflatectt := dexz(ctt, nil)
-		if len(os.Args) >= 4 {
-			fiw(os.Args[3], deflatectt)
-		} else {
-			fiw(os.Args[2]+".dexz", deflatectt)
-		}
-		pr("解压前", len(ctt), "解压后", len(deflatectt))
-		return
-	case "enflate":
-		ctt := fir(os.Args[2])
-		enflatectt := enflate(ctt, 9, nil)
-		if len(os.Args) >= 4 {
-			fiw(os.Args[3], enflatectt)
-		} else {
-			fiw(os.Args[2]+".flate", enflatectt)
-		}
-		pr("压缩前", len(ctt), "压缩后", len(enflatectt))
-		return
-	case "deflate":
-		ctt := fir(os.Args[2])
-		deflatectt := deflate(ctt, nil)
-		if len(os.Args) >= 4 {
-			fiw(os.Args[3], deflatectt)
-		} else {
-			fiw(os.Args[2]+".deflate", deflatectt)
-		}
-		pr("解压前", len(ctt), "解压后", len(deflatectt))
-		return
 	case "MemIndexDirHttp", "midh":
 		port := Is(1024 + rand.Intn(65536-10024))
 		MemIndexDirHttp(os.Args[2], port)
@@ -4160,8 +4168,8 @@ wlb软件交流QQ群:626303483
 			var afi []string
 			diflrx(dirpath, dirpath, regexp.MustCompile(".*?[.]go$"), &afi)
 			dpr("找到go文件", len(afi))
-			importre := regexp.MustCompile("(?smi)^import\\s*[(](.*?)[)]")
-			importre2 := regexp.MustCompile("(?smi)^import\\s+\"(.*?)\"")
+			importre := regexp.MustCompile("(?smi)^[ \t]*import\\s*[(](.*?)[)]")
+			importre2 := regexp.MustCompile("(?smi)^[ \t]*import\\s+\"(.*?)\"")
 			re3 := regexp.MustCompile("\"\\s*//.*")
 			filis := make(map[string][]s)
 			innerpkg_usedpkg := make(map[string]map[string]map[string]bool)
@@ -4480,8 +4488,8 @@ wlb软件交流QQ群:626303483
 			pr("GOPATH", gopath)
 			anapkgs := func(pkgfiles []s) map[string]bool {
 				pkgs := make(map[s]bool)
-				importre := regexp.MustCompile("(?smi)^import\\s*[(](.*?)[)]")
-				importre2 := regexp.MustCompile("(?smi)^import\\s+\"(.*?)\"")
+				importre := regexp.MustCompile("(?smi)^[ \t]*import\\s*[(](.*?)[)]")
+				importre2 := regexp.MustCompile("(?smi)^[ \t]*import\\s+\"(.*?)\"")
 				re3 := regexp.MustCompile("\"\\s*//.*")
 				filis := make(map[string][]s)
 				for _, fi := range pkgfiles {
@@ -4708,7 +4716,7 @@ wlb软件交流QQ群:626303483
 			din := dina(dirpath)
 			ens, _ := os.ReadDir(dirpath)
 			//找出所有类型名字
-			getalltype := regexp.MustCompile("(?smi)type\\s+([_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]*)\\s+struct[^{]*{([^}]*)}")
+			getalltype := regexp.MustCompile("(?smi)^[ \t]*type\\s+([_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]*)\\s+struct[^{]*{([^}]*)}")
 			typenames := []s{}
 			typename_menb := make(map[s]s)
 			for _, en := range ens {
@@ -4733,7 +4741,7 @@ wlb软件交流QQ群:626303483
 				}
 			}
 			//找出所有类型方法
-			memberfuncre := "(?smi)func\\s+[(][^)]*[^_a-zA-Z0-9\\p{Han}]__typename__\\s*[)]\\s*([_a-zA-Z\\p{Han}][_a-zA-Z0-9\\p{Han}]*)\\s*[(]"
+			memberfuncre := "(?smi)^[ \t]*func\\s+[(][^)]*[^_a-zA-Z0-9\\p{Han}]__typename__\\s*[)]\\s*([_a-zA-Z\\p{Han}][_a-zA-Z0-9\\p{Han}]*)\\s*[(]"
 			type_funcs := make(map[s]map[s]bool)
 			for _, en := range ens {
 				if ssuf(en.Name(), ".go") == false || ssuf(en.Name(), "_test.go") {
@@ -4811,7 +4819,7 @@ wlb软件交流QQ群:626303483
 			din := dina(dirpath)
 			ens, _ := os.ReadDir(dirpath)
 			//找出所有类型名字1
-			getalltype := regexp.MustCompile("(?smi)type\\s+([_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]*)\\s+struct[^{]*{([^}]*)}")
+			getalltype := regexp.MustCompile("(?smi)^[ \t]*type\\s+([_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]*)\\s+struct[^{]*{([^}]*)}")
 			typenames := []s{}
 			typename_menb := make(map[s]s)
 			for _, en := range ens {
@@ -4836,7 +4844,7 @@ wlb软件交流QQ群:626303483
 				}
 			}
 			//找出所有类型名字2:type Header map[string][]string
-			getalltype2 := regexp.MustCompile("(?smi)type\\s+([_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]*)\\s+([\\[\\]a-zA-Z0-9_]+)\\s*(//[^\n]*\n|/\\*[^\n]*\n|\n)")
+			getalltype2 := regexp.MustCompile("(?smi)^[ \t]*type\\s+([_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]*)\\s+([^ \r\n\t]+)")
 			for _, en := range ens {
 				if ssuf(en.Name(), ".go") == false || ssuf(en.Name(), "_test.go") {
 					continue
@@ -4845,12 +4853,15 @@ wlb软件交流QQ群:626303483
 				ctt := fir(fi)
 				mas := getalltype2.FindAllStringSubmatch(s(ctt), -1)
 				for _, ma := range mas {
-					typenames = append(typenames, ma[1])
-					typename_menb[ma[1]] = ma[2] + "\n"
+					if len(ma) > 0 && ma[2] != "struct" && ma[2] != "interface" {
+						typenames = append(typenames, ma[1])
+						typename_menb[ma[1]] = ma[2] + "\n"
+					}
 				}
 			}
+
 			//找出所有类型方法
-			memberfuncre := "(?sm)func\\s+[(][^)]*[^_a-zA-Z0-9\\p{Han}]__typename__\\s*[)]\\s*([_a-zA-Z\\p{Han}][_a-zA-Z0-9\\p{Han}]*)\\s*[(]"
+			memberfuncre := "(?sm)^[ \t]*func\\s+[(][^)]*[^_a-zA-Z0-9\\p{Han}]__typename__\\s*[)]\\s*([_a-zA-Z\\p{Han}][_a-zA-Z0-9\\p{Han}]*)\\s*[(]"
 			type_funcs := make(map[s]map[s]bool)
 			for _, en := range ens {
 				if ssuf(en.Name(), ".go") == false || ssuf(en.Name(), "_test.go") {
@@ -4860,6 +4871,41 @@ wlb软件交流QQ群:626303483
 				ctt := fir(fi)
 				for _, name := range typenames {
 					regex := sr(memberfuncre, "__typename__", name)
+					mais := regexp.MustCompile(regex).FindAllStringSubmatchIndex(s(ctt), -1)
+					for _, mai := range mais {
+						paramed := mai[1] + bytes.Index(ctt[mai[1]:], z(")"))
+						if type_funcs[name] == nil {
+							type_funcs[name] = make(map[s]bool)
+						}
+						if paramed != -1 {
+							if bytes.Index(ctt[paramed+1:], z("{")) != -1 {
+								paramed = paramed + 1 + bytes.Index(ctt[paramed+1:], z("{"))
+							} else {
+								paramed += 1
+							}
+							rl := regexp.MustCompile("[\r\n]+").ReplaceAll(ztrs(ctt[mai[1]-1:paramed]), z(" "))
+							rl = regexp.MustCompile("[ \t]+").ReplaceAll(rl, z(" "))
+							rl = regexp.MustCompile("[)]\\s+[(]").ReplaceAll(rl, z(")("))
+							rls := strings.ReplaceAll(s(rl), ", ", ",")
+							rls = strings.ReplaceAll(s(rls), "( ", "(")
+							rls = strings.ReplaceAll(s(rls), " )", ")")
+							type_funcs[name][s(ctt[mai[2]:mai[3]])+s(rls)] = true
+						} else {
+							type_funcs[name][s(ctt[mai[2]:mai[3]])] = true
+						}
+					}
+				}
+			}
+			//找出所有类型方法2
+			memberfuncre2 := "(?sm)^[ \t]*func\\s+[(]\\s*__typename__\\s*[)]\\s*([_a-zA-Z\\p{Han}][_a-zA-Z0-9\\p{Han}]*)\\s*[(]"
+			for _, en := range ens {
+				if ssuf(en.Name(), ".go") == false || ssuf(en.Name(), "_test.go") {
+					continue
+				}
+				fi := dirpath + en.Name()
+				ctt := fir(fi)
+				for _, name := range typenames {
+					regex := sr(memberfuncre2, "__typename__", name)
 					mais := regexp.MustCompile(regex).FindAllStringSubmatchIndex(s(ctt), -1)
 					for _, mai := range mais {
 						paramed := mai[1] + bytes.Index(ctt[mai[1]:], z(")"))
@@ -4983,7 +5029,7 @@ wlb软件交流QQ群:626303483
 				}
 			}
 			//找出全局方法
-			getgfuncs := regexp.MustCompile("(?sm)func\\s+([_a-zA-Z\\p{Han}][_a-zA-Z0-9\\p{Han}]*)\\s*[(]")
+			getgfuncs := regexp.MustCompile("(?sm)^[ \t]*func\\s+([_a-zA-Z\\p{Han}][_a-zA-Z0-9\\p{Han}]*)\\s*[(]")
 			gfunc := make(map[s]bool)
 			for _, en := range ens {
 				if ssuf(en.Name(), ".go") == false || ssuf(en.Name(), "_test.go") {
@@ -5034,7 +5080,7 @@ wlb软件交流QQ群:626303483
 			din := dina(dirpath)
 			ens, _ := os.ReadDir(dirpath)
 			//找出所有接口类型名字
-			intfregex := regexp.MustCompile("(?smi)type\\s+([_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]*)\\s+interface[^{]*{([^}]*)}")
+			intfregex := regexp.MustCompile("(?smi)^[ \t]*type\\s+([_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]*)\\s+interface[^{]*{([^}]*)}")
 			intfnas := []s{}
 			intfna_funcs := make(map[s]map[s]bool)
 			for _, en := range ens {
@@ -5053,18 +5099,25 @@ wlb软件交流QQ群:626303483
 						if me == "" {
 							continue
 						}
-						fumas := regexp.MustCompile("^[_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]*").FindStringSubmatch(me)
+						fumas := regexp.MustCompile("^[_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]*[ \t]*[\\(][^\\)]*[\\)]").FindStringSubmatch(me)
 						if len(fumas) > 0 {
 							if intfna_funcs[ma[1]] == nil {
 								intfna_funcs[ma[1]] = make(map[s]bool)
 							}
 							intfna_funcs[ma[1]][fumas[0]] = true
 						}
+						interfinhe := regexp.MustCompile("^[_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]*[(]([.][_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]+)?").FindStringSubmatch(me)
+						if len(interfinhe) > 0 {
+							if intfna_funcs[ma[1]] == nil {
+								intfna_funcs[ma[1]] = make(map[s]bool)
+							}
+							intfna_funcs[ma[1]][interfinhe[0]] = true
+						}
 					}
 				}
 			}
 			//找出所有类型名字
-			getalltype := regexp.MustCompile("(?smi)type\\s+([_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]*)\\s+struct[^{]*{([^}]*)}")
+			getalltype := regexp.MustCompile("(?smi)^[ \t]*type\\s+([_a-zA-Z\\p{Han}][_a-zA-Z\\p{Han}0-9]*)\\s+struct[^{]*{([^}]*)}")
 			typenames := []s{}
 			typename_menb := make(map[s]s)
 			for _, en := range ens {
@@ -5089,7 +5142,7 @@ wlb软件交流QQ群:626303483
 				}
 			}
 			//找出所有类型方法
-			memberfuncre := "(?smi)func\\s+[(][^)]*[^_a-zA-Z0-9\\p{Han}]__typename__\\s*[)]\\s*([_a-zA-Z\\p{Han}][_a-zA-Z0-9\\p{Han}]*)\\s*[(]"
+			memberfuncre := "(?smi)^[ \t]*func\\s+[(][^)]*[^_a-zA-Z0-9\\p{Han}]__typename__\\s*[)]\\s*([_a-zA-Z\\p{Han}][_a-zA-Z0-9\\p{Han}]*)\\s*[(]"
 			type_funcs := make(map[s]map[s]bool)
 			for _, en := range ens {
 				if ssuf(en.Name(), ".go") == false || ssuf(en.Name(), "_test.go") {
@@ -5099,6 +5152,25 @@ wlb软件交流QQ群:626303483
 				ctt := fir(fi)
 				for _, name := range typenames {
 					regex := sr(memberfuncre, "__typename__", name)
+					mas := regexp.MustCompile(regex).FindAllStringSubmatch(s(ctt), -1)
+					for _, ma := range mas {
+						if type_funcs[name] == nil {
+							type_funcs[name] = make(map[s]bool)
+						}
+						type_funcs[name][ma[1]] = true
+					}
+				}
+			}
+			//找出所有类型方法
+			memberfuncre2 := "(?smi)^[ \t]*func\\s+[(]\\s*__typename__\\s*[)]\\s*([_a-zA-Z\\p{Han}][_a-zA-Z0-9\\p{Han}]*)\\s*[(]"
+			for _, en := range ens {
+				if ssuf(en.Name(), ".go") == false || ssuf(en.Name(), "_test.go") {
+					continue
+				}
+				fi := dirpath + en.Name()
+				ctt := fir(fi)
+				for _, name := range typenames {
+					regex := sr(memberfuncre2, "__typename__", name)
 					mas := regexp.MustCompile(regex).FindAllStringSubmatch(s(ctt), -1)
 					for _, ma := range mas {
 						if type_funcs[name] == nil {
@@ -5120,12 +5192,54 @@ wlb软件交流QQ群:626303483
 				bs = append(bs, z(reas('\t', 0)+infna+"\t["+msbjsk(infus)+"]"+"\n")...)
 				for ty, tyfs := range type_funcs {
 					foundcnt := 0
+					delta := 0
 					for fn1, _ := range infus {
-						for fn, _ := range tyfs {
-							if fn1 == fn {
-								foundcnt += 1
-								break
+						if strings.Index(fn1, "(") != -1 {
+							fn1 = strr(fn1[:si(fn1, "(")], " \t")
+							for fn, _ := range tyfs {
+								if fn1 == fn {
+									foundcnt += 1
+									break
+								}
 							}
+						} else if strings.Index(fn1, ".") == -1 {
+							infus1 := intfna_funcs[fn1]
+							delta += len(infus1)
+							for _, tyfs1 := range type_funcs {
+								for fn2, _ := range infus1 {
+									if strings.Index(fn2, "(") != -1 {
+										fn2 = strr(fn2[:si(fn2, "(")], " \t")
+										for fn, _ := range tyfs1 {
+											if fn2 == fn {
+												foundcnt += 1
+												break
+											}
+										}
+									} else if strings.Index(fn2, ".") == -1 {
+										infus2 := intfna_funcs[fn2]
+										delta += len(infus2)
+										for _, tyfs2 := range type_funcs {
+											for fn3, _ := range infus1 {
+												fn3 = strr(fn3[:si(fn3, "(")], " \t")
+												if strings.Index(fn3, "(") != -1 {
+													for fn, _ := range tyfs2 {
+														if fn3 == fn {
+															foundcnt += 1
+															break
+														}
+													}
+												} else if strings.Index(fn3, ".") == -1 {
+													//infus3 := intfna_funcs[fn3]
+
+												}
+											}
+										}
+									}
+								}
+							}
+						} else {
+							// var gopkgpaths []string
+							// GetGoAllPackagePaths() {}
 						}
 					}
 					if foundcnt == len(infus) {
@@ -5312,7 +5426,7 @@ wlb软件交流QQ群:626303483
 			}
 		}
 		snd, _ := wav.ReadSoundFile(wavpath)
-		freqs, _ := PcmFreqs(snd.Samples(), snd.SampleRate(), threshold)
+		freqs, _ := PcmFreqs(snd.Samples().([]int16), snd.SampleRate(), threshold)
 		freqs = FreqsSimilar(freqs)
 		fas := ""
 		for fn, fa := range freqs {
@@ -5338,7 +5452,7 @@ wlb软件交流QQ群:626303483
 		}
 		snd, _ := wav.ReadSoundFile(wavpath)
 
-		outpcm := PcmFilt1Freq(snd.Samples(), snd.SampleRate(), filtfreq, Q)
+		outpcm := PcmFilt1Freq(snd.Samples().([]int16), snd.SampleRate(), filtfreq, Q)
 		if len(save) > 0 {
 			snd1 := wav.NewPCM16Sound(1, snd.SampleRate())
 			snd1.SetSamples(outpcm)
@@ -5363,8 +5477,7 @@ wlb软件交流QQ群:626303483
 			}
 		}
 		snd, _ := wav.ReadSoundFile(wavpath)
-
-		outpcm := PcmFiltBand(snd.Samples(), snd.SampleRate(), filtlow, filthi, Q)
+		outpcm := PcmFiltBand(snd.Samples().([]int16), snd.SampleRate(), filtlow, filthi, Q)
 		if len(save) > 0 {
 			snd1 := wav.NewPCM16Sound(1, snd.SampleRate())
 			snd1.SetSamples(outpcm)
@@ -6108,6 +6221,12 @@ wlb软件交流QQ群:626303483
 			sortp = sI(arg[len("sor="):])
 		} else if strings.HasPrefix(arg, "sort=") {
 			sortp = sI(arg[len("sort="):])
+		} else if strings.HasPrefix(arg, "sortbysize") {
+			sortp = 1
+		} else if strings.HasPrefix(arg, "sortbytime") {
+			sortp = 2
+		} else if strings.HasPrefix(arg, "sortbyname") {
+			sortp = 3
 		} else if strings.HasPrefix(arg, "--size=") || strings.HasPrefix(arg, "size=") || strings.HasPrefix(arg, "-b=") {
 			sizels := strings.Split(arg[si(arg, "=")+1:], ",")
 			if len(sizels) >= 1 {
@@ -7054,7 +7173,7 @@ wlb软件交流QQ群:626303483
 			fw.Close()
 			pr("文件合并完毕")
 			return
-		} else if arg == "fcr" { //file content replace by regex
+		} else if arg == "FilePathReplaceContent" || arg == "fprc" { //file content replace by regex
 			filepath := os.Args[i+1]
 			findre := os.Args[i+2]
 			var repwith string
@@ -7133,92 +7252,12 @@ wlb软件交流QQ群:626303483
 			}
 			fw.Close()
 			fr.Close()
-			//os.Move(filepath+".rep",filepath)
-			pr("替换文件内容完毕:", filepath+".rep")
-			return
-		} else if arg == "fcrd" { //file content replace by regex
-			filepath := os.Args[i+1]
-			findre := os.Args[i+2]
-			var repwith string
-			if i+3 < len(os.Args) {
-				repwith = os.Args[i+3]
-			}
-			fr, fre := os.OpenFile(filepath, os.O_RDONLY, 0666)
-			if fre != nil {
-				E(fre)
-			}
-			ed, ede := fr.Seek(0, os.SEEK_END)
-			if ede != nil {
-				E(ede)
-			}
-			_, ede = fr.Seek(0, os.SEEK_SET)
-			if ede != nil {
-				E(ede)
-			}
-			buf := make([]byte, 256*1024*1024)
-			re, ree := regexp.Compile(findre)
-			if ree != nil {
-				E(ree)
-			}
-			fw, fwe := os.OpenFile(filepath+".rep", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
-			if fwe != nil {
-				E(fwe)
-			}
-			start := d0
-			repcnt := 0
-			for i := d0; i < ed; {
-				rdn := d0
-				if start == 0 {
-					rdn = 256 * 1024 * 1024
-				} else {
-					rdn = 256*1024*1024 - start
-				}
-				if ed-i < rdn {
-					rdn = ed - i
-				}
-				rdn2, rde := fr.Read(buf[start : start+rdn])
-				i += rdn
-				if rdn2 == 0 || rde != nil {
-					break
-				}
-				rnd3 := d(rdn2) + start
-				maes := re.FindAllSubmatchIndex(buf[:rnd3], -1)
-				if len(maes) > 0 {
-					repcnt += 1
-					if repcnt%100000 == 0 {
-						pr("替换找到", repcnt)
-					}
-					rl := zrxrpma(buf[:maes[len(maes)-1][1]], maes, repwith)
-					if i+rdn < ed {
-						if rnd3-d(maes[len(maes)-1][1]) < 32*1024*1024 {
-							fw.Write(z(rl[:len(rl)-len(buf[maes[len(maes)-1][1]:])]))
-							copy(buf, buf[maes[len(maes)-1][1]:])
-							start = rnd3 - d(maes[len(maes)-1][1])
-						} else {
-							fw.Write(z(rl[:len(rl)-32*1024*1024]))
-							copy(buf, buf[rnd3-32*1024*1024:])
-							start = 32 * 1024 * 1024
-						}
-					} else {
-						fw.Write(z(rl))
-						fw.Write(z(buf[d(maes[len(maes)-1][1]):rnd3]))
-					}
-				} else {
-					if i+rdn < ed {
-						fw.Write(z(buf[:rnd3-32*1024*1024]))
-						copy(buf, buf[rnd3-32*1024*1024:])
-						start = 32 * 1024 * 1024
-					} else {
-						fw.Write(z(buf[:rnd3]))
-					}
-				}
-			}
-			fw.Close()
-			fr.Close()
+			os.Rename(filepath, filepath+".bak")
 			os.Rename(filepath+".rep", filepath)
+			//os.Move(filepath+".rep",filepath)
 			pr("替换文件内容完毕:", filepath)
 			return
-		} else if arg == "frp" {
+		} else if arg == "FilePathShowContent" || arg == "fpsc" { //file path show content
 			filepath := os.Args[i+1]
 			pos := sd(os.Args[i+2])
 			var rdn int = 1 * 1024 * 1024
@@ -7238,10 +7277,10 @@ wlb软件交流QQ群:626303483
 			pr(buf)
 			ff.Close()
 			return
-		} else if arg == "fwp" {
+		} else if arg == "FilePathWriteTextContent" || arg == "fpwtc" {
 			filepath := os.Args[i+1]
 			pos := sd(os.Args[i+2])
-			newcttfilepath := os.Args[i+3]
+			write_text_or_file := os.Args[i+3]
 			ff, ffe := os.OpenFile(filepath, os.O_WRONLY, 0666)
 			if ffe != nil {
 				E(ffe)
@@ -7250,7 +7289,29 @@ wlb软件交流QQ群:626303483
 			if er != nil {
 				E(er)
 			}
-			nctt := fir(newcttfilepath)
+			if fie(write_text_or_file) {
+				write_text_or_file = string(fir(write_text_or_file))
+			}
+			_, wer := ff.Write(z(write_text_or_file))
+			if wer != nil {
+				E(wer)
+			}
+			ff.Close()
+			pr("指定位置写入数据成功")
+			return
+		} else if arg == "FilePathWriteHexContent" || arg == "fpwhc" {
+			filepath := os.Args[i+1]
+			pos := sd(os.Args[i+2])
+			hex_text_or_file := os.Args[i+3]
+			ff, ffe := os.OpenFile(filepath, os.O_WRONLY, 0666)
+			if ffe != nil {
+				E(ffe)
+			}
+			_, er := ff.Seek(pos, os.SEEK_SET)
+			if er != nil {
+				E(er)
+			}
+			nctt := dehextf(hex_text_or_file)
 			_, wer := ff.Write(nctt)
 			if wer != nil {
 				E(wer)
@@ -7448,7 +7509,7 @@ wlb软件交流QQ群:626303483
 			fileextrep_old = os.Args[i+1]
 			fileextrep_new = os.Args[i+2]
 			i += 2
-		} else if arg == "ReplaceFileContent" || arg == "rfc" {
+		} else if arg == "FindFileReplaceContent" || arg == "ffrc" {
 			rcfind = os.Args[i+1]
 			rcrep = os.Args[i+2]
 			i += 2
@@ -10180,6 +10241,7 @@ func HandleUpload() {
 				buf := make([]byte, 256*1024)
 				for {
 					n, err := metadata.Read(buf)
+					dpr("read", n, err)
 					if n == 0 {
 						break
 					}
