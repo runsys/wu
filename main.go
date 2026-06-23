@@ -4728,7 +4728,7 @@ wlb软件交流QQ群:626303483
 				mas := getalltype.FindAllStringSubmatch(s(ctt), -1)
 				for _, ma := range mas {
 					typenames = append(typenames, ma[1])
-					member := regexp.MustCompile("//[^\r\n]*").ReplaceAllString(ma[2], "")
+					member := regexp.MustCompile("(?ism)^\\s*//[^\r\n]*").ReplaceAllString(ma[2], "")
 					memberls := strings.Split(member, "\n")
 					meli := ""
 					for _, me := range memberls {
@@ -4831,7 +4831,7 @@ wlb软件交流QQ群:626303483
 				mas := getalltype.FindAllStringSubmatch(s(ctt), -1)
 				for _, ma := range mas {
 					typenames = append(typenames, ma[1])
-					member := regexp.MustCompile("//[^\r\n]*").ReplaceAllString(ma[2], "")
+					member := regexp.MustCompile("(?ism)^\\s*//[^\r\n]*").ReplaceAllString(ma[2], "")
 					memberls := strings.Split(member, "\n")
 					meli := ""
 					for _, me := range memberls {
@@ -5092,7 +5092,7 @@ wlb软件交流QQ群:626303483
 				mas := intfregex.FindAllStringSubmatch(s(ctt), -1)
 				for _, ma := range mas {
 					intfnas = append(intfnas, ma[1])
-					member := regexp.MustCompile("//[^\r\n]*").ReplaceAllString(ma[2], "")
+					member := regexp.MustCompile("(?ism)^\\s*//[^\r\n]*").ReplaceAllString(ma[2], "")
 					memberls := strings.Split(member, "\n")
 					for _, me := range memberls {
 						me = strs(me)
@@ -5129,7 +5129,7 @@ wlb软件交流QQ群:626303483
 				mas := getalltype.FindAllStringSubmatch(s(ctt), -1)
 				for _, ma := range mas {
 					typenames = append(typenames, ma[1])
-					member := regexp.MustCompile("//[^\r\n]*").ReplaceAllString(ma[2], "")
+					member := regexp.MustCompile("(?ism)^\\s*//[^\r\n]*").ReplaceAllString(ma[2], "")
 					memberls := strings.Split(member, "\n")
 					meli := ""
 					for _, me := range memberls {
@@ -8645,12 +8645,12 @@ wlb软件交流QQ群:626303483
 		for _, f := range ffs {
 			f2 := zrxrpexp(z(f), repath, repath_repw, -1)
 			wpr("rename:", f, "to", s(f2), "rep_expr", repath_repw)
-			if s(f2) != repath_repw {
-				if fie(s(f)) {
-					f2s := firpdot(s(f2), "_"+ds(now().UnixNano())+".")
-					mve := fimv(f, s(f2s))
+			if s(f) != repath_repw {
+				if fie(s(f2)) {
+					//f2s := fpalsi(s(f2), pre)
+					mve := fimv(f, s(f2))
 					if mve != nil {
-						pr("移动文件错误", s(f), "to", s(f2s), "error", mve)
+						pr("移动文件错误", s(f), "to", s(f2), "error", mve)
 					}
 				} else {
 					mve := dimv(f, s(f2))
@@ -8714,9 +8714,9 @@ wlb软件交流QQ群:626303483
 			fna := pana(f)
 			fnp := fdi + srxrpexp(fna, ren_find, ren_repw, -1)
 			if fie(s(f)) {
-				f2s := firpdot(s(fnp), "_"+ds(now().UnixNano())+".")
-				fmt.Println("rename from", f, "to", f2s)
-				er := fimv(f, s(f2s))
+				//f2s := fpalsi(s(fnp), pre)
+				fmt.Println("rename from", f, "to", fnp)
+				er := fimv(f, s(fnp))
 				if er != nil {
 					fmt.Println(er)
 				}
@@ -8970,6 +8970,9 @@ wlb软件交流QQ群:626303483
 		}
 		ffs := []string{}
 		wu.SearchDir(searchdir, searchdir, "", timemin, timemax, sizemin, sizemax, &rt, &cnt, &cntfound, pathregexre, pathexclre, namere, contentregexre, &ffs, nil, nil, ff, fd, 0, depth, false)
+		if rcrep=="<empty>" {
+			rcrep=""
+		}
 		for _, f := range ffs {
 			ctt, ctte := ioutil.ReadFile(f)
 			if ctte == nil {

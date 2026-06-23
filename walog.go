@@ -1,4 +1,4 @@
-// walog by suirosu exgaya epowsal wlb iwlb@outlook.com exgaya@gmail.com 20241230;
+// walog by wangrlinrbo suirosu exgaya epowsal wlb iwlb@outlook.com exgaya@gmail.com from 20241230 all right reserved;
 // 短名字就是为了输入快, 全部小写, 有缩写的用缩写, 不用下划线,直接连写全部小写
 // range=rg, suffix=suf, prefix=pref, regex=rx, find=fd, match=ma, filepath=fi, dirpath=di, alpha=a, digit=d, alphadigit=ad,split=sp,replace=rp,
 // repeat=re,hex=h,target=tar,path=pa,link=lk, any=a,quote=q, many=m,pointer=poi,permutation=pm,combination=cb,quicksort=qs,quicksortmultiple=qsm,
@@ -522,6 +522,11 @@ func epr(aa ...any) (rl string) {
 		rl := s(zp("^", "e", runtime.P(), true, aa...))
 		log.Println(rl)
 	}
+	return rl
+}
+
+func spr(aa ...any) (rl string) {
+	rl = s(zp("^", "", runtime.P(), true, aa...))
 	return rl
 }
 
@@ -1559,6 +1564,11 @@ func usz(v u) []byte {
 // uint64 to string;
 func us(v any) string {
 	return strconv.FormatUint(nu(v), 10)
+}
+
+// uint64 to hex string;
+func uhs(v any) string {
+	return strconv.FormatUint(nu(v), 16)
 }
 
 // uint32 to sting;
@@ -5807,19 +5817,71 @@ func siI(v s) (b bool) {
 
 // string is float
 func sisf(v s) (b bool) {
-	hn := false
-	for i := 0; i < len(v); i += 1 {
-		if isd(rune(v[i])) {
-			hn = true
-		} else if i+1 < len(v) && v[i] == '.' && isd(rune(v[i+1])) {
-			return true
-		} else if i+1 < len(v) && rulo(rune(v[i])) == 'e' && isd(rune(v[i+1])) {
-			return true
-		} else {
-			return hn
+	if len(v) == 0 {
+		return false
+	}
+	var dotcnt, ecnt uint8
+	i := 0
+	if v[0] == '-' {
+		i += 1
+	}
+	if uuisd(v[i]) {
+		i += 1
+		for ; i < len(v); i += 1 {
+			if uuisd(v[i]) {
+				//do nothin
+			} else if v[i] == '.' && dotcnt == 0 && ecnt == 0 && i+1 < len(v) && uuisd(v[i+1]) {
+				dotcnt += 1
+				i += 1
+			} else if (v[i] == 'e' || v[i] == 'E') && ecnt == 0 {
+				if i+1 < len(v) && uuisd(v[i+1]) {
+					ecnt += 1
+					i += 1
+				} else if i+2 < len(v) && v[i+1] == '-' && uuisd(v[i+2]) {
+					ecnt += 1
+					i += 2
+				} else {
+					return false
+				}
+			} else {
+				return false
+			}
+		}
+		return true
+	}
+	return false
+}
+
+func sisU(v string) bool {
+	if len(v) == 0 {
+		return false
+	}
+	for _, c := range v {
+		if !ruisd(c) {
+			return false
 		}
 	}
-	return hn
+	return true
+}
+
+func sisI(v string) bool {
+	if len(v) == 0 {
+		return false
+	}
+	i := 0
+	if v[0] == '-' {
+		i += 1
+	}
+	if i < len(v) {
+		for ; i < len(v); i += 1 {
+			if !uuisd(v[i]) {
+				return false
+			}
+		}
+		return true
+	} else {
+		return false
+	}
 }
 
 func sitm(v s) (b bool) {
@@ -17701,7 +17763,25 @@ func firpdot(fipa, repwith string) string {
 			return fipa + repwith
 		}
 	}
-	return fipa[:di] + repwith + fipa[di+1:]
+	return fipa[:di+1] + repwith + fipa[di+1:]
+}
+
+// file path after last dot insert
+func fpaldi(fipa, repwith string) string {
+	di := strings.LastIndex(fipa, ".")
+	if di == -1 {
+		return fipa+"."+repwith
+	}
+	return fipa[:di+1] + repwith + fipa[di+1:]
+}
+
+// file path after last slash insert
+func fpalsi(fipa, repwith string) string {
+	di := strings.LastIndexAny(fipa, "/\\")
+	if di == -1 {
+		return repwith+ fipa
+	}
+	return fipa[:di+1] + repwith + fipa[di+1:]
 }
 
 // file path lastname previous dot add
