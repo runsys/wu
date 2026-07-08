@@ -303,13 +303,13 @@ xmlhttp.send(formdata);
 }
 function obj2urlparam(data){if(typeof(data) == 'undefined' || data == null || typeof(data) != 'object') {return '';}var urlp="";for(var k in data) {urlp += ((urlp.indexOf("=") != -1) ? "&" : "") + k + "=" + encodeURI(data[k]);}return urlp;}
 function obj2formdata(data){if(typeof(data) == 'undefined' || data == null || typeof(data) != 'object') {return '';}var urlp=new FormData;for(var k in data) {urlp.append(k,data[k]);}return urlp;}
-function post(url,arg,funcparam) {
+function post(url,arg,recvfunc) {
 xmlhttp=null;
 if (window.ActiveXObject) {xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");}else if (window.XMLHttpRequest) {xmlhttp = new XMLHttpRequest();}
 xmlhttp.onreadystatechange = function() {
 if (xmlhttp.readyState == 4) {
 if (xmlhttp.status == 200) {
-funcparam(xmlhttp.responseText);
+recvfunc(xmlhttp.responseText);
 }}};
 if(xmlhttp==false){return false;}
 xmlhttp.open("POST", url, true);
@@ -31356,4 +31356,28 @@ func HtmlLinks(pagehtml []byte, pageurl string) map[string]bool {
 		}
 	}
 	return urlset
+}
+
+func FileRemoveLineByFileLines(filesrc , remove_lines_file string) (rllines []string) {
+	ctt1 := fir(filesrc)
+	ctt2 := fir(remove_lines_file)
+	return StringRemoveLineByStringLines(s(ctt1),s(ctt2))
+}
+func StringRemoveLineByStringLines(linessrc,rmlines string) (rllines []string) {
+	lissrc := ssp(linessrc, "\n")
+	rmlis := ssp(rmlines, "\n")
+	return StringsRemoveLineByStringsLines(lissrc, rmlis)
+}
+func StringsRemoveLineByStringsLines(lissrc, rmlis []string) (rllines []string) {
+	rmlism:=map[string]bool{}
+	for _, li := range rmlis {
+		rmlism[li]=true
+	}
+	for _, li:=range lissrc {
+		_, be:=rmlism[li]
+		if be==false {
+			rllines=append(rllines,li)
+		}
+	}
+	return rllines
 }

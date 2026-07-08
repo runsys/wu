@@ -2265,6 +2265,7 @@ other:
 [FileTableRegexRemove|ftrr filepath sep  regex col]
 [FileTableDeleteColumn|ftdc filepath sep  col]
 [FileTableExchangeColumn|ftec filepath sep colfrom colto]
+[FileRemoveLineByFileLines|frlbfl filepath remove_lines_filepath]
 
 [FileTableUnique|ftu to_uniuqe_file colum [out_file]]
 [FileTableSortUnique|ftsu to_sort_unique_file colum [out_file]]
@@ -3883,6 +3884,9 @@ wlb软件交流QQ群:626303483
 		return
 	case "FileTableExchangeColumn", "ftec":
 		StringTableSave(FileTableExchangeColumn(os.Args[2], os.Args[3], sI(os.Args[4]), sI(os.Args[5])), "\t", firpdot(os.Args[2], "-ftec."))
+		return
+	case "FileRemoveLineByFileLines", "frlbfl":
+		StringsSave(FileRemoveLineByFileLines(os.Args[2], os.Args[3]), os.Args[2]+".frlbfl")
 		return
 	case "FileTableUnique", "ftcu":
 		FileTableUnique()
@@ -5851,18 +5855,23 @@ wlb软件交流QQ群:626303483
 				})
 			}
 		}
-		lif, _ := os.OpenFile("HttpsLineSaved.txt", os.O_CREATE|os.O_WRONLY, 0666)
-		http.HandleFunc("/linesave", func(w http.ResponseWriter, r *http.Request) {
-			line := RequestGetParam(r, "line")
-			if len(line) > 0 {
-				line = strings.Replace(line, "\n", "\\n", -1)
-				lif.Write([]byte(line))
-				lif.Write([]byte("\n"))
-				w.Write([]byte("OK"))
-			} else {
-				w.Write([]byte("Not found name line at request"))
-			}
-		})
+		lif, life := os.OpenFile("HttpsLineSaved.txt", os.O_CREATE|os.O_WRONLY, 0666)
+		if life == nil {
+			lif.Seek(0, os.SEEK_END)
+			http.HandleFunc("/linesave", func(w http.ResponseWriter, r *http.Request) {
+				line := RequestGetParam(r, "line")
+				if len(line) > 0 {
+					line = strings.Replace(line, "\n", "\\n", -1)
+					lif.Write([]byte(line))
+					lif.Write([]byte("\n"))
+					w.Write([]byte("OK"))
+				} else {
+					w.Write([]byte("Not found name line at request"))
+				}
+			})
+		} else {
+			pr("open HttpsLineSaved.txt fail", life)
+		}
 		HandleUpload()
 
 		s := &http.Server{
@@ -5932,18 +5941,23 @@ wlb软件交流QQ群:626303483
 				})
 			}
 		}
-		lif, _ := os.OpenFile("HttpLineSaved.txt", os.O_CREATE|os.O_WRONLY, 0666)
-		http.HandleFunc("/linesave", func(w http.ResponseWriter, r *http.Request) {
-			line := RequestGetParam(r, "line")
-			if len(line) > 0 {
-				line = strings.Replace(line, "\n", "\\n", -1)
-				lif.Write([]byte(line))
-				lif.Write([]byte("\n"))
-				w.Write([]byte("OK"))
-			} else {
-				w.Write(z("Not found name line at request"))
-			}
-		})
+		lif, life := os.OpenFile("HttpLineSaved.txt", os.O_CREATE|os.O_WRONLY, 0666)
+		if life == nil {
+			lif.Seek(0, os.SEEK_END)
+			http.HandleFunc("/linesave", func(w http.ResponseWriter, r *http.Request) {
+				line := RequestGetParam(r, "line")
+				if len(line) > 0 {
+					line = strings.Replace(line, "\n", "\\n", -1)
+					lif.Write([]byte(line))
+					lif.Write([]byte("\n"))
+					w.Write([]byte("OK"))
+				} else {
+					w.Write(z("Not found name line at request"))
+				}
+			})
+		} else {
+			pr("open HttpLineSaved.txt fail", life)
+		}
 		HandleUpload()
 		s := &http.Server{
 			Addr: ":" + port,
