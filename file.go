@@ -22,13 +22,13 @@ func frdl() {
 	rowstart := ""
 	rowed := ""
 	for _, fi := range os.Args[3:] {
-		if spref(fi, "rowsep=") {
+		if spre(fi, "rowsep=") {
 			rowsep = fi[len("rowsep="):]
-		} else if spref(fi, "rowind=") {
+		} else if spre(fi, "rowind=") {
 			rowind = fi[len("rowind="):]
-		} else if spref(fi, "rowstart=") {
+		} else if spre(fi, "rowstart=") {
 			rowstart = fi[len("rowstart="):]
-		} else if spref(fi, "rowed=") {
+		} else if spre(fi, "rowed=") {
 			rowed = fi[len("rowed="):]
 		}
 	}

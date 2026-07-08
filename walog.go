@@ -29,6 +29,7 @@ import (
 	"log"
 	"math"
 	"math/big"
+	"math/bits"
 	"math/rand"
 	"mime/multipart"
 	"net"
@@ -52,10 +53,8 @@ import (
 
 	"encoding/gob"
 
-	"github.com/antchfx/xpath"
-
 	//"github.com/go-vgo/robotgo"
-	"github.com/golang/groupcache/lru"
+
 	"github.com/golang/snappy"
 	"github.com/pierrec/lz4"
 	"github.com/ulikunitz/xz"
@@ -90,6 +89,8 @@ var uninamere = regexp.MustCompile("[" + enchars + cnchars + digits + "_]+")
 var symre = regexp.MustCompile("([ \t]+|[\r\n]+|[`][^`]*[`]|{|}|[\\[]|[\\]]|[(]|[)]|[\\+]|[-]|[*]|[*][*]|[/]|[%]|&|[|]|~|^|<<|>>|&^|[+]=|-=||[*]=|/=|%=|&=|[|]=|^=|<<=|>>=|&^=|&&|[|][|]|[+][+]|[-][-]|==|<|>|=|!||!=|<=|>=|:=|...|,|.|;|:|[?]|#)")
 var psr = regexp.MustCompile("[/\\\\]+") //path seporate regex
 var epsr = regexp.MustCompile("[:;]+")   //env path seporate regex
+var domainexts = map[string]bool{"aaa": true, "aarp": true, "abb": true, "abbott": true, "abbvie": true, "abc": true, "able": true, "abogado": true, "abudhabi": true, "ac": true, "academy": true, "accenture": true, "accountant": true, "accountants": true, "aco": true, "actor": true, "ad": true, "ads": true, "adult": true, "ae": true, "aeg": true, "aero": true, "aetna": true, "af": true, "afl": true, "africa": true, "ag": true, "agakhan": true, "agency": true, "ai": true, "aig": true, "airbus": true, "airforce": true, "airtel": true, "akdn": true, "al": true, "alibaba": true, "alipay": true, "allfinanz": true, "allstate": true, "ally": true, "alsace": true, "alstom": true, "am": true, "amazon": true, "americanexpress": true, "americanfamily": true, "amex": true, "amfam": true, "amica": true, "amsterdam": true, "analytics": true, "android": true, "anquan": true, "anz": true, "ao": true, "aol": true, "apartments": true, "app": true, "apple": true, "aq": true, "aquarelle": true, "ar": true, "arab": true, "aramco": true, "archi": true, "army": true, "arpa": true, "art": true, "arte": true, "as": true, "asda": true, "asia": true, "associates": true, "at": true, "athleta": true, "attorney": true, "au": true, "auction": true, "audi": true, "audible": true, "audio": true, "auspost": true, "author": true, "auto": true, "autos": true, "aw": true, "aws": true, "ax": true, "axa": true, "az": true, "azure": true, "ba": true, "baby": true, "baidu": true, "banamex": true, "band": true, "bank": true, "bar": true, "barcelona": true, "barclaycard": true, "barclays": true, "barefoot": true, "bargains": true, "baseball": true, "basketball": true, "bauhaus": true, "bayern": true, "bb": true, "bbc": true, "bbt": true, "bbva": true, "bcg": true, "bcn": true, "bd": true, "be": true, "beats": true, "beauty": true, "beer": true, "berlin": true, "best": true, "bestbuy": true, "bet": true, "bf": true, "bg": true, "bh": true, "bharti": true, "bi": true, "bible": true, "bid": true, "bike": true, "bing": true, "bingo": true, "bio": true, "biz": true, "bj": true, "black": true, "blackfriday": true, "blockbuster": true, "blog": true, "bloomberg": true, "blue": true, "bm": true, "bms": true, "bmw": true, "bn": true, "bnpparibas": true, "bo": true, "boats": true, "boehringer": true, "bofa": true, "bom": true, "bond": true, "boo": true, "book": true, "booking": true, "bosch": true, "bostik": true, "boston": true, "bot": true, "boutique": true, "box": true, "br": true, "bradesco": true, "bridgestone": true, "broadway": true, "broker": true, "brother": true, "brussels": true, "bs": true, "bt": true, "build": true, "builders": true, "business": true, "buy": true, "buzz": true, "bv": true, "bw": true, "by": true, "bz": true, "bzh": true, "ca": true, "cab": true, "cafe": true, "cal": true, "call": true, "calvinklein": true, "cam": true, "camera": true, "camp": true, "canon": true, "capetown": true, "capital": true, "capitalone": true, "car": true, "caravan": true, "cards": true, "care": true, "career": true, "careers": true, "cars": true, "casa": true, "case": true, "cash": true, "casino": true, "cat": true, "catering": true, "catholic": true, "cba": true, "cbn": true, "cbre": true, "cc": true, "cd": true, "center": true, "ceo": true, "cern": true, "cf": true, "cfa": true, "cfd": true, "cg": true, "ch": true, "chanel": true, "channel": true, "charity": true, "chase": true, "chat": true, "cheap": true, "chintai": true, "christmas": true, "chrome": true, "church": true, "ci": true, "cipriani": true, "circle": true, "cisco": true, "citadel": true, "citi": true, "citic": true, "city": true, "ck": true, "cl": true, "claims": true, "cleaning": true, "click": true, "clinic": true, "clinique": true, "clothing": true, "cloud": true, "club": true, "clubmed": true, "cm": true, "cn": true, "co": true, "coach": true, "codes": true, "coffee": true, "college": true, "cologne": true, "com": true, "commbank": true, "community": true, "company": true, "compare": true, "computer": true, "comsec": true, "condos": true, "construction": true, "consulting": true, "contact": true, "contractors": true, "cooking": true, "cool": true, "coop": true, "corsica": true, "country": true, "coupon": true, "coupons": true, "courses": true, "cpa": true, "cr": true, "credit": true, "creditcard": true, "creditunion": true, "cricket": true, "crown": true, "crs": true, "cruise": true, "cruises": true, "cu": true, "cuisinella": true, "cv": true, "cw": true, "cx": true, "cy": true, "cymru": true, "cyou": true, "cz": true, "dad": true, "dance": true, "data": true, "date": true, "dating": true, "datsun": true, "day": true, "dclk": true, "dds": true, "de": true, "deal": true, "dealer": true, "deals": true, "degree": true, "delivery": true, "dell": true, "deloitte": true, "delta": true, "democrat": true, "dental": true, "dentist": true, "desi": true, "design": true, "dev": true, "dhl": true, "diamonds": true, "diet": true, "digital": true, "direct": true, "directory": true, "discount": true, "discover": true, "dish": true, "diy": true, "dj": true, "dk": true, "dm": true, "dnp": true, "do": true, "docs": true, "doctor": true, "dog": true, "domains": true, "dot": true, "download": true, "drive": true, "dtv": true, "dubai": true, "dupont": true, "durban": true, "dvag": true, "dvr": true, "dz": true, "earth": true, "eat": true, "ec": true, "eco": true, "edeka": true, "edu": true, "education": true, "ee": true, "eg": true, "email": true, "emerck": true, "energy": true, "engineer": true, "engineering": true, "enterprises": true, "epson": true, "equipment": true, "er": true, "ericsson": true, "erni": true, "es": true, "esq": true, "estate": true, "et": true, "eu": true, "eurovision": true, "eus": true, "events": true, "exchange": true, "expert": true, "exposed": true, "express": true, "extraspace": true, "fage": true, "fail": true, "fairwinds": true, "faith": true, "family": true, "fan": true, "fans": true, "farm": true, "farmers": true, "fashion": true, "fast": true, "fedex": true, "feedback": true, "ferrari": true, "ferrero": true, "fi": true, "fidelity": true, "fido": true, "film": true, "final": true, "finance": true, "financial": true, "fire": true, "firestone": true, "firmdale": true, "fish": true, "fishing": true, "fit": true, "fitness": true, "fj": true, "fk": true, "flickr": true, "flights": true, "flir": true, "florist": true, "flowers": true, "fly": true, "fm": true, "fo": true, "foo": true, "food": true, "football": true, "ford": true, "forex": true, "forsale": true, "forum": true, "foundation": true, "fox": true, "fr": true, "free": true, "fresenius": true, "frl": true, "frogans": true, "frontier": true, "ftr": true, "fujitsu": true, "fun": true, "fund": true, "furniture": true, "futbol": true, "fyi": true, "ga": true, "gal": true, "gallery": true, "gallo": true, "gallup": true, "game": true, "games": true, "gap": true, "garden": true, "gay": true, "gb": true, "gbiz": true, "gd": true, "gdn": true, "ge": true, "gea": true, "gent": true, "genting": true, "george": true, "gf": true, "gg": true, "ggee": true, "gh": true, "gi": true, "gift": true, "gifts": true, "gives": true, "giving": true, "gl": true, "glass": true, "gle": true, "global": true, "globo": true, "gm": true, "gmail": true, "gmbh": true, "gmo": true, "gmx": true, "gn": true, "godaddy": true, "gold": true, "goldpoint": true, "golf": true, "goodyear": true, "goog": true, "google": true, "gop": true, "got": true, "gov": true, "gp": true, "gq": true, "gr": true, "grainger": true, "graphics": true, "gratis": true, "green": true, "gripe": true, "grocery": true, "group": true, "gs": true, "gt": true, "gu": true, "gucci": true, "guge": true, "guide": true, "guitars": true, "guru": true, "gw": true, "gy": true, "hair": true, "hamburg": true, "hangout": true, "haus": true, "hbo": true, "hdfc": true, "hdfcbank": true, "health": true, "healthcare": true, "help": true, "helsinki": true, "here": true, "hermes": true, "hiphop": true, "hisamitsu": true, "hitachi": true, "hiv": true, "hk": true, "hkt": true, "hm": true, "hn": true, "hockey": true, "holdings": true, "holiday": true, "homedepot": true, "homegoods": true, "homes": true, "homesense": true, "honda": true, "horse": true, "hospital": true, "host": true, "hosting": true, "hot": true, "hotels": true, "hotmail": true, "house": true, "how": true, "hr": true, "hsbc": true, "ht": true, "hu": true, "hughes": true, "hyatt": true, "hyundai": true, "ibm": true, "icbc": true, "ice": true, "icu": true, "id": true, "ie": true, "ieee": true, "ifm": true, "ikano": true, "il": true, "im": true, "imamat": true, "imdb": true, "immo": true, "immobilien": true, "in": true, "inc": true, "industries": true, "infiniti": true, "info": true, "ing": true, "ink": true, "institute": true, "insurance": true, "insure": true, "int": true, "international": true, "intuit": true, "investments": true, "io": true, "ipiranga": true, "iq": true, "ir": true, "irish": true, "is": true, "ismaili": true, "ist": true, "istanbul": true, "it": true, "itau": true, "itv": true, "jaguar": true, "java": true, "jcb": true, "je": true, "jeep": true, "jetzt": true, "jewelry": true, "jio": true, "jll": true, "jm": true, "jmp": true, "jnj": true, "jo": true, "jobs": true, "joburg": true, "jot": true, "joy": true, "jp": true, "jpmorgan": true, "jprs": true, "juegos": true, "juniper": true, "kaufen": true, "kddi": true, "ke": true, "kerryhotels": true, "kerryproperties": true, "kfh": true, "kg": true, "kh": true, "ki": true, "kia": true, "kids": true, "kim": true, "kindle": true, "kitchen": true, "kiwi": true, "km": true, "kn": true, "koeln": true, "komatsu": true, "kosher": true, "kp": true, "kpmg": true, "kpn": true, "kr": true, "krd": true, "kred": true, "kuokgroup": true, "kw": true, "ky": true, "kyoto": true, "kz": true, "la": true, "lacaixa": true, "lamborghini": true, "lamer": true, "land": true, "landrover": true, "lanxess": true, "lasalle": true, "lat": true, "latino": true, "latrobe": true, "law": true, "lawyer": true, "lb": true, "lc": true, "lds": true, "lease": true, "leclerc": true, "lefrak": true, "legal": true, "lego": true, "lexus": true, "lgbt": true, "li": true, "lidl": true, "life": true, "lifeinsurance": true, "lifestyle": true, "lighting": true, "like": true, "lilly": true, "limited": true, "limo": true, "lincoln": true, "link": true, "live": true, "living": true, "lk": true, "llc": true, "llp": true, "loan": true, "loans": true, "locker": true, "locus": true, "lol": true, "london": true, "lotte": true, "lotto": true, "love": true, "lpl": true, "lplfinancial": true, "lr": true, "ls": true, "lt": true, "ltd": true, "ltda": true, "lu": true, "lundbeck": true, "luxe": true, "luxury": true, "lv": true, "ly": true, "ma": true, "madrid": true, "maif": true, "maison": true, "makeup": true, "man": true, "management": true, "mango": true, "map": true, "market": true, "marketing": true, "markets": true, "marriott": true, "marshalls": true, "mattel": true, "mba": true, "mc": true, "mckinsey": true, "md": true, "me": true, "med": true, "media": true, "meet": true, "melbourne": true, "meme": true, "memorial": true, "men": true, "menu": true, "merck": true, "merckmsd": true, "mg": true, "mh": true, "miami": true, "microsoft": true, "mil": true, "mini": true, "mint": true, "mit": true, "mitsubishi": true, "mk": true, "ml": true, "mlb": true, "mls": true, "mm": true, "mma": true, "mn": true, "mo": true, "mobi": true, "mobile": true, "moda": true, "moe": true, "moi": true, "mom": true, "monash": true, "money": true, "monster": true, "mormon": true, "mortgage": true, "moscow": true, "moto": true, "motorcycles": true, "mov": true, "movie": true, "mp": true, "mq": true, "mr": true, "ms": true, "msd": true, "mt": true, "mtn": true, "mtr": true, "mu": true, "museum": true, "music": true, "mv": true, "mw": true, "mx": true, "my": true, "mz": true, "na": true, "nab": true, "nagoya": true, "name": true, "navy": true, "nba": true, "nc": true, "ne": true, "nec": true, "net": true, "netbank": true, "netflix": true, "network": true, "neustar": true, "new": true, "news": true, "next": true, "nextdirect": true, "nexus": true, "nf": true, "nfl": true, "ng": true, "ngo": true, "nhk": true, "ni": true, "nico": true, "nike": true, "nikon": true, "ninja": true, "nissan": true, "nissay": true, "nl": true, "no": true, "nokia": true, "norton": true, "now": true, "nowruz": true, "nowtv": true, "np": true, "nr": true, "nra": true, "nrw": true, "ntt": true, "nu": true, "nyc": true, "nz": true, "obi": true, "observer": true, "office": true, "okinawa": true, "olayan": true, "olayangroup": true, "ollo": true, "om": true, "omega": true, "one": true, "ong": true, "onl": true, "online": true, "ooo": true, "open": true, "oracle": true, "orange": true, "org": true, "organic": true, "origins": true, "osaka": true, "otsuka": true, "ott": true, "ovh": true, "pa": true, "page": true, "panasonic": true, "paris": true, "pars": true, "partners": true, "parts": true, "party": true, "pay": true, "pccw": true, "pe": true, "pet": true, "pf": true, "pfizer": true, "pg": true, "ph": true, "pharmacy": true, "phd": true, "philips": true, "phone": true, "photo": true, "photography": true, "photos": true, "physio": true, "pics": true, "pictet": true, "pictures": true, "pid": true, "pin": true, "ping": true, "pink": true, "pioneer": true, "pizza": true, "pk": true, "pl": true, "place": true, "play": true, "playstation": true, "plumbing": true, "plus": true, "pm": true, "pn": true, "pnc": true, "pohl": true, "poker": true, "politie": true, "porn": true, "post": true, "pr": true, "praxi": true, "press": true, "prime": true, "pro": true, "prod": true, "productions": true, "prof": true, "progressive": true, "promo": true, "properties": true, "property": true, "protection": true, "pru": true, "prudential": true, "ps": true, "pt": true, "pub": true, "pw": true, "pwc": true, "py": true, "qa": true, "qpon": true, "quebec": true, "quest": true, "racing": true, "radio": true, "re": true, "read": true, "realestate": true, "realtor": true, "realty": true, "recipes": true, "red": true, "redumbrella": true, "rehab": true, "reise": true, "reisen": true, "reit": true, "reliance": true, "ren": true, "rent": true, "rentals": true, "repair": true, "report": true, "republican": true, "rest": true, "restaurant": true, "review": true, "reviews": true, "rexroth": true, "rich": true, "richardli": true, "ricoh": true, "ril": true, "rio": true, "rip": true, "ro": true, "rocks": true, "rodeo": true, "rogers": true, "room": true, "rs": true, "rsvp": true, "ru": true, "rugby": true, "ruhr": true, "run": true, "rw": true, "rwe": true, "ryukyu": true, "sa": true, "saarland": true, "safe": true, "safety": true, "sakura": true, "sale": true, "salon": true, "samsclub": true, "samsung": true, "sandvik": true, "sandvikcoromant": true, "sanofi": true, "sap": true, "sarl": true, "sas": true, "save": true, "saxo": true, "sb": true, "sbi": true, "sbs": true, "sc": true, "scb": true, "schaeffler": true, "schmidt": true, "scholarships": true, "school": true, "schule": true, "schwarz": true, "science": true, "scot": true, "sd": true, "se": true, "search": true, "seat": true, "secure": true, "security": true, "seek": true, "select": true, "sener": true, "services": true, "seven": true, "sew": true, "sex": true, "sexy": true, "sfr": true, "sg": true, "sh": true, "shangrila": true, "sharp": true, "shell": true, "shia": true, "shiksha": true, "shoes": true, "shop": true, "shopping": true, "shouji": true, "show": true, "si": true, "silk": true, "sina": true, "singles": true, "site": true, "sj": true, "sk": true, "ski": true, "skin": true, "sky": true, "skype": true, "sl": true, "sling": true, "sm": true, "smart": true, "smile": true, "sn": true, "sncf": true, "so": true, "soccer": true, "social": true, "softbank": true, "software": true, "sohu": true, "solar": true, "solutions": true, "song": true, "sony": true, "soy": true, "spa": true, "space": true, "sport": true, "spot": true, "sr": true, "srl": true, "ss": true, "st": true, "stada": true, "staples": true, "star": true, "statebank": true, "statefarm": true, "stc": true, "stcgroup": true, "stockholm": true, "storage": true, "store": true, "stream": true, "studio": true, "study": true, "style": true, "su": true, "sucks": true, "supplies": true, "supply": true, "support": true, "surf": true, "surgery": true, "suzuki": true, "sv": true, "swatch": true, "swiss": true, "sx": true, "sy": true, "sydney": true, "systems": true, "sz": true, "tab": true, "taipei": true, "talk": true, "taobao": true, "target": true, "tatamotors": true, "tatar": true, "tattoo": true, "tax": true, "taxi": true, "tc": true, "tci": true, "td": true, "tdk": true, "team": true, "tech": true, "technology": true, "tel": true, "temasek": true, "tennis": true, "teva": true, "tf": true, "tg": true, "th": true, "thd": true, "theater": true, "theatre": true, "tiaa": true, "tickets": true, "tienda": true, "tips": true, "tires": true, "tirol": true, "tj": true, "tjmaxx": true, "tjx": true, "tk": true, "tkmaxx": true, "tl": true, "tm": true, "tmall": true, "tn": true, "to": true, "today": true, "tokyo": true, "tools": true, "top": true, "toray": true, "toshiba": true, "total": true, "tours": true, "town": true, "toyota": true, "toys": true, "tr": true, "trade": true, "trading": true, "training": true, "travel": true, "travelers": true, "travelersinsurance": true, "trust": true, "trv": true, "tt": true, "tube": true, "tui": true, "tunes": true, "tushu": true, "tv": true, "tvs": true, "tw": true, "tz": true, "ua": true, "ubank": true, "ubs": true, "ug": true, "uk": true, "unicom": true, "university": true, "uno": true, "uol": true, "ups": true, "us": true, "uy": true, "uz": true, "va": true, "vacations": true, "vana": true, "vanguard": true, "vc": true, "ve": true, "vegas": true, "ventures": true, "verisign": true, "versicherung": true, "vet": true, "vg": true, "vi": true, "viajes": true, "video": true, "vig": true, "viking": true, "villas": true, "vin": true, "vip": true, "virgin": true, "visa": true, "vision": true, "viva": true, "vivo": true, "vlaanderen": true, "vn": true, "vodka": true, "volvo": true, "vote": true, "voting": true, "voto": true, "voyage": true, "vu": true, "wales": true, "walmart": true, "walter": true, "wang": true, "wanggou": true, "watch": true, "watches": true, "weather": true, "weatherchannel": true, "webcam": true, "weber": true, "website": true, "wed": true, "wedding": true, "weibo": true, "weir": true, "wf": true, "whoswho": true, "wien": true, "wiki": true, "williamhill": true, "win": true, "windows": true, "wine": true, "winners": true, "wme": true, "woodside": true, "work": true, "works": true, "world": true, "wow": true, "ws": true, "wtc": true, "wtf": true, "xbox": true, "xerox": true, "xihuan": true, "xin": true, "xn--11b4c3d": true, "xn--1ck2e1b": true, "xn--1qqw23a": true, "xn--2scrj9c": true, "xn--30rr7y": true, "xn--3bst00m": true, "xn--3ds443g": true, "xn--3e0b707e": true, "xn--3hcrj9c": true, "xn--3pxu8k": true, "xn--42c2d9a": true, "xn--45br5cyl": true, "xn--45brj9c": true, "xn--45q11c": true, "xn--4dbrk0ce": true, "xn--4gbrim": true, "xn--54b7fta0cc": true, "xn--55qw42g": true, "xn--55qx5d": true, "xn--5su34j936bgsg": true, "xn--5tzm5g": true, "xn--6frz82g": true, "xn--6qq986b3xl": true, "xn--80adxhks": true, "xn--80ao21a": true, "xn--80aqecdr1a": true, "xn--80asehdb": true, "xn--80aswg": true, "xn--8y0a063a": true, "xn--90a3ac": true, "xn--90ae": true, "xn--90ais": true, "xn--9dbq2a": true, "xn--9et52u": true, "xn--9krt00a": true, "xn--b4w605ferd": true, "xn--bck1b9a5dre4c": true, "xn--c1avg": true, "xn--c2br7g": true, "xn--cck2b3b": true, "xn--cckwcxetd": true, "xn--cg4bki": true, "xn--clchc0ea0b2g2a9gcd": true, "xn--czr694b": true, "xn--czrs0t": true, "xn--czru2d": true, "xn--d1acj3b": true, "xn--d1alf": true, "xn--e1a4c": true, "xn--eckvdtc9d": true, "xn--efvy88h": true, "xn--fct429k": true, "xn--fhbei": true, "xn--fiq228c5hs": true, "xn--fiq64b": true, "xn--fiqs8s": true, "xn--fiqz9s": true, "xn--fjq720a": true, "xn--flw351e": true, "xn--fpcrj9c3d": true, "xn--fzc2c9e2c": true, "xn--fzys8d69uvgm": true, "xn--g2xx48c": true, "xn--gckr3f0f": true, "xn--gecrj9c": true, "xn--gk3at1e": true, "xn--h2breg3eve": true, "xn--h2brj9c": true, "xn--h2brj9c8c": true, "xn--hxt814e": true, "xn--i1b6b1a6a2e": true, "xn--imr513n": true, "xn--io0a7i": true, "xn--j1aef": true, "xn--j1amh": true, "xn--j6w193g": true, "xn--jlq480n2rg": true, "xn--jvr189m": true, "xn--kcrx77d1x4a": true, "xn--kprw13d": true, "xn--kpry57d": true, "xn--kput3i": true, "xn--l1acc": true, "xn--lgbbat1ad8j": true, "xn--mgb9awbf": true, "xn--mgba3a3ejt": true, "xn--mgba3a4f16a": true, "xn--mgba7c0bbn0a": true, "xn--mgbaam7a8h": true, "xn--mgbab2bd": true, "xn--mgbah1a3hjkrd": true, "xn--mgbai9azgqp6j": true, "xn--mgbayh7gpa": true, "xn--mgbbh1a": true, "xn--mgbbh1a71e": true, "xn--mgbc0a9azcg": true, "xn--mgbca7dzdo": true, "xn--mgbcpq6gpa1a": true, "xn--mgberp4a5d4ar": true, "xn--mgbgu82a": true, "xn--mgbi4ecexp": true, "xn--mgbpl2fh": true, "xn--mgbt3dhd": true, "xn--mgbtx2b": true, "xn--mgbx4cd0ab": true, "xn--mix891f": true, "xn--mk1bu44c": true, "xn--mxtq1m": true, "xn--ngbc5azd": true, "xn--ngbe9e0a": true, "xn--ngbrx": true, "xn--node": true, "xn--nqv7f": true, "xn--nqv7fs00ema": true, "xn--nyqy26a": true, "xn--o3cw4h": true, "xn--ogbpf8fl": true, "xn--otu796d": true, "xn--p1acf": true, "xn--p1ai": true, "xn--pgbs0dh": true, "xn--pssy2u": true, "xn--q7ce6a": true, "xn--q9jyb4c": true, "xn--qcka1pmc": true, "xn--qxa6a": true, "xn--qxam": true, "xn--rhqv96g": true, "xn--rovu88b": true, "xn--rvc1e0am3e": true, "xn--s9brj9c": true, "xn--ses554g": true, "xn--t60b56a": true, "xn--tckwe": true, "xn--tiq49xqyj": true, "xn--unup4y": true, "xn--vermgensberater-ctb": true, "xn--vermgensberatung-pwb": true, "xn--vhquv": true, "xn--vuq861b": true, "xn--w4r85el8fhu5dnra": true, "xn--w4rs40l": true, "xn--wgbh1c": true, "xn--wgbl6a": true, "xn--xhq521b": true, "xn--xkc2al3hye2a": true, "xn--xkc2dl3a5ee0h": true, "xn--y9a3aq": true, "xn--yfro4i67o": true, "xn--ygbi2ammx": true, "xn--zfr164b": true, "xxx": true, "xyz": true, "yachts": true, "yahoo": true, "yamaxun": true, "yandex": true, "ye": true, "yodobashi": true, "yoga": true, "yokohama": true, "you": true, "youtube": true, "yt": true, "yun": true, "za": true, "zappos": true, "zara": true, "zero": true, "zip": true, "zm": true, "zone": true, "zuerich": true, "zw": true}
+
 /*
 ©    版权符号
 ®    注册商标符号
@@ -1348,6 +1349,12 @@ var PS string = "/"
 var LocalTimezoneSecs, LocalTimezoneNano uint64
 var maingid uint64
 
+// html to text var
+var speccharls = []string{"&aacute;", "&acirc;", "&acute;", "&aelig;", "&agrave;", "&alefsym;", "&alpha;", "&amp;", "&and;", "&ang;", "&aring;", "&asymp;", "&atilde;", "&auml;", "&bdquo;", "&beta;", "&brvbar;", "&bull;", "&cap;", "&ccedil;", "&cedil;", "&cent;", "&chi;", "&circ;", "&clubs;", "&cong;", "&copy;", "&crarr;", "&cup;", "&curren;", "&dagger;", "&darr;", "&deg;", "&delta;", "&diams;", "&divide;", "&eacute;", "&ecirc;", "&egrave;", "&empty;", "&emsp;", "&ensp;", "&epsilon;", "&equiv;", "&eta;", "&eth;", "&euml;", "&exist;", "&fnof;", "&forall;", "&frac12;", "&frac14;", "&frac34;", "&frasl;", "&gamma;", "&ge;", "&gt;", "&harr;", "&hearts;", "&hellip;", "&iacute;", "&icirc;", "&iexcl;", "&igrave;", "&image;", "&infin;", "&int;", "&iota;", "&iquest;", "&isin;", "&iuml;", "&kappa;", "&lambda;", "&laquo;", "&larr;", "&lceil;", "&ldquo;", "&le;", "&lfloor;", "&lowast;", "&loz;", "&lrm;", "&lsaquo;", "&lsquo;", "&lt;", "&macr;", "&mdash;", "&micro;", "&middot;", "&minus;", "&mu;", "&nabla;", "&nbsp;", "&ndash;", "&ne;", "&ni;", "&not;", "&notin;", "&nsub;", "&ntilde;", "&nu;", "&oacute;", "&ocirc;", "&oelig;", "&ograve;", "&oline;", "&omega;", "&omicron;", "&oplus;", "&or;", "&ordf;", "&ordm;", "&oslash;", "&otilde;", "&otimes;", "&ouml;", "&para;", "&part;", "&permil;", "&perp;", "&phi;", "&pi;", "&piv;", "&plusmn;", "&pound;", "&prime;", "&prod;", "&prop;", "&psi;", "&quot;", "&radic;", "&raquo;", "&rarr;", "&rceil;", "&rdquo;", "&real;", "&reg;", "&rfloor;", "&rho;", "&rsaquo;", "&rsquo;", "&sbquo;", "&scaron;", "&sdot;", "&sect;", "&shy;", "&sigma;", "&sigmaf;", "&sim;", "&spades;", "&sub;", "&sube;", "&sum;", "&sup1;", "&sup2;", "&sup3;", "&sup;", "&supe;", "&szlig;", "&tau;", "&there4;", "&theta;", "&thetasym;", "&thinsp;", "&thorn;", "&tilde;", "&times;", "&trade;", "&uacute;", "&uarr;", "&ucirc;", "&ugrave;", "&uml;", "&upsih;", "&upsilon;", "&uuml;", "&weierp;", "&xi;", "&yacute;", "&yen;", "&yuml;", "&zeta;", "&zwj;", "&zwnj;", "&lang;", "&rang;", "&apos;", "&euro;", "&rlm;"}
+var spechar_sym = []string{"á", "â", "´", "æ", "à", "ℵ", "α", "&", "∧", "∠", "å", "≈", "ã", "ä", "„", "β", "¦", "•", "∩", "ç", "¸", "¢", "χ", "ˆ", "♣", "≅", "©", "↵", "∪", "¤", "†", "↓", "°", "δ", "♦", "÷", "é", "ê", "è", "∅", " ", " ", "ε", "≡", "η", "ð", "ë", "∃", "ƒ", "∀", "½", "¼", "¾", "⁄", "γ", "≥", ">", "↔", "♥", "…", "í", "î", "¡", "ì", "ℑ", "∞", "∫", "ι", "¿", "∈", "ï", "κ", "λ", "«", "←", "⌈", "“", "≤", "⌊", "∗", "◊", "‎", "‹", "‘", "<", "¯", "—", "µ", "·", "−", "μ", "∇", " ", "–", "≠", "∋", "¬", "∉", "⊄", "ñ", "ν", "ó", "ô", "œ", "ò", "‾", "ω", "ο", "⊕", "∨", "ª", "º", "ø", "õ", "⊗", "ö", "¶", "∂", "‰", "⊥", "φ", "π", "ϖ", "±", "£", "′", "∏", "∝", "ψ", "\"", "√", "»", "→", "⌉", "”", "ℜ", "®", "⌋", "ρ", "›", "’", "‚", "š", "⋅", "§", "­", "σ", "ς", "∼", "♠", "⊂", "⊆", "∑", "¹", "²", "³", "⊃", "⊇", "ß", "τ", "∴", "θ", "ϑ", " ", "þ", "˜", "×", "™", "ú", "↑", "û", "ù", "¨", "ϒ", "υ", "ü", "℘", "ξ", "ý", "¥", "ÿ", "ζ", "‍", "‌", "⟨", "⟩", "'", "€", "‏"}
+var specialcharmap sync.Map
+var MAXHTMLNAMETAG int = 6
+
 // path seporate symbol;
 func init() {
 	maingid = runtime.GID()
@@ -1379,6 +1386,14 @@ func init() {
 		PS = "/"
 	}
 	loadcncharsm()
+	//html to text init
+	for i := 0; i < len(speccharls); i++ {
+		specialcharmap.Store(string(speccharls[i]), string(spechar_sym[i]))
+		if len(speccharls[i]) > MAXHTMLNAMETAG {
+			MAXHTMLNAMETAG = len(speccharls[i])
+		}
+	}
+
 }
 
 // system path standard;
@@ -1467,6 +1482,19 @@ func ah(a any) string {
 		E("unknow type:" + tn(a))
 	}
 	return ""
+}
+
+// strings prefix same length
+func spsame(s1, s2 string) (same int) {
+	m := min(len(s1), len(s2))
+	for i := 0; i < m; i += 1 {
+		if s1[i] == s2[i] {
+			same += 1
+		} else {
+			break
+		}
+	}
+	return same
 }
 
 // string to uint64;
@@ -5628,7 +5656,7 @@ func paa(path string) string {
 }
 
 // path to absolute path;path can be url;referpath 如是目录必须"/"结尾;"
-func paar(path, referpath string) string {
+func paabs(path, referpath string) string {
 	if path == "" {
 		return ""
 	}
@@ -5638,6 +5666,9 @@ func paar(path, referpath string) string {
 			path = path[:nsi]
 		}
 		return path
+	}
+	if path[0] == '#' {
+		return referpath
 	}
 	if path[0] == '/' || path[1] == ':' {
 		return path
@@ -5693,8 +5724,190 @@ func paar(path, referpath string) string {
 	return okpath
 }
 
-// path to relate current dir;
-func parel(pa string) string {
+var httphostre = regexp.MustCompile("(?i)https?://[^/]+/")
+
+func UrlStd(url string) (outurl string) {
+	if sprei(url, "http://") || sprei(url, "https://") {
+		hsi := si(url[8:], "/")
+		if hsi == -1 {
+			url = slo(url) + "/"
+		} else {
+			url = slo(url[:8+hsi]) + url[8+hsi:]
+		}
+	}
+	uqi := si(url, "?")
+	if uqi != -1 {
+		urlpre := srex(url[:uqi], "([^:])/+", "#1/", -1)
+		namevals := ssp(url[uqi+1:], "&")
+		var names []string
+		var vals []string
+		for _, nv := range namevals {
+			nvsegs := ssp(nv, "=")
+			if len(nvsegs) == 2 {
+				names = append(names, nvsegs[0])
+				vals = append(vals, nvsegs[1])
+			}
+		}
+		Sort[string](names, scmp, func(i, j int) {
+			vals[i], vals[j] = vals[j], vals[i]
+		})
+		rl := []byte{}
+		for nai, na := range names {
+			if nai > 0 {
+				rl = append(rl, '&')
+			}
+			rl = append(rl, []byte(na)...)
+			rl = append(rl, '=')
+			rl = append(rl, []byte(vals[nai])...)
+		}
+		if len(rl) > 0 {
+			return urlpre + "?" + s(rl)
+		} else {
+			return urlpre
+		}
+	} else {
+		url = srex(url, "([^:])/+", "#1/", -1)
+	}
+	return url
+}
+func UrlParamStd(url string) (outurl string) {
+	uqi := si(url, "?")
+	if uqi != -1 {
+		namevals := ssp(url[uqi+1:], "&")
+		var names []string
+		var vals []string
+		for _, nv := range namevals {
+			nvsegs := ssp(nv, "=")
+			if len(nvsegs) == 2 {
+				names = append(names, nvsegs[0])
+				vals = append(vals, nvsegs[1])
+			}
+		}
+		Sort[string](names, scmp, func(i, j int) {
+			vals[i], vals[j] = vals[j], vals[i]
+		})
+		rl := []byte{}
+		for nai, na := range names {
+			if nai > 0 {
+				rl = append(rl, '&')
+			}
+			rl = append(rl, []byte(na)...)
+			rl = append(rl, '=')
+			rl = append(rl, []byte(vals[nai])...)
+		}
+		if len(rl) > 0 {
+			return url[:uqi+1] + s(rl)
+		} else {
+			return url[:uqi]
+		}
+	}
+	return url
+}
+
+// url path to absolute path;path can be url;referpath 如是目录必须"/"结尾;"
+func UrlAbs(path, referpath string) string {
+	path = strs(path)
+	nsi := si(path, "#")
+	if nsi != -1 {
+		path = path[:nsi]
+	}
+	if path == "" {
+		return ""
+	}
+	if sprei(path, "http://") {
+		return UrlStd(path)
+	}
+	if sprei(path, "https://") {
+		return UrlStd(path)
+	}
+	if len(path) >= 2 && path[0] == '/' && path[1] == '/' {
+		ed := si(referpath, "://")
+		if ed != -1 {
+			return UrlStd(referpath[:ed+1] + path)
+		} else {
+			fmt.P("warning url refer path format error", referpath)
+			return ""
+		}
+	}
+	if path[0] == '/' {
+		if si(path, "/../") == -1 && si(path, "/./") == -1 {
+			ed := si(referpath[8:], "/")
+			if ed != -1 {
+				return UrlStd(referpath[:8+ed] + path)
+			} else {
+				fmt.P("warning url refer path format error", referpath)
+				return ""
+			}
+		}
+	}
+	if len(path) >= 3 && path[0] == ':' && path[1] == '/' && path[2] == '/' {
+		ed := si(referpath, "://")
+		if ed != -1 {
+			return UrlStd(referpath[:ed] + path)
+		} else {
+			fmt.P("warning url refer path format error", referpath)
+			return ""
+		}
+	}
+	var bprefixslash bool
+	if path[0] == '/' {
+		bprefixslash = true
+		path = path[1:]
+	}
+	qi3 := si(path, "?")
+	var pathsegs []string
+	if qi3 != -1 {
+		pathsegs = regexp.MustCompile("/+").Split(path[:qi3], -1)
+	} else {
+		pathsegs = regexp.MustCompile("/+").Split(path, -1)
+	}
+	marl := regexp.MustCompile("(https?://[^/]+/)(.*)").FindAllStringSubmatch(referpath, -1)
+	if len(marl) > 0 {
+		qi := si(marl[0][2], "?")
+		urlpath := marl[0][2]
+		if qi != -1 {
+			urlpath = marl[0][2][:qi]
+		}
+		rfsegs := regexp.MustCompile("/+").Split(urlpath, -1)
+		newsegs := []string{}
+		if bprefixslash == false {
+			if referpath[len(referpath)-1] == '/' {
+				for _, seg := range rfsegs {
+					newsegs = append(newsegs, seg)
+				}
+			} else {
+				for segi, seg := range rfsegs {
+					if segi != len(rfsegs)-1 {
+						newsegs = append(newsegs, seg)
+					}
+				}
+			}
+		}
+		for _, seg := range pathsegs {
+			switch seg {
+			case ".":
+			case "..":
+				if len(newsegs)-1 >= 0 {
+					newsegs = newsegs[:len(newsegs)-1]
+				}
+			default:
+				newsegs = append(newsegs, seg)
+			}
+		}
+		if len(newsegs) > 0 {
+			newsegs[len(newsegs)-1] = UrlParamStd(newsegs[len(newsegs)-1])
+		}
+		if qi3 != -1 {
+			return slo(marl[0][1]) + sjoin(newsegs, "/") + UrlParamStd(path[qi3:])
+		} else {
+			return slo(marl[0][1]) + sjoin(newsegs, "/")
+		}
+	}
+	return ""
+}
+
+// path relate to current dir;
+func parelcur(pa string) string {
 	pa = pastd(pa)
 	cdir := dicur()
 	p1s := regexp.MustCompile("[/\\\\]").Split(pa, -1)
@@ -5715,10 +5928,10 @@ func parel(pa string) string {
 	return pathnew
 }
 
-// path to relate target path;
-func pareltar(pa, targetpath string) string {
-	pa = pastd(pa)
-	cdir := targetpath
+// path relate to relpath;
+func parel(path, relpath string) string {
+	pa := pastd(path)
+	cdir := relpath
 	p1s := strings.SplitAny(pa, "/\\")
 	p2s := strings.SplitAny(cdir, "/\\")
 	i := 0
@@ -5763,6 +5976,14 @@ func sscmp(s1, s2 []s) int {
 	} else {
 		return 0
 	}
+}
+
+func srr(v, regex, with string) string {
+	return regexp.MustCompile(regex).ReplaceAllString(v, with)
+}
+
+func zrr(v []byte, regex string, with []byte) []byte {
+	return regexp.MustCompile(regex).ReplaceAll(v, with)
 }
 
 // strings remove empty
@@ -6137,8 +6358,48 @@ func sim(s0, sf s) I {
 }
 
 // string prefix with;
-func spref(s0, sf s) bool {
-	return strings.HasPrefix(s0, sf)
+func sprei(s0, sf s) bool {
+	samecnt := 0
+	for i := 0; i < len(sf); i += 1 {
+		if i < len(s0) {
+			if btlo(s0[i]) == btlo(sf[i]) {
+				samecnt += 1
+			} else {
+				break
+			}
+		} else {
+			break
+		}
+	}
+	return samecnt == len(sf)
+}
+
+// string prefix with;
+func ssufi(s0, sf s) bool {
+	samecnt := 0
+	st := len(s0) - len(sf)
+	for i := len(sf) - 1; i >= 0; i -= 1 {
+		if st+i < len(s0) {
+			if btlo(s0[st+i]) == btlo(sf[i]) {
+				samecnt += 1
+			} else {
+				break
+			}
+		} else {
+			break
+		}
+	}
+	return samecnt == len(sf)
+}
+
+// string has prefix
+func spre(va, pre string) bool {
+	return strings.HasPrefix(va, pre)
+}
+
+// string has suffix
+func ssuf(va, pre string) bool {
+	return strings.HasSuffix(va, pre)
 }
 
 // string prefix with;
@@ -6149,11 +6410,6 @@ func spres(s0 s, sfs []s) string {
 		}
 	}
 	return ""
-}
-
-// string suffix with;
-func ssuf(s0, sf s) bool {
-	return strings.HasSuffix(s0, sf)
 }
 
 // string suffix with;
@@ -6179,18 +6435,8 @@ func zpref(s0 z, sf any) bool {
 	return false
 }
 
-// string prefix with;
-func zpres(s0 z, sfs []s) string {
-	for _, sf := range sfs {
-		if bytes.HasPrefix(s0, z(sf)) {
-			return sf
-		}
-	}
-	return ""
-}
-
 // string suffix with;
-func zsuf(s0 z, sf any) bool {
+func zsufa(s0 z, sf any) bool {
 	switch v := sf.(type) {
 	case []byte:
 		return bytes.HasSuffix(s0, v)
@@ -6203,7 +6449,7 @@ func zsuf(s0 z, sf any) bool {
 }
 
 // string suffix with;
-func zsufs(s0 z, sfs []s) string {
+func zsufss(s0 z, sfs []s) string {
 	for _, sf := range sfs {
 		if bytes.HasSuffix(s0, z(sf)) {
 			return sf
@@ -6438,16 +6684,16 @@ func deflate(src, outbuf []byte) []byte {
 	b := bytes.NewBuffer(src)
 	zr := flate.NewReader(nil)
 	if err := zr.(flate.Resetter).Reset(b, nil); err != nil {
-		E("deflate error", err)
+		E("deflate error", err, "source flate length", len(src))
 	}
 	b2 := bytes.NewBuffer(outbuf)
 	b2.Reset()
 	outw := bufio.NewWriter(b2)
 	if _, err := io.Copy(outw, zr); err != nil {
-		E("deflate rror", err)
+		E("deflate rror", err, "source flate length", len(src))
 	}
 	if err := zr.Close(); err != nil {
-		E("deflate error", err)
+		E("deflate error", err, "source flate length", len(src))
 	}
 	return b2.Bytes()
 }
@@ -7178,6 +7424,49 @@ func quicksortnr[T any](cmpf func(a, b T) int, v0 []T) (o []T) {
 	}
 	return v0
 }
+
+/*
+// from ai quick sort multiple slices
+func qsm[T Sortable](cmpf func(T, T) int, arr []T, left, right int, item_exchange func(set_lefti, set_righti int)) {
+	if left >= right {
+		return
+	}
+	// 分区，返回基准下标
+	pivot := arr[right] // 选最右侧为基准
+	i := left - 1       // 小于区边界
+	for j := left; j < right; j++ {
+		if cmpf(arr[j], pivot) <= 0 {
+			i++
+			arr[i], arr[j] = arr[j], arr[i]
+			item_exchange(i, j)
+		}
+	}
+	// 基准归位
+	arr[i+1], arr[right] = arr[right], arr[i+1]
+	qsm[T](cmpf, arr, left, i, item_exchange)
+	qsm[T](cmpf, arr, i+2, right, item_exchange)
+}
+
+// from ai quick sort multiple slices
+func qs[T any](cmpf func(T, T) int, arr []T, left, right int) {
+	if left >= right {
+		return
+	}
+	// 分区，返回基准下标
+	pivot := arr[right] // 选最右侧为基准
+	i := left - 1       // 小于区边界
+	for j := left; j < right; j++ {
+		if cmpf(arr[j], pivot) <= 0 {
+			i++
+			arr[i], arr[j] = arr[j], arr[i]
+		}
+	}
+	// 基准归位
+	arr[i+1], arr[right] = arr[right], arr[i+1]
+	qs[T](cmpf, arr, left, i)
+	qs[T](cmpf, arr, i+2, right)
+}
+*/
 
 // quick find asc sorted slice great than value;
 func quickfdgt[T any](cmpf func(a, b T) int, v0 []T, in T) (out T, b bool) {
@@ -8200,13 +8489,314 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 	}
 }
 
+func HtmlScriptUntilEnd(src []CodeChar, p int, et string) (np int, err error) {
+	np = p
+	for np < len(src) {
+		switch src[np] {
+		case '(':
+			np += 1
+			if !(et == "\"" || et == "`" || et == "'") {
+				np, err = HtmlScriptUntilEnd(src, np, ")")
+			}
+		case '[':
+			np += 1
+			if !(et == "\"" || et == "`" || et == "'") {
+				np, err = HtmlScriptUntilEnd(src, np, "]")
+			}
+		case '{':
+			np += 1
+			if !(et == "\"" || et == "`" || et == "'") {
+				np, err = HtmlScriptUntilEnd(src, np, "}")
+			}
+		case ')':
+			if et == ")" {
+				return np + 1, nil
+			} else {
+				np += 1
+			}
+		case ']':
+			if et == "]" {
+				return np + 1, nil
+			} else {
+				np += 1
+			}
+		case '}':
+			if et == "}" {
+				return np + 1, nil
+			} else {
+				np += 1
+			}
+		case '\'':
+			if et == "'" {
+				return np + 1, nil
+			}
+			np += 1
+			if !(et == "`" || et == "\"") {
+				np, err = HtmlScriptUntilEnd(src, np, "'")
+			}
+		case '"':
+			if et == "\"" {
+				return np + 1, nil
+			}
+			np += 1
+			if !(et == "`" || et == "'") {
+				np, err = HtmlScriptUntilEnd(src, np, "\"")
+			}
+		case '`':
+			if et == "`" {
+				return np + 1, nil
+			}
+			np += 1
+			if !(et == "\"" || et == "'") {
+				np, err = HtmlScriptUntilEnd(src, np, "`")
+			}
+		case '\\': //后面可以有, unicode"\u3666",hex"\hfe","\t","\r","\n","\"","\\"
+			np += 1
+			if et == "\"" {
+				switch src[np] {
+				case 'x':
+					np += 3
+				case 'u':
+					np += 9
+				case 'h':
+					np += 3
+				case 't':
+					np += 1
+				case 'r':
+					np += 1
+				case 'n':
+					np += 1
+				case '\'':
+					np += 1
+				case '"':
+					np += 1
+				case '\\':
+					np += 1
+				case 'd': //regex \d
+					np += 1
+				case 's': //regex \s
+					np += 1
+				case 'p': //regex \p{HAN} \p{PUNCT}
+					np += 1
+				default:
+					return np, errors.New("error at:" + Is(np) + " unknow to escape char:" + s([]byte{src[np]}))
+				}
+			}
+		case '/':
+			if np+1 < len(src) && src[np+1] == '/' {
+				for np < len(src) && src[np] != '\n' {
+					np += 1
+				}
+			} else if np+1 < len(src) && src[np+1] == '*' {
+				np += 2
+				for np+1 < len(src) && !(src[np] == '*' && src[np+1] == '/') {
+					np += 1
+				}
+			}
+		case '<':
+			np += 1
+			if !(et == "\"") {
+				for np < len(src) && (src[np] == ' ' || src[np] == '\t' || src[np] == '\n') {
+					np += 1
+				}
+				if np < len(src) && src[np] == '/' {
+					tag := []byte{}
+					for np < len(src) && (src[np] >= 'a' && src[np] <= 'z' || src[np] >= 'A' && src[np] <= 'Z') {
+						tag = append(tag, src[np])
+						np += 1
+					}
+					if slo(s(tag)) == "script" {
+						for np < len(src) && src[np] != '>' {
+							np += 1
+						}
+						if np < len(src) && src[np] == '>' {
+							return np + 1, nil
+						} else {
+							return len(src), nil
+						}
+					}
+				}
+			}
+		default:
+			np += 1
+		}
+		if err != nil {
+			return np, err
+		}
+		if bytes.HasPrefix(src[np:], z(et)) {
+			return np + len(et), nil
+		}
+	}
+	return np, err
+}
+
+// p tag < start
+func HtmlUntilTagEnd(src []CodeChar, p int, et string) (np int, err error) {
+	np = p
+	for np < len(src) {
+		switch src[np] {
+		case '(':
+			np += 1
+			if !(et == "\"" || et == "`" || et == "'") {
+				np, err = HtmlUntilTagEnd(src, np, ")")
+			}
+		case '[':
+			np += 1
+			if !(et == "\"" || et == "`" || et == "'") {
+				np, err = HtmlUntilTagEnd(src, np, "]")
+			}
+		case '{':
+			np += 1
+			if !(et == "\"" || et == "`" || et == "'") {
+				np, err = HtmlUntilTagEnd(src, np, "}")
+			}
+		case ')':
+			if et == ")" {
+				return np + 1, nil
+			} else {
+				np += 1
+			}
+		case ']':
+			if et == "]" {
+				return np + 1, nil
+			} else {
+				np += 1
+			}
+		case '}':
+			if et == "}" {
+				return np + 1, nil
+			} else {
+				np += 1
+			}
+		case '\'':
+			if et == "'" {
+				return np + 1, nil
+			}
+			np += 1
+			if !(et == "`" || et == "\"") {
+				np, err = HtmlScriptUntilEnd(src, np, "'")
+			}
+		case '"':
+			if et == "\"" {
+				return np + 1, nil
+			}
+			np += 1
+			if !(et == "`" || et == "'") {
+				np, err = HtmlScriptUntilEnd(src, np, "\"")
+			}
+		case '`':
+			if et == "`" {
+				return np + 1, nil
+			}
+			np += 1
+			if !(et == "\"" || et == "'") {
+				np, err = HtmlScriptUntilEnd(src, np, "`")
+			}
+		case '\\': //后面可以有, unicode"\u3666",hex"\hfe","\t","\r","\n","\"","\\"
+			np += 1
+			if et == "\"" {
+				switch src[np] {
+				case 'x':
+					np += 3
+				case 'u':
+					np += 9
+				case 'h':
+					np += 3
+				case 't':
+					np += 1
+				case 'r':
+					np += 1
+				case 'n':
+					np += 1
+				case '\'':
+					np += 1
+				case '"':
+					np += 1
+				case '\\':
+					np += 1
+				case 'd': //regex \d
+					np += 1
+				case 's': //regex \s
+					np += 1
+				case 'p': //regex \p{HAN} \p{PUNCT}
+					np += 1
+				default:
+					return np, errors.New("error at:" + Is(np) + " unknow to escape char:" + s([]byte{src[np]}))
+				}
+			}
+		case '/':
+			if np+1 < len(src) && src[np+1] == '/' {
+				for np < len(src) && src[np] != '\n' {
+					np += 1
+				}
+			} else if np+1 < len(src) && src[np+1] == '*' {
+				np += 2
+				for np+1 < len(src) && !(src[np] == '*' && src[np+1] == '/') {
+					np += 1
+				}
+			}
+		case '<':
+			np += 1
+			if !(et == "\"" || et == "`") {
+				for np < len(src) && (src[np] == ' ' || src[np] == '\t' || src[np] == '\n') {
+					np += 1
+				}
+				tag := []byte{}
+				for np < len(src) && (src[np] >= 'a' && src[np] <= 'z' || src[np] >= 'A' && src[np] <= 'Z') {
+					tag = append(tag, src[np])
+					np += 1
+				}
+				if len(tag) > 0 {
+					if slo(s(tag)) != "script" {
+						np, err = HtmlUntilTagEnd(src, np, s(tag))
+					} else {
+						np, err = HtmlScriptUntilEnd(src, np, "")
+					}
+				} else {
+					if np < len(src) && src[np] == '/' {
+						np += 1
+						for np < len(src) && (src[np] == ' ' || src[np] == '\t' || src[np] == '\n') {
+							np += 1
+						}
+						tag := []byte{}
+						for np < len(src) && (src[np] >= 'a' && src[np] <= 'z' || src[np] >= 'A' && src[np] <= 'Z') {
+							tag = append(tag, src[np])
+							np += 1
+						}
+						if s(tag) == et {
+							for np < len(src) && src[np] != '>' {
+								np += 1
+							}
+							if np < len(src) && src[np] == '>' {
+								return np + 1, nil
+							} else {
+								return len(src), nil
+							}
+						}
+					}
+				}
+			}
+		default:
+			np += 1
+		}
+		if err != nil {
+			return np, err
+		}
+		if bytes.HasPrefix(src[np:], z(et)) {
+			return np + len(et), nil
+		}
+	}
+	return np, err
+}
+
 // url remove all svript;
 func htmlRmScript(pagectt []byte) []byte {
-	ind := regexp.MustCompile("(?ism:<noscript[^>]*>.*?</noscript>)").FindIndex(pagectt)
+	ind := regexp.MustCompile("(?ism)<noscript[^>]*>.*?</noscript>)").FindIndex(pagectt)
 	if len(ind) == 2 {
 		pagectt = append(pagectt[0:ind[0]], pagectt[ind[1]:]...)
 	}
 	for true {
+
 		scriptpos := bytes.Index(pagectt, []byte("<script"))
 		if scriptpos != -1 {
 			scriptposbackup := scriptpos
@@ -8271,7 +8861,7 @@ func htmlRmScript(pagectt []byte) []byte {
 // tag_attr_regex:regex group 1 tagname, 2 attrname, 3 attrdata;
 // url find tag attribute data;
 // return group data:url_no_anchor, tag_name, attrib_name;
-func htmlFindAttr(pageurl string, htmlctt_no_script []byte, tag_attr_regex *regexp.Regexp, attrdataurl bool, attrdataf func(string) string, tagattrdata *[][]string) (htmlcttnew []byte) {
+func htmlFindAttr(pageurl string, htmlctt_no_script []byte, tag_attr_regex *regexp.Regexp, attrdataurl bool, urltolocal func(string) string, tagattrdata *[][]string) (htmlcttnew []byte) {
 	//loop find all tag and attr and data
 	maes := tag_attr_regex.FindAllSubmatchIndex(htmlctt_no_script, -1)
 	for i := len(maes) - 1; i >= 0; i -= 1 {
@@ -8279,6 +8869,7 @@ func htmlFindAttr(pageurl string, htmlctt_no_script []byte, tag_attr_regex *rege
 		attrname := string(htmlctt_no_script[maes[i][4]:maes[i][5]])
 		urlstr := string(htmlctt_no_script[maes[i][6]:maes[i][7]])
 		urlstr = strings.Trim(urlstr, "\r\n\t ")
+		fmt.P("urlstr", urlstr)
 		if len(urlstr) > 0 {
 			ued := -1
 			url := ""
@@ -8323,17 +8914,18 @@ func htmlFindAttr(pageurl string, htmlctt_no_script []byte, tag_attr_regex *rege
 			}
 			if len(url) > 0 {
 				if attrdataurl {
-					fullurl := paar(url, pageurl)
+					fullurl := UrlAbs(url, pageurl)
 					if strings.Index(fullurl, "#") != -1 {
 						fullurl = fullurl[0:strings.Index(fullurl, "#")]
 					}
+					dpr("url, pageurl", url, pageurl, "fullurl", fullurl)
 					*tagattrdata = append(*tagattrdata, []string{fullurl, tagname, attrname})
 				} else {
 					*tagattrdata = append(*tagattrdata, []string{url, tagname, attrname})
 				}
 
-				if attrdataf != nil {
-					urllocal := attrdataf(url)
+				if urltolocal != nil {
+					urllocal := urltolocal(url)
 					dpr(url, urllocal)
 					ed := zclo(htmlctt_no_script[maes[i][7]:])
 					htmlctt_no_script = append(htmlctt_no_script[0:maes[i][6]], z(urlstr[:1]+urllocal+urlstr[ued:])...)
@@ -8350,7 +8942,7 @@ var htmllinksres = []*regexp.Regexp{regexp.MustCompile("(?ism)<\\s*(a)\\s+[^>]*?
 
 // html get all links;
 // return group name order:url_no_anchor, tagname, attrname
-func htmllinks(pageurl string, htmlctt_no_script []byte, attrdataf func(s) s) (totalnewurl [][]string, htmlcttnew z) {
+func htmllinks(pageurl string, htmlctt_no_script []byte, urltolocal func(s) s) (totalnewurl [][]string, htmlcttnew z) {
 	var scriptfindurlre *regexp.Regexp = regexp.MustCompile(`(?ism)document\.location\.href\s*=\s*(['"][^<>\\\\ '"\(\)\n\r\t]+['"])`)
 	maes := scriptfindurlre.FindAllSubmatchIndex(htmlctt_no_script, -1)
 	for i := len(maes) - 1; i >= 0; i -= 1 {
@@ -8397,7 +8989,7 @@ func htmllinks(pageurl string, htmlctt_no_script []byte, attrdataf func(s) s) (t
 				}
 			}
 			if len(urlstr) > 0 {
-				fullurl := paar(urlstr, pageurl)
+				fullurl := UrlAbs(urlstr, pageurl)
 				if len(fullurl) < 512 && strings.HasPrefix(fullurl, "http://") || strings.HasPrefix(fullurl, "https://") {
 					noanchorurl := fullurl
 					if strings.Index(noanchorurl, "#") != -1 {
@@ -8410,7 +9002,7 @@ func htmllinks(pageurl string, htmlctt_no_script []byte, attrdataf func(s) s) (t
 	}
 
 	for tagreattri := 0; tagreattri < len(htmllinksres); tagreattri += 1 {
-		htmlctt_no_script = htmlFindAttr(pageurl, htmlctt_no_script, htmllinksres[tagreattri], true, attrdataf, &totalnewurl)
+		htmlctt_no_script = htmlFindAttr(pageurl, htmlctt_no_script, htmllinksres[tagreattri], true, urltolocal, &totalnewurl)
 		tagreattri += 1
 		if tagreattri >= len(htmllinksres) {
 			break
@@ -8608,7 +9200,7 @@ func httpSpider(linksm map[s]byte, down_url_regex s, savepath s, stop *bool, exi
 				outz := htmlRmScript(outbf.Bytes())
 				dpr("htmllinks")
 				links, newctt := htmllinks(url, outz, func(v s) s {
-					return pareltar(v, up)
+					return parel(v, up)
 				})
 				dpr("links count", len(links))
 				for _, u := range links {
@@ -8675,30 +9267,40 @@ func absdd(i dd) dd {
 	return i
 }
 
+// byte is alpha to lower
+func btlo(bt byte) (out byte) {
+	if bt >= 'A' && bt <= 'Z' {
+		return bt + 32
+	}
+	return bt
+}
+
 // string index insnsitive
 func sii(v, f s) int {
 	fi := 0
-	for i := 0; i < len(v); i += 1 {
-		switch absI(I(v[i]) - I(f[fi])) {
-		case 0, 32:
-			fi += 1
-			if fi == len(f) {
-				return i + 1 - len(f)
+	if len(f) > 0 {
+		for i := 0; i < len(v); i += 1 {
+			switch btlo(v[i]) - btlo(f[fi]) {
+			case 0:
+				fi += 1
+				if fi == len(f) {
+					return i + 1 - len(f)
+				}
+			default:
+				fi = 0
 			}
-		default:
-			fi = 0
 		}
 	}
 	return -1
 }
 
 // bytes index insesitive
-func zii(v, f s) int {
+func zii(v, f z) int {
 	fi := 0
 	if len(f) > 0 {
 		for i := 0; i < len(v); i += 1 {
-			switch I(absI(I(v[i]) - I(f[fi]))) {
-			case 0, 32:
+			switch btlo(v[i]) - btlo(f[fi]) {
+			case 0:
 				fi += 1
 				if fi == len(f) {
 					return i + 1 - len(f)
@@ -8817,6 +9419,93 @@ func ustd(url string) string {
 	}
 }
 
+func UrlHostReverse(url []byte) (out []byte) {
+	//https://
+	for i := 0; i < len(url); i += 1 {
+		foundh := 0
+		if zprei(url[i:], []byte("http://")) {
+			foundh = 7
+		} else if zprei(url[i:], []byte("https://")) {
+			foundh = 8
+		}
+		if foundh > 0 {
+			ust := i
+			i += foundh
+			segs := [][]byte{}
+			beg := i
+			st := i
+			semi_gt_dot := 0
+			for ; i < len(url); i += 1 {
+				if url[i] == '.' {
+					segs = append(segs, url[st:i])
+					st = i + 1
+				} else if url[i] == ':' {
+					if len(segs) > 0 {
+						semi_gt_dot = 1
+					} else {
+						semi_gt_dot = -1
+					}
+					segs = append(segs, url[st:i])
+					st = i + 1
+				} else if url[i] == '/' {
+					segs = append(segs, url[st:i])
+					break
+				}
+			}
+			segs2 := [][]byte{}
+			for i := len(segs) - 1; i >= 0; i -= 1 {
+				segs2 = append(segs2, segs[i])
+			}
+			if semi_gt_dot == 0 {
+				copy(url[beg:i], zjoin(segs2, '.'))
+				zlo(url[ust:i])
+				return url
+			} else if semi_gt_dot == 1 {
+				var rl []byte
+				for i := 0; i < len(segs2); i += 1 {
+					rl = append(rl, segs2[i]...)
+					if i < len(segs2)-1 {
+						if i == 0 {
+							rl = append(rl, ':')
+						} else {
+							rl = append(rl, '.')
+						}
+					}
+				}
+				copy(url[beg:i], rl)
+				zlo(url[ust:i])
+				return url
+			} else if semi_gt_dot == -1 {
+				var rl []byte
+				for i := 0; i < len(segs2); i += 1 {
+					rl = append(rl, segs2[i]...)
+					if i < len(segs2)-1 {
+						if i == len(segs2)-2 {
+							rl = append(rl, ':')
+						} else {
+							rl = append(rl, '.')
+						}
+					}
+				}
+				copy(url[beg:i], rl)
+				zlo(url[ust:i])
+				return url
+			}
+		}
+	}
+	return url
+}
+
+var homeurlre = regexp.MustCompile("(?is)^http[s]?://[a-zA-Z0-9\\-]+([.][a-zA-Z0-9\\-]+)+(:[0-9]{1,5})?/?$")
+
+// is home url;
+func IsHomeUrl(url string) bool {
+	if homeurlre.MatchString(url) {
+		return true
+	}
+	return false
+}
+
 // url home;
 func UrlHome(url string) string {
 	url = url[:sim(url, "#")]
@@ -8839,24 +9528,60 @@ func UrlHome(url string) string {
 }
 
 // url home;
-func UrlDomain(url string) string {
-	url = url[:sim(url, "#")]
-	p0 := si(url, "://")
-	if p0 != -1 {
-		p1 := si(url[p0+3:], "/")
-		if p1 == -1 {
-			return slo(url)
-		} else {
-			return slo(url[p0+3:][:p1])
-		}
+func UrlHost(url []byte) (host []byte) {
+	ssi := zi(url, []byte("://"))
+	si := zi(url[8:], z("/"))
+	if ssi != -1 && si != -1 {
+		return url[ssi+3 : 8+si]
+	} else if ssi != -1 {
+		return url[ssi+3:]
+	} else if si != -1 {
+		return url[:8+si]
 	} else {
-		p1 := si(url, "/")
-		if p1 == -1 {
-			return slo(url)
-		} else {
-			return strr(slo(url[:p1+1]), "/\\ \r\n\t")
+		return url
+	}
+}
+
+func DomainAllExts() (out []string) {
+	for ext1, _ := range domainexts {
+		for ext2, _ := range domainexts {
+			out = append(out, "."+ext1+"."+ext2)
 		}
 	}
+	for ext, _ := range domainexts {
+		out = append(out, "."+ext)
+	}
+	return out
+}
+
+func UrlDomain(url []byte) (domain []byte) {
+	ssi := zi(url, []byte("://"))
+	si := zi(url[ssi+3:], []byte{'/'})
+	if si != -1 {
+		ed := len(url[:ssi+3+si])
+		dotcnt := 0
+		for i := ed - 1; i >= 0; i -= 1 {
+			if url[i] == '.' {
+				if dotcnt < 2 && domainexts[s(url[i+1:ed])] {
+					dotcnt += 1
+					ed = i
+				} else {
+					return url[i+1 : len(url[:ssi+3+si])]
+				}
+			} else if dotcnt == 0 && url[i] == ':' {
+				si = i - (ssi + 3)
+				ed = i
+			} else if url[i] == '/' {
+				if ssi+3+si >= 0 {
+					return url[i+3 : len(url[:ssi+3+si])]
+				} else {
+					dpr("url have error", s(url))
+					break
+				}
+			}
+		}
+	}
+	return nil
 }
 
 // get ip v4 string;
@@ -14242,6 +14967,7 @@ func reaz(v any, n int) z {
 	return z(repeat(v, n))
 }
 
+/*
 type Tree struct {
 	name     string
 	expr     string //表达式,数据,word phrase sentence typed_data;一般只有一个, 多个expr表示多个条件适用于children, 联系描述;
@@ -15057,6 +15783,7 @@ func (a *TreeNodeNavigator) MoveTo(other xpath.NodeNavigator) bool {
 func (t *Tree) ChildrenLength() int {
 	return len(t.children)
 }
+*/
 
 // time funcs
 func tzero() time.Time {
@@ -15851,24 +16578,24 @@ func ssprx(v, rs s) []s {
 	return nil
 }
 
-// string regexp replace find all and replace
-func srxrpexp(v s, rs, rep s, n int) s {
-	return s(zrxrpexp(z(v), rs, rep, n))
+// string replace by regexp expression;#1 is match 1
+func srex(v s, rs, rep s, n int) s {
+	return s(zrex(z(v), rs, rep, n))
 }
 
 // string regexp replace find all and replace
-func srxrpexpi(v s, rs *regexp.Regexp, rep s, n int) s {
-	return s(zrxrpexpi(z(v), rs, rep, n))
+func srexi(v s, rs *regexp.Regexp, rep s, n int) s {
+	return s(zrexi(z(v), rs, rep, n))
 }
 
 // string regex full match replace
-func srxrpexpf(v s, regex, rep s) s {
-	return s(zrxrpexpf(z(v), regex, rep))
+func srexf(v s, regex, rep s) s {
+	return s(zrexf(z(v), regex, rep))
 }
 
 // string regex full match replace
-func srxrpexpfi(v s, regex *regexp.Regexp, rep s) s {
-	return s(zrxrpexpfi(z(v), regex, rep))
+func srexfi(v s, regex *regexp.Regexp, rep s) s {
+	return s(zrexfi(z(v), regex, rep))
 }
 
 func srm(v, rs s) bool {
@@ -15911,6 +16638,10 @@ func zi(v z, f any) int {
 		return bytes.Index(v, z(fv))
 	case []byte:
 		return bytes.Index(v, fv)
+	case byte:
+		return bytes.Index(v, []byte{fv})
+	case rune:
+		return bytes.Index(v, z(s([]rune{fv})))
 	default:
 		E("bytes index type error", tn(fv), fv)
 	}
@@ -15923,10 +16654,136 @@ func zli(v z, f any) int {
 		return bytes.LastIndex(v, z(fv))
 	case []byte:
 		return bytes.LastIndex(v, fv)
+	case byte:
+		return bytes.LastIndex(v, []byte{fv})
+	case rune:
+		return bytes.LastIndex(v, z(s([]rune{fv})))
 	default:
 		E("bytes index type error", tn(fv), fv)
 	}
 	return -1
+}
+
+// bytes to lower
+func zlo(va []byte) (out z) {
+	for i := 0; i < len(va); i += 1 {
+		if va[i] >= 'A' && va[i] <= 'Z' {
+			va[i] = va[i] + 32
+		}
+	}
+	return va
+}
+
+// bytes to upper
+func zup(va []byte) (out z) {
+	for i := 0; i < len(va); i += 1 {
+		if va[i] >= 'a' && va[i] <= 'z' {
+			va[i] = va[i] - 32
+		}
+	}
+	return va
+}
+
+// bytes has prefix
+func zpre(va, pre []byte) bool {
+	return bytes.HasPrefix(va, pre)
+}
+
+// bytes has suffix
+func zsuf(va, pre []byte) bool {
+	return bytes.HasSuffix(va, pre)
+}
+
+// bytes has prefix string
+func zpres(va z, pre s) bool {
+	return bytes.HasPrefix(va, []byte(pre))
+}
+
+// string prefix within []string;
+func zpress(s0 z, sfs []s) string {
+	for _, sf := range sfs {
+		if bytes.HasPrefix(s0, z(sf)) {
+			return sf
+		}
+	}
+	return ""
+}
+
+// bytes has suffix string
+func zsufs(va z, pre s) bool {
+	return bytes.HasSuffix(va, z(pre))
+}
+
+// bytes has prefix insensitive
+func zprei(va, pre []byte) bool {
+	for i := 0; i < len(pre); i += 1 {
+		if i < len(va) {
+			d := int16(va[i]) - int16(pre[i])
+			if !(d == 0 || d == 32 || d == -32) {
+				return false
+			}
+		} else {
+			return false
+		}
+	}
+	return true
+}
+
+// bytes has suffix insensitive
+func zsufi(va, pre []byte) bool {
+	for i := 0; i < len(pre); i += 1 {
+		if i < len(va) {
+			d := int16(va[len(va)-len(pre)+i]) - int16(pre[i])
+			if !(d == 0 || d == 32 || d == -32) {
+				return false
+			}
+		} else {
+			return false
+		}
+	}
+	return true
+}
+
+func zcmpi(a, b []byte) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := 0; i < len(a); i += 1 {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+	return true
+}
+
+// bytes has prefix insensitive
+func zpresi(va []byte, pre string) bool {
+	for i := 0; i < len(pre); i += 1 {
+		if i < len(va) {
+			d := int16(va[i]) - int16(pre[i])
+			if !(d == 0 || d == 32 || d == -32) {
+				return false
+			}
+		} else {
+			return false
+		}
+	}
+	return true
+}
+
+// bytes has suffix insensitive
+func zsufsi(va []byte, pre s) bool {
+	for i := 0; i < len(pre); i += 1 {
+		if i < len(va) {
+			d := int16(va[len(va)-len(pre)+i]) - int16(pre[i])
+			if !(d == 0 || d == 32 || d == -32) {
+				return false
+			}
+		} else {
+			return false
+		}
+	}
+	return true
 }
 
 func zia(v z, f any) int {
@@ -15935,6 +16792,10 @@ func zia(v z, f any) int {
 		return bytes.IndexAny(v, fv)
 	case []byte:
 		return bytes.IndexAny(v, s(fv))
+	case byte:
+		return bytes.IndexAny(v, s([]byte{fv}))
+	case rune:
+		return bytes.IndexAny(v, s([]rune{fv}))
 	default:
 		E("bytes index type error", tn(fv), fv)
 	}
@@ -15947,6 +16808,10 @@ func zlia(v z, f any) int {
 		return bytes.LastIndexAny(v, fv)
 	case []byte:
 		return bytes.LastIndexAny(v, s(fv))
+	case byte:
+		return bytes.LastIndexAny(v, s([]byte{fv}))
+	case rune:
+		return bytes.LastIndexAny(v, s([]rune{fv}))
 	default:
 		E("bytes index type error", tn(fv), fv)
 	}
@@ -16017,16 +16882,16 @@ func zrxrpa(v z, rs s, rep s) z {
 }
 
 // bytes regex find all match and replace;
-func zrxrpexp(source []byte, regex, repw string, n int) []byte {
+func zrex(source []byte, regex, repw string, n int) []byte {
 	re, ree := regexp.Compile(regex)
 	if ree != nil {
 		panic(ree)
 	}
-	return zrxrpexpi(source, re, repw, n)
+	return zrexi(source, re, repw, n)
 }
 
 // bytes reepace by regex express inner;$n引用匹配;
-func zrxrpexpi(source []byte, re *regexp.Regexp, repw string, n int) []byte {
+func zrexi(source []byte, re *regexp.Regexp, repw string, n int) []byte {
 	ls := []string{}
 	tm := []byte{}
 	for ri := 0; ri < len(repw); ri += 1 {
@@ -16089,7 +16954,6 @@ func zrxrpexpi(source []byte, re *regexp.Regexp, repw string, n int) []byte {
 			} else {
 				tm = append(tm, '\\')
 			}
-
 		} else if ri+2 < len(repw) && repw[ri] == '#' && repw[ri+1] >= '0' && repw[ri+1] <= '9' && repw[ri+2] >= '0' && repw[ri+2] <= '9' {
 			if len(tm) > 0 {
 				ls = append(ls, string(tm))
@@ -16164,16 +17028,16 @@ func zrxrpexpi(source []byte, re *regexp.Regexp, repw string, n int) []byte {
 }
 
 // bytes full match  regex repalce by expression #0 #1...;
-func zrxrpexpf(source []byte, find, repw string) []byte {
+func zrexf(source []byte, find, repw string) []byte {
 	re, ree := regexp.Compile(find)
 	if ree != nil {
 		return source
 	}
-	return zrxrpexpfi(source, re, repw)
+	return zrexfi(source, re, repw)
 }
 
 // bytes replace by regex full match expression;$0引用匹配;
-func zrxrpexpfi(source []byte, re *regexp.Regexp, repw string) []byte {
+func zrexfi(source []byte, re *regexp.Regexp, repw string) []byte {
 	ls := []string{}
 	tm := []byte{}
 	for ri := 0; ri < len(repw); ri += 1 {
@@ -16299,7 +17163,7 @@ func zrxrpexpfi(source []byte, re *regexp.Regexp, repw string) []byte {
 }
 
 // bytes repace by regex full match expression;#n引用匹配;
-func zrxrpexpfma(source []byte, gmaes []int, repw string) []byte {
+func zrexfma(source []byte, gmaes []int, repw string) []byte {
 	ls := []string{}
 	tm := []byte{}
 	for ri := 0; ri < len(repw); ri += 1 {
@@ -17770,7 +18634,7 @@ func firpdot(fipa, repwith string) string {
 func fpaldi(fipa, repwith string) string {
 	di := strings.LastIndex(fipa, ".")
 	if di == -1 {
-		return fipa+"."+repwith
+		return fipa + "." + repwith
 	}
 	return fipa[:di+1] + repwith + fipa[di+1:]
 }
@@ -17779,7 +18643,7 @@ func fpaldi(fipa, repwith string) string {
 func fpalsi(fipa, repwith string) string {
 	di := strings.LastIndexAny(fipa, "/\\")
 	if di == -1 {
-		return repwith+ fipa
+		return repwith + fipa
 	}
 	return fipa[:di+1] + repwith + fipa[di+1:]
 }
@@ -18634,6 +19498,19 @@ func dicur() string {
 		appdir += "/"
 	}
 	return appdir
+}
+
+// dir parent dir
+func dipa(dipath string) (pa string) {
+	if dipath == "" {
+		dipath = dicur()
+	}
+	sepi := slia(dipath, "/\\")
+	if sepi != -1 {
+		return dipath[:sepi+1]
+	} else {
+		return ""
+	}
 }
 
 // dir current name
@@ -19987,27 +20864,27 @@ type btkv[T, D any] struct {
 	right *btkv[T, D]
 }
 
-func (bt *btkv[T, D]) put(acmp func(a, b T) int, v T, d D) bool {
+func (bt *btkv[T, D]) put(acmp func(a, b T) int, key T, val D) bool {
 	cur := bt
 	for {
-		cmprl := acmp(cur.v, v)
+		cmprl := acmp(cur.v, key)
 		if cmprl < 0 {
 			if cur.right != nil {
 				cur = cur.right
 			} else {
-				cur.right = &btkv[T, D]{v: v, d: d}
+				cur.right = &btkv[T, D]{v: key, d: val}
 				return true
 			}
 		} else if cmprl > 0 {
 			if cur.left != nil {
 				cur = cur.left
 			} else {
-				cur.left = &btkv[T, D]{v: v, d: d}
+				cur.left = &btkv[T, D]{v: key, d: val}
 				return true
 			}
 		} else {
-			cur.v = v
-			cur.d = d
+			cur.v = key
+			cur.d = val
 			return true
 		}
 	}
@@ -21028,17 +21905,17 @@ func zuntil(src []CodeChar, p int, et string) (np int, err error) {
 		switch src[np] {
 		case '(':
 			np += 1
-			if !(et == "\"") {
+			if !(et == "\"" || et == "`" || et == "'") {
 				np, err = zuntil(src, np, ")")
 			}
 		case '[':
 			np += 1
-			if !(et == "\"") {
+			if !(et == "\"" || et == "`" || et == "'") {
 				np, err = zuntil(src, np, "]")
 			}
 		case '{':
 			np += 1
-			if !(et == "\"") {
+			if !(et == "\"" || et == "`" || et == "'") {
 				np, err = zuntil(src, np, "}")
 			}
 		case ')':
@@ -21060,8 +21937,11 @@ func zuntil(src []CodeChar, p int, et string) (np int, err error) {
 				np += 1
 			}
 		case '\'':
+			if et == "'" {
+				return np + 1, nil
+			}
 			np += 1
-			if !(et == "\"") {
+			if !(et == "`" || et == "\"") {
 				np, err = zuntil(src, np, "'")
 			}
 		case '"':
@@ -21069,7 +21949,17 @@ func zuntil(src []CodeChar, p int, et string) (np int, err error) {
 				return np + 1, nil
 			}
 			np += 1
-			np, err = zuntil(src, np, "\"")
+			if !(et == "`" || et == "'") {
+				np, err = zuntil(src, np, "\"")
+			}
+		case '`':
+			if et == "`" {
+				return np + 1, nil
+			}
+			np += 1
+			if !(et == "\"" || et == "'") {
+				np, err = zuntil(src, np, "`")
+			}
 		case '\\': //后面可以有, unicode"\u3666",hex"\hfe","\t","\r","\n","\"","\\"
 			np += 1
 			if et == "\"" {
@@ -21102,6 +21992,17 @@ func zuntil(src []CodeChar, p int, et string) (np int, err error) {
 					return np, errors.New("error at:" + Is(np) + " unknow to escape char:" + s([]byte{src[np]}))
 				}
 			}
+		case '/':
+			if np+1 < len(src) && src[np+1] == '/' {
+				for np < len(src) && src[np] != '\n' {
+					np += 1
+				}
+			} else if np+1 < len(src) && src[np+1] == '*' {
+				np += 2
+				for np+1 < len(src) && !(src[np] == '*' && src[np+1] == '/') {
+					np += 1
+				}
+			}
 		default:
 			np += 1
 		}
@@ -21122,17 +22023,17 @@ func zuntils(src []CodeChar, p int, et []string) (np int, etma string, err error
 		switch src[np] {
 		case '(':
 			np += 1
-			if !ins("\"", et...) {
+			if ssi(et, "\"") == -1 && ssi(et, "`") == -1 && ssi(et, "'") == -1 {
 				np, err = zuntil(src, np, ")")
 			}
 		case '[':
 			np += 1
-			if !ins("\"", et...) {
+			if ssi(et, "\"") == -1 && ssi(et, "`") == -1 && ssi(et, "'") == -1 {
 				np, err = zuntil(src, np, "]")
 			}
 		case '{':
 			np += 1
-			if !ins("\"", et...) {
+			if ssi(et, "\"") == -1 && ssi(et, "`") == -1 && ssi(et, "'") == -1 {
 				np, err = zuntil(src, np, "}")
 			}
 		case ')':
@@ -21154,16 +22055,29 @@ func zuntils(src []CodeChar, p int, et []string) (np int, etma string, err error
 				np += 1
 			}
 		case '\'':
+			if ssi(et, "'") != -1 {
+				return np + 1, "'", nil
+			}
 			np += 1
-			if !ins("\"", et...) {
-				np, err = zuntil(src, np, "'")
+			if ssi(et, "`") == -1 && ssi(et, "\"") == -1 {
+				np, _, err = zuntils(src, np, []string{"'"})
 			}
 		case '"':
-			if ins("\"", et...) {
-				return np, "\"", nil
+			if ssi(et, "\"") != -1 {
+				return np + 1, "\"", nil
 			}
 			np += 1
-			np, err = zuntil(src, np, "\"")
+			if ssi(et, "`") == -1 && ssi(et, "'") == -1 {
+				np, _, err = zuntils(src, np, []string{"\""})
+			}
+		case '`':
+			if ssi(et, "`") != -1 {
+				return np + 1, "`", nil
+			}
+			np += 1
+			if ssi(et, "\"") == -1 && ssi(et, "'") == -1 {
+				np, _, err = zuntils(src, np, []string{"`"})
+			}
 		case '\\': //后面可以有, unicode"\u3666",hex"\hfe","\t","\r","\n","\"","\\"
 			np += 1
 			if ins("\"", et...) {
@@ -21196,13 +22110,24 @@ func zuntils(src []CodeChar, p int, et []string) (np int, etma string, err error
 					return np, etma, errors.New("error at:" + Is(np) + " unknow to escape char:" + s([]byte{src[np]}))
 				}
 			}
+		case '/':
+			if np+1 < len(src) && src[np+1] == '/' {
+				for np < len(src) && src[np] != '\n' {
+					np += 1
+				}
+			} else if np+1 < len(src) && src[np+1] == '*' {
+				np += 2
+				for np+1 < len(src) && !(src[np] == '*' && src[np+1] == '/') {
+					np += 1
+				}
+			}
 		default:
 			np += 1
 		}
 		if err != nil {
 			return np, etma, err
 		}
-		if etma = zpres(src[np:], et); len(etma) > 0 {
+		if etma = zpress(src[np:], et); len(etma) > 0 {
 			return np, etma, nil
 		}
 	}
@@ -24727,7 +25652,7 @@ var BlockDbHeadMark string = "wlbblockdb"
 type BlockDb struct {
 	path        string
 	df          *os.File
-	Dbsize      int64
+	dbmaxsize   int64
 	Blocksize   int64
 	Endpos      int64
 	Headsize    int64
@@ -24749,13 +25674,13 @@ type BlockDb struct {
 }
 
 // blocksize规定数据库大小,文件数据库会提取分配,硬盘分区不会;
-func BlockDbOpen(path string, dbsize, blocksize int64, head []byte) *BlockDb {
-	b := &BlockDb{path: path}
+func OpenBlockDb(dbfilepath string, dbmaxsize, blocksize int64, head []byte) *BlockDb {
+	b := &BlockDb{path: dbfilepath}
 	if blocksize%512 != 0 {
 		panic("block size error")
 	}
-	if dbsize%blocksize != 0 {
-		panic("dbsize size error")
+	if dbmaxsize%blocksize != 0 {
+		panic("dbmaxsize size error")
 	}
 	var maxsize int64
 	if blocksize == 512 {
@@ -24765,14 +25690,14 @@ func BlockDbOpen(path string, dbsize, blocksize int64, head []byte) *BlockDb {
 	} else {
 		ppr("blocksize==", blocksize, "设计上没有支持")
 	}
-	wpr("打开BlockDb数据库", path, maxsize, blocksize)
-	if strings.LastIndexAny(path, "\\/") != -1 {
-		e := os.MkdirAll(path[:strings.LastIndexAny(path, "\\/")], 0666)
+	wpr("打开BlockDb数据库", dbfilepath, maxsize, blocksize)
+	if strings.LastIndexAny(dbfilepath, "\\/") != -1 {
+		e := os.MkdirAll(dbfilepath[:strings.LastIndexAny(dbfilepath, "\\/")], 0666)
 		if e != nil {
 			dpr(e)
 		}
 	}
-	b.Dbsize = dbsize
+	b.dbmaxsize = dbmaxsize
 	b.Blocksize = blocksize
 	if blocksize >= led(head) {
 		b.Endpos = blocksize * 2
@@ -24784,21 +25709,21 @@ func BlockDbOpen(path string, dbsize, blocksize int64, head []byte) *BlockDb {
 	b.Curid = 0
 	b.AttrBits = 1
 	b.BlockDbCntBits = 16
-	_, pse := os.Stat(path)
+	_, pse := os.Stat(dbfilepath)
 	var dfe error
-	b.df, dfe = os.OpenFile(path, os.O_CREATE|os.O_RDWR, 0666)
+	b.df, dfe = os.OpenFile(dbfilepath, os.O_CREATE|os.O_RDWR, 0666)
 	if dfe != nil {
 		dpr(dfe)
 		return nil
 	}
-	if runtime.GOOS == "windows" && si(path, "\\\\.\\") == -1 || runtime.GOOS != "windows" && si(path, "/dev/") == -1 {
+	if runtime.GOOS == "windows" && si(dbfilepath, "\\\\.\\") == -1 || runtime.GOOS != "windows" && si(dbfilepath, "/dev/") == -1 {
 		ed, ede := b.df.Seek(0, os.SEEK_END)
 		if ede != nil {
 			wpr("block open error", ede)
 			return nil
 		}
-		if ed < dbsize {
-			b.df.Truncate(dbsize)
+		if ed < dbmaxsize {
+			b.df.Truncate(dbmaxsize)
 			b.df.Sync()
 		}
 	}
@@ -24849,7 +25774,7 @@ func (b *BlockDb) WriteHead(hb []byte) error {
 	}
 	copy(hb, BlockDbHeadMark)
 	b.Headinnerend = 10
-	zsn[int64](hb, 10*8, 18*8, b.Dbsize)
+	zsn[int64](hb, 10*8, 18*8, b.dbmaxsize)
 	b.Headinnerend += 8
 	zsn[int64](hb, 18*8, 26*8, b.Blocksize)
 	b.Headinnerend += 8
@@ -24906,7 +25831,7 @@ func (b *BlockDb) ReadHead(hb []byte) error {
 			wfirst = true
 		}
 		b.Headinnerend = 10
-		b.Dbsize = zgn[int64](hb, 10*8, 18*8)
+		b.dbmaxsize = zgn[int64](hb, 10*8, 18*8)
 		b.Headinnerend += 8
 		b.Blocksize = zgn[int64](hb, 18*8, 26*8)
 		b.Headinnerend += 8
@@ -24939,18 +25864,18 @@ func (b *BlockDb) NewBlockDbAddr(size int64) (addr int64, er error) {
 		size += b.Blocksize - size%b.Blocksize
 		ppr("new space mod blocksize none zero error.")
 	}
-	if b.Endpos+size <= b.Dbsize {
+	if b.Endpos+size <= b.dbmaxsize {
 		addr = b.Endpos
 		b.Endpos += size
 		return addr, nil
 	} else {
 		if runtime.GOOS == "windows" && si(b.path, "\\\\.\\") == -1 || runtime.GOOS != "windows" && si(b.path, "/dev/") == -1 {
-			olddbsize := b.Dbsize
+			olddbsize := b.dbmaxsize
 			er := b.df.Truncate(olddbsize + size)
 			if er != nil {
 				return 0, er
 			}
-			b.Dbsize += size
+			b.dbmaxsize += size
 			er = b.df.Sync()
 			if er != nil {
 				return 0, er
@@ -27716,6 +28641,15 @@ func fimv(src, target string) (er error) {
 	}
 }
 
+func ssi(ss []string, s string) (i int) {
+	for _, v := range ss {
+		if v == s {
+			return i
+		}
+	}
+	return -1
+}
+
 func disearch(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin, smax int64, rt *time.Time, nowcnt, cntfound *int, pathregexre, path_exclude_re, namere, contentregexre *regexp.Regexp, ffs *[]string, fssize *[]int64, fsmodtime *[]int64, bfindfile, bfindfolder bool, curdeep, maxdeep int64, bprint_found_path bool) {
 	curdeep += 1
 	srcsubs, subse := os.ReadDir(curssrcdir)
@@ -28297,7 +29231,7 @@ func z8le[T Integer](buf []byte) (out T) {
 	return T(binary.LittleEndian.Uint64(buf))
 }
 
-func zjoin(as ...any) (bs []byte) {
+func zcombi(as ...any) (bs []byte) {
 	for _, a := range as {
 		switch v := a.(type) {
 		case int:
@@ -28334,11 +29268,27 @@ func zjoin(as ...any) (bs []byte) {
 			bs = append(bs, v...)
 		case string:
 			bs = append(bs, z(v)...)
+		case [][]byte:
+			bs = append(bs, bytes.Join(v, []byte{})...)
 		default:
 			E("unsupport type", tn(a))
 		}
 	}
 	return bs
+}
+
+func zjoin(va [][]byte, sep any) (out []byte) {
+	switch se := sep.(type) {
+	case byte:
+		return bytes.Join(va, []byte{se})
+	case rune:
+		return bytes.Join(va, z(string([]rune{se})))
+	case []byte:
+		return bytes.Join(va, se)
+	default:
+		E("bytes join seporate type error", tn(se), se)
+	}
+	return out
 }
 
 // type to id
@@ -29873,7 +30823,7 @@ func snumq(a string) (b bool) {
 	return true
 }
 
-// decoce hex text or file
+// decode hex text or file
 func dehextf(hexa string) (out []byte) {
 	hexstr := hexa
 	if fie(hexstr) {
@@ -29909,4 +30859,501 @@ func dehextf(hexa string) (out []byte) {
 		}
 		return zv
 	}
+}
+
+// Sort 入口函数
+func Sort[T any](a []T, cmpf func(a, b T) int, shiftf func(i, j int)) {
+	n := len(a)
+	if n <= 1 {
+		return
+	}
+	// 最大递归深度：log2(n) * 2
+	maxDepth := bits.Len(uint(n)) * 2
+	introSort(a, 0, n, maxDepth, cmpf, shiftf)
+}
+
+// introSort 主逻辑：快排+堆排序兜底
+func introSort[T any](a []T, lo, hi, depth int, cmpf func(a, b T) int, shiftf func(i, j int)) {
+	for {
+		size := hi - lo
+		// 小数组直接插入排序
+		if size <= 12 {
+			insertionSort(a, lo, hi, cmpf, shiftf)
+			return
+		}
+		// 递归过深切换堆排序
+		if depth == 0 {
+			heapSort(a, lo, hi, cmpf, shiftf)
+			return
+		}
+		depth--
+
+		// 三数取中选基准，优化有序数组性能
+		mid := lo + (size >> 1)
+		median3(a, lo, mid, hi-1, cmpf, shiftf)
+		pivot := partition(a, lo, hi-1, cmpf, shiftf)
+
+		// 尾递归优化：短段递归、长段循环，减少栈开销
+		introSort(a, pivot+1, hi, depth, cmpf, shiftf)
+		hi = pivot
+	}
+}
+
+// 插入排序：短数组极快
+func insertionSort[T any](a []T, lo, hi int, cmpf func(a, b T) int, shiftf func(i, j int)) {
+	for i := lo + 1; i < hi; i++ {
+		for j := i; j > lo && cmpf(a[j], a[j-1]) < 0; j-- {
+			a[j], a[j-1] = a[j-1], a[j]
+			if shiftf != nil {
+				shiftf(j, j-1)
+			}
+		}
+	}
+}
+
+// 堆排序：最坏O(n log n)兜底
+func heapSort[T any](a []T, lo, hi int, cmpf func(a, b T) int, shiftf func(i, j int)) {
+	n := hi - lo
+	// 建堆
+	for i := n/2 - 1; i >= 0; i-- {
+		siftDown(a, i, n, lo, cmpf, shiftf)
+	}
+	// 出堆
+	for i := n - 1; i > 0; i-- {
+		a[lo], a[lo+i] = a[lo+i], a[lo]
+		siftDown(a, 0, i, lo, cmpf, shiftf)
+	}
+}
+
+func siftDown[T any](a []T, root, n, lo int, cmpf func(a, b T) int, shiftf func(i, j int)) {
+	for {
+		left := root*2 + 1
+		if left >= n {
+			break
+		}
+		child := left
+		if right := left + 1; right < n && cmpf(a[lo+left], a[lo+right]) < 0 {
+			child = right
+		}
+		if cmpf(a[lo+root], a[lo+child]) >= 0 {
+			break
+		}
+		a[lo+root], a[lo+child] = a[lo+child], a[lo+root]
+		if shiftf != nil {
+			shiftf(lo+root, lo+child)
+		}
+		root = child
+	}
+}
+
+// 三数取中优化基准
+func median3[T any](a []T, l, m, r int, cmpf func(a, b T) int, shiftf func(i, j int)) {
+	if cmpf(a[m], a[l]) < 0 {
+		a[l], a[m] = a[m], a[l]
+		if shiftf != nil {
+			shiftf(l, m)
+		}
+	}
+	if cmpf(a[r], a[m]) < 0 {
+		a[m], a[r] = a[r], a[m]
+		if shiftf != nil {
+			shiftf(m, r)
+		}
+	}
+	if cmpf(a[m], a[l]) < 0 {
+		a[l], a[m] = a[m], a[l]
+		if shiftf != nil {
+			shiftf(l, m)
+		}
+	}
+	// 基准放到r-1位置，分区时直接取用
+	a[m], a[r-1] = a[r-1], a[m]
+}
+
+// Lomuto 分区
+func partition[T any](a []T, l, r int, cmpf func(a, b T) int, shiftf func(i, j int)) int {
+	pivot := a[r-1]
+	i := l
+	for j := l; j < r-1; j++ {
+		if cmpf(a[j], pivot) < 0 {
+			a[i], a[j] = a[j], a[i]
+			if shiftf != nil {
+				shiftf(i, j)
+			}
+			i++
+		}
+	}
+	a[i], a[r-1] = a[r-1], a[i]
+	return i
+}
+
+/*
+//slice value serial; 可以+;
+
+//unique value set; 可以+-
+
+//1层 hash addr, 2层 名字地址列表 3层 名字数据
+
+type NumKey[T Number] struct {
+
+}
+func OpenNumKey[T Number](path string) (nk *NumKey) {
+	nk=&NumKey{}
+
+	return nk
+}
+func (nk *NumKey[T])Add(num T) {
+
+}
+func (nk *NumKey[T])Del(num T) (ok bool) {
+
+}
+func (nk *NumKey[T])Exist(num T) (ok bool) {
+
+}
+func (nk *NumKey[T])Save() (ok bool) {
+
+}
+
+
+
+
+//(1bit log add or del)(other bitds number)
+type LogKey[T any] struct {
+	vals []T
+	beglen int
+}
+
+func OpenLogNumKey[T any](lognumkeypath string) (lk *LogKey) {
+	lk=&LogKey[T]{}
+	f:=openf(lognumkeypath)
+	if f!=nil {
+		pos:=0
+		for {
+			var gobdatalen [4]byte
+			n1,rde1:=f.Read(gobdatalen)
+			if rde1==nil {
+				gl:=zu4(gobdatalen)
+				buf:=make([]byte, gl)
+				n2,rde2=f.Read(buf)
+				if rde2==nil {
+					pos+=n1+n2
+					var rl []T
+					gob.NewDecoder(bytes.NewReader(buf)).Decode(&rl)
+					lk.vals=append(lk.vals, rl...)
+				}else{
+					f.Truncate(pos)
+					break
+				}
+			}else{
+				f.Truncate(pos)
+				break
+			}
+		}
+	}
+	return lk
+}
+
+func (lk *LogKey[T]) Add(key T) {
+	lk.vals=append(lk.vals, key)
+}
+
+func (lk *LogKey[T]) Del(key T) {
+
+}
+
+func (lk *LogKey[T]) Exist(key T) {
+
+}
+
+func (lk *LogKey[T]) Sort() (out []T) {
+
+}
+
+func (lk *LogKey[T]) Save() (er error) {
+
+}
+
+func (lk *LogKey[T]) Rewrite() (er error) {
+
+}
+
+
+type LogKeyValue struct {
+
+}
+
+func (lkv *LogKeyValue)Add(key )
+
+
+
+
+
+
+
+
+*/
+
+func HtmlToText(in_text_u8 []byte) (text []byte) {
+	out_text_u8 := make([]byte, 0, 4096)
+	for i := 0; i < len(in_text_u8); i++ {
+		switch in_text_u8[i] {
+		case '<':
+			i++
+			tagname := make([]byte, 0, 12)
+			var bendtag bool
+			var bsingletag bool
+			var srcval string
+			if bytes.HasPrefix(in_text_u8[i:], []byte("!--")) {
+				i = i + bytes.Index(in_text_u8[i:], []byte("-->")) + 2
+			} else {
+				for i < len(in_text_u8) && (in_text_u8[i] == ' ' || in_text_u8[i] == '\r' || in_text_u8[i] == '\n' || in_text_u8[i] == '\t') {
+					i++
+				}
+				if i < len(in_text_u8) && bytes.HasPrefix(in_text_u8[i:], []byte("/")) {
+					bendtag = true
+					i += 1
+				}
+				for i < len(in_text_u8) && !ruisa(rune(in_text_u8[i])) {
+					i++
+				}
+				for i < len(in_text_u8) && (ruisa(rune(in_text_u8[i])) || unicode.IsDigit(rune(in_text_u8[i]))) {
+					tagname = append(tagname, byte(unicode.ToLower(rune(in_text_u8[i]))))
+					i++
+				}
+
+				var attrname, attrval []byte
+				preIsAttrNme := false
+				for i < len(in_text_u8) {
+					if preIsAttrNme == false && ruisa(rune(in_text_u8[i])) {
+						attrname = attrname[:0]
+						for i < len(in_text_u8) && (ruisa(rune(in_text_u8[i])) || unicode.IsDigit(rune(in_text_u8[i]))) {
+							attrname = append(attrname, in_text_u8[i])
+							i++
+						}
+						preIsAttrNme = true
+					} else if in_text_u8[i] == ' ' || in_text_u8[i] == '\r' || in_text_u8[i] == '\n' || in_text_u8[i] == '\t' {
+						i += 1
+						continue
+					} else if in_text_u8[i] == '=' {
+						i++
+					} else if preIsAttrNme == true && ruisa(rune(in_text_u8[i])) || unicode.IsDigit(rune(in_text_u8[i])) {
+						attrval = attrval[:0]
+						for i < len(in_text_u8) && !(in_text_u8[i] == ' ' || in_text_u8[i] == '>') {
+							attrval = append(attrval, in_text_u8[i])
+							i++
+						}
+						if i < len(in_text_u8) && (in_text_u8[i] == ' ' || in_text_u8[i] == '>') {
+							i++
+						}
+						if string(attrname) == "src" {
+							srcval = string(attrval)
+						}
+						preIsAttrNme = false
+					} else if in_text_u8[i] == '\'' {
+						attrval = attrval[:0]
+						i++
+						for i < len(in_text_u8) && !(in_text_u8[i] == '\'' || in_text_u8[i] == '>') {
+							attrval = append(attrval, in_text_u8[i])
+							i++
+						}
+						if i < len(in_text_u8) && (in_text_u8[i] == '\'' || in_text_u8[i] == '>') {
+							i++
+						}
+						if string(attrname) == "src" {
+							srcval = string(attrval)
+						}
+						preIsAttrNme = false
+					} else if in_text_u8[i] == '"' {
+						attrval = attrval[:0]
+						i++
+						for i < len(in_text_u8) && !(in_text_u8[i] == '"' || in_text_u8[i] == '>') {
+							attrval = append(attrval, in_text_u8[i])
+							i++
+						}
+						if i < len(in_text_u8) && (in_text_u8[i] == '"' || in_text_u8[i] == '>') {
+							i++
+						}
+						if string(attrname) == "src" {
+							srcval = string(attrval)
+						}
+						preIsAttrNme = false
+					} else if in_text_u8[i] == '/' {
+						i++
+						bsingletag = true
+					} else if in_text_u8[i] != '>' {
+						i++
+						preIsAttrNme = false
+					} else {
+						break
+					}
+				}
+				out_text_u8 = append(out_text_u8, []byte(srcval)...)
+				if false {
+					panic(srcval)
+				}
+			}
+			if bsingletag {
+				bendtag = true
+			}
+			if bendtag == false && (string(tagname) == "style" || string(tagname) == "script") {
+				for i < len(in_text_u8) {
+					if i+8 < len(in_text_u8) && zcmpi(in_text_u8[i:i+8], []byte("</style>")) || i+9 < len(in_text_u8) && zcmpi(in_text_u8[i:i+9], []byte("</script>")) { // || i+11 < len(in_text_u8) && zcmpi(in_text_u8[i:i+11], []byte("</textarea>")) {
+						i = i + bytes.Index(in_text_u8[i:], []byte{'>'})
+						break
+					} else {
+						i++
+					}
+				}
+			}
+			if bendtag == true {
+				if string(tagname) == "td" {
+					out_text_u8 = append(out_text_u8, '\t')
+				}
+				if string(tagname) == "tr" || string(tagname) == "p" || string(tagname) == "div" {
+					out_text_u8 = append(out_text_u8, '\n')
+				}
+				if string(tagname) == "span" {
+					out_text_u8 = append(out_text_u8, ' ')
+				}
+			}
+			continue
+		case '>':
+			continue
+		case '&':
+			htmlsymval := make([]byte, 0)
+			if i+1 < len(in_text_u8) && in_text_u8[i+1] == '#' {
+				if i+2 < len(in_text_u8) && unicode.ToLower(rune(in_text_u8[i+2])) == 'x' {
+					htmlsymval = make([]byte, 0)
+					htmlsymval = append(htmlsymval, []byte("&#x")...)
+					i += 3
+					for i < len(in_text_u8) {
+						if unicode.ToLower(rune(in_text_u8[i])) >= 'a' && unicode.ToLower(rune(in_text_u8[i])) <= 'f' || unicode.ToLower(rune(in_text_u8[i])) >= '0' && unicode.ToLower(rune(in_text_u8[i])) <= '9' {
+							htmlsymval = append(htmlsymval, byte(unicode.ToLower(rune(in_text_u8[i]))))
+							i++
+						} else {
+							if in_text_u8[i] == ';' {
+								htmlsymval = append(htmlsymval, byte(unicode.ToLower(rune(in_text_u8[i]))))
+								i++
+							}
+							break
+						}
+						if len(htmlsymval) > MAXHTMLNAMETAG {
+							break
+						}
+					}
+
+					spechval, bspechval := specialcharmap.Load(string(htmlsymval))
+					if bspechval {
+						out_text_u8 = append(out_text_u8, []byte(spechval.(string))...)
+					} else {
+						indnumsym := bytes.Index(htmlsymval, []byte{byte('#')})
+						indsemicolon := bytes.Index(htmlsymval, []byte{byte(';')})
+						if indnumsym != -1 && indsemicolon != -1 && indnumsym < indsemicolon {
+							hexnum := htmlsymval[indnumsym+2 : indsemicolon]
+							ucode, _ := strconv.ParseInt(string(hexnum), 16, 32)
+							ucode2 := rune(ucode)
+							out_text_u8 = append(out_text_u8, []byte(string(ucode2))...)
+						} else {
+							out_text_u8 = append(out_text_u8, []byte(htmlsymval)...)
+						}
+					}
+				} else {
+					htmlsymval = make([]byte, 0, 8)
+					htmlsymval = append(htmlsymval, []byte("&#")...)
+					i += 2
+					for i < len(in_text_u8) {
+						if unicode.ToLower(rune(in_text_u8[i])) >= '0' && unicode.ToLower(rune(in_text_u8[i])) <= '9' {
+							htmlsymval = append(htmlsymval, byte(unicode.ToLower(rune(in_text_u8[i]))))
+							i++
+						} else {
+							if in_text_u8[i] == ';' {
+								htmlsymval = append(htmlsymval, byte(unicode.ToLower(rune(in_text_u8[i]))))
+								i++
+							}
+							break
+						}
+						if len(htmlsymval) > MAXHTMLNAMETAG {
+							break
+						}
+					}
+
+					spechrval, bspechrval := specialcharmap.Load(string(htmlsymval))
+					if bspechrval {
+						out_text_u8 = append(out_text_u8, spechrval.(string)...)
+					} else {
+						if bytes.Index(htmlsymval, []byte{byte('#')}) != -1 && bytes.Index(htmlsymval, []byte{byte(';')}) != -1 {
+							codenum := htmlsymval[bytes.Index(htmlsymval, []byte{byte('#')})+1 : bytes.Index(htmlsymval, []byte{byte(';')})]
+							ucode, _ := strconv.ParseInt(string(codenum), 10, 32)
+							ucode2 := rune(ucode)
+							out_text_u8 = append(out_text_u8, []byte(string(ucode2))...)
+						}
+					}
+				}
+			} else {
+				htmlsymval = make([]byte, 0)
+				htmlsymval = append(htmlsymval, '&')
+				i++
+				for i < len(in_text_u8) {
+					if in_text_u8[i] >= 0x61 && in_text_u8[i] <= 0x7a || in_text_u8[i] >= 0x41 && in_text_u8[i] <= 0x5a || in_text_u8[i] >= 0x30 && in_text_u8[i] <= 0x39 {
+						htmlsymval = append(htmlsymval, byte(unicode.ToLower(rune(in_text_u8[i]))))
+						i++
+						if len(htmlsymval) > MAXHTMLNAMETAG {
+							break
+						}
+					} else {
+						if in_text_u8[i] == ';' {
+							htmlsymval = append(htmlsymval, byte(unicode.ToLower(rune(in_text_u8[i]))))
+							i++
+						}
+						break
+					}
+				}
+				spechrval, bspechrval := specialcharmap.Load(string(htmlsymval))
+				if bspechrval {
+					out_text_u8 = append(out_text_u8, []byte(spechrval.(string))...)
+				} else {
+					out_text_u8 = append(out_text_u8, htmlsymval...)
+				}
+			}
+			i-- //避免for ++ 越过
+			break
+		default:
+			out_text_u8 = append(out_text_u8, in_text_u8[i])
+		}
+	}
+	return out_text_u8
+}
+
+func HtmlLinks(pagehtml []byte, pageurl string) map[string]bool {
+	atagre := regexp.MustCompile("(?ism)<a\\s+[^>]*href=([^> \\t]+)[^>]*>.*?</a>")
+	maes := atagre.FindAllSubmatchIndex(pagehtml, -1)
+	urlset := make(map[string]bool, 0)
+	for i := len(maes) - 1; i >= 0; i -= 1 {
+		urlstr := string(pagehtml[maes[i][2]:maes[i][3]])
+		if urlstr[0] == '\'' {
+			urlstr = urlstr[1:]
+			if strings.Index(urlstr, "'") != -1 {
+				urlstr = urlstr[0:strings.Index(urlstr, "'")]
+			} else if strings.Index(urlstr, " ") != -1 {
+				urlstr = urlstr[0:strings.Index(urlstr, " ")]
+			} else if strings.Index(urlstr, ">") != -1 {
+				urlstr = urlstr[0:strings.Index(urlstr, ">")]
+			}
+		} else if urlstr[0] == '"' {
+			urlstr = urlstr[1:]
+			if strings.Index(urlstr, "\"") != -1 {
+				urlstr = urlstr[0:strings.Index(urlstr, "\"")]
+			} else if strings.Index(urlstr, " ") != -1 {
+				urlstr = urlstr[0:strings.Index(urlstr, " ")]
+			} else if strings.Index(urlstr, ">") != -1 {
+				urlstr = urlstr[0:strings.Index(urlstr, ">")]
+			}
+		}
+		fullurl := UrlAbs(urlstr, pageurl)
+		if spre(fullurl, "http://") || spre(fullurl, "https://") {
+			urlset[string(fullurl)] = true
+		}
+	}
+	return urlset
 }
