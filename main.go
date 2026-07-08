@@ -2196,7 +2196,7 @@ other:
 [FileSplitBySize|fsbs [size=number byte] file_path_to_split]
 [FileMergeEnterJoin|fmej [output=outfile] to_join_file1...]
 [FileMergeDirectJoin|fmdj [output=outfile] to_join_file1...]
-[FilePathReplaceContent|fprc file_content_replace_file_path 查找正则表达式_多行前缀(?ism) 替换正则表达式#num]
+[FileContentReplaceByRegex|fcrbr file_content_replace_file_path 查找正则表达式_多行前缀(?ism) 替换正则表达式#num]
 [FilePathShowContent|fpsc file_path显示文件1MB内容路径 show_position文件数据位置]
 [FilePathWriteTextContent|fpwtc file_path写文件1MB内容路径 position文件数据位置 text内容或者文件路径]
 [FilePathWriteHexContent|fpwhc file_path写文件1MB内容路径 position文件数据位置 hextext内容或者文件路径]
@@ -7222,6 +7222,7 @@ wlb软件交流QQ群:626303483
 			} else {
 				fmt.Println("open ", output, "fail", fwe)
 			}
+			return
 		} else if arg == "FileMergeDirectJoin" || arg == "fmdj" { //merge file by direct join; 合并文件;
 			output := "FileMergeDirectJoin" + ds(time.Now().Unix()) + ".data"
 			for i := 2; i < len(os.Args); i += 1 {
@@ -7268,7 +7269,8 @@ wlb软件交流QQ群:626303483
 			} else {
 				fmt.Println("open ", output, "fail", fwe)
 			}
-		} else if arg == "FilePathReplaceContent" || arg == "fprc" { //file content replace by regex
+			return
+		} else if arg == "FileContentReplaceByRegex" || arg == "fcrbr" { //file content replace by regex
 			filepath := os.Args[i+1]
 			findre := os.Args[i+2]
 			var repwith string
