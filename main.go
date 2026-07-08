@@ -2236,8 +2236,8 @@ other:
 [pcmdecfilt1freq  pcmdata_pcmfile SampleRate=采样率 filtfreq=滤除频率 Q=品质因数 save=wavepath]
 [pcmhexfiltfreqrange  pcmdata_pcmfile SampleRate=采样率 freqlow=带宽下限频率 freqhi=带宽上限频率 Q=品质因数 save=wavepath]
 [pcmdecfiltfreqrange pcmdata_pcmfile SampleRate=采样率 freqlow=带宽下限频率 freqhi=带宽上限频率 Q=品质因数 save=wavepath]
-[http  port=80 path=file_or_content (addresss /uplod for upload)]
-[https  port=443 path=file_or_content (addresss /uplod for upload)]
+[http  port=80 path=file_or_content (addresss /uplod for upload) (/linereceive for receive line to text file.)]
+[https  port=443 path=file_or_content (addresss /uplod for upload) (/linereceive for receive line to text file.)]
 [sha1filecmp sha1file1(lien_format:file[tab]sha1) sha1file2]
 [dircmp dir1 dir2]
 [DirSumSha256 dir]
@@ -5851,6 +5851,18 @@ wlb软件交流QQ群:626303483
 				})
 			}
 		}
+		lif, _ := os.OpenFile("HttpsLineSaved.txt", os.O_CREATE|os.O_WRONLY, 0666)
+		http.HandleFunc("/linesave", func(w http.ResponseWriter, r *http.Request) {
+			line := RequestGetParam(r, "line")
+			if len(line) > 0 {
+				line = strings.Replace(line, "\n", "\\n", -1)
+				lif.Write([]byte(line))
+				lif.Write([]byte("\n"))
+				w.Write([]byte("OK"))
+			} else {
+				w.Write([]byte("Not found name line at request"))
+			}
+		})
 		HandleUpload()
 
 		s := &http.Server{
@@ -5920,6 +5932,18 @@ wlb软件交流QQ群:626303483
 				})
 			}
 		}
+		lif, _ := os.OpenFile("HttpLineSaved.txt", os.O_CREATE|os.O_WRONLY, 0666)
+		http.HandleFunc("/linesave", func(w http.ResponseWriter, r *http.Request) {
+			line := RequestGetParam(r, "line")
+			if len(line) > 0 {
+				line = strings.Replace(line, "\n", "\\n", -1)
+				lif.Write([]byte(line))
+				lif.Write([]byte("\n"))
+				w.Write([]byte("OK"))
+			} else {
+				w.Write(z("Not found name line at request"))
+			}
+		})
 		HandleUpload()
 		s := &http.Server{
 			Addr: ":" + port,
