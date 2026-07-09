@@ -2254,6 +2254,7 @@ other:
 [FileLinesRegexFilterSort|flrfs filepath regex]
 [FileLinesRegexRemove|flrrm filepath regex]
 [FileLinesRegexRemoveSort|flrrms filepath regex]
+[FileLinesRegexReplaceWithExpr|flrrwe regex replaceRegexExpress filepath...]
 [FileLinesCompare|flc filepath1 filepath2]
 [FileLinesUnique|flu filepath]
 [FileLinesStatItemCount|flsic filepath]
@@ -3869,6 +3870,11 @@ wlb软件交流QQ群:626303483
 		return
 	case "FileLinesRegexRemoveSort", "flrrms":
 		StringsSave(FileLinesRegexRemoveSort(os.Args[2], os.Args[3]), firpdot(os.Args[2], "-flrrms."))
+		return
+	case "FileLinesRegexReplaceWithExpr", "flrrwe":
+		for i:=4;i<len(os.Args);i+=1 {
+			StringsSave(FileLinesRegexReplace(os.Args[2], os.Args[3], os.Args[i]), os.Args[i]+".flrrwe")
+		}
 		return
 	case "FileTableSortColumn", "ftsc":
 		StringTableSave(FileTableSortColumn(os.Args[2], os.Args[3], sI(os.Args[4])), "\t", firpdot(os.Args[2], "-ftsc."))

@@ -27322,6 +27322,26 @@ func StringsRegexRemove(lis []string, regex string) (afterremovedlines []string)
 	return afterremovedlines
 }
 
+
+func FileLinesRegexReplace(regex, regexRepExp, filepath string) (rlines []string) {
+	ctt := fir(filepath)
+	return StringLinesRegexReplace(regex, regexRepExp, s(ctt))
+}
+func StringLinesRegexReplace(regex, regexRepExp, lines string) (rlines []string) {
+	lis := ssp(lines, "\n")
+	return StringsLinesRegexRemove(regex, regexRepExp, lis)
+}
+func StringsLinesRegexRemove(regex, regexRepExp string, lis []string) (rlines []string) {
+	for _, li:=range lis {
+		li=srex(li,regex,regexRepExp,-1)
+		if len(li)>0 {
+			rlines=append(rlines, li)
+		}
+	}
+	return rlines
+}
+
+
 func FileLinesRegexRemoveSort(filepath, regex string) (afterremovedlines []string) {
 	ctt := fir(filepath)
 	return StringLinesRegexRemoveSor(s(ctt), regex)
