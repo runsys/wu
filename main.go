@@ -6975,7 +6975,7 @@ wlb软件交流QQ群:626303483
 					cpsrc = workdir()
 				}
 				cptar := wu.StdPath(os.Args[i+2])
-				i += 2
+				i += 3
 				var pathregex, contentregex string
 				for j := i; j < len(os.Args); j += 1 {
 					arg := os.Args[j]
@@ -7058,7 +7058,7 @@ wlb软件交流QQ群:626303483
 					mvsrc = workdir()
 				}
 				mvtar = wu.StdPath(os.Args[i+2])
-				i += 2
+				i += 3
 				var pathregex, contentregex string
 				for j := i; j < len(os.Args); j += 1 {
 					arg := os.Args[j]
