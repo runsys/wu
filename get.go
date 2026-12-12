@@ -183,9 +183,9 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 	gopath += "/src/"
 	lnsm := make(map[string]bool)
 	for _, ln := range lns {
-		ln = sr(ln, "\\", "/")
+		ln = sra(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
-		lnstr = sr(lnstr, "\\", "/")
+		lnstr = sra(lnstr, "\\", "/")
 		if spre(lnstr, "https://") {
 			lnstr = lnstr[si(lnstr, "//")+2:]
 		}
@@ -203,7 +203,7 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 					if len(ctt) < 512 {
 						dpr("ctt:", s(ctt))
 					}
-					lis := rx("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
+					lis := rsr("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
 					dpr("regex match", len(lis), "lis", lis)
 					fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\n"))
 					for _, li := range lis {
@@ -486,9 +486,9 @@ func pgkdown(lns []string) {
 	gopath, _ := os.LookupEnv("GOPATH")
 	gopath += "/src/"
 	for _, ln := range lns {
-		ln = sr(ln, "\\", "/")
+		ln = sra(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
-		lnstr = sr(lnstr, "\\", "/")
+		lnstr = sra(lnstr, "\\", "/")
 		if spre(lnstr, "https://") {
 			lnstr = lnstr[si(lnstr, "//")+2:]
 		}
@@ -503,7 +503,7 @@ func pgkdown(lns []string) {
 				if spre(lnstr, "github.com") == false {
 					ctt := urlctt("https://pkg.go.dev/" + lnstr)
 					dpr("query url", "https://pkg.go.dev/"+lnstr, "ctt", len(ctt))
-					lis := rx("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
+					lis := rsr("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
 					dpr("regex match", len(lis))
 					fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\n"))
 					for _, li := range lis {
@@ -629,7 +629,7 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 	gopath += "/src/"
 	lnsm := make(map[string]bool)
 	for _, ln := range lns {
-		ln = sr(ln, "\\", "/")
+		ln = sra(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
 		if spre(lnstr, "https://") {
 			lnstr = lnstr[si(lnstr, "//")+2:]
@@ -646,7 +646,7 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 				if spre(lnstr, "github.com") == false {
 					ctt := urlctt("https://pkg.go.dev/" + lnstr)
 					dpr("query url", "https://pkg.go.dev/"+lnstr, "ctt", len(ctt))
-					lis := rx("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
+					lis := rsr("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
 					dpr("regex match", len(lis))
 					fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\n"))
 					for _, li := range lis {
@@ -966,7 +966,7 @@ func pgklsv(lns []string, reservpkg, forcereget bool, findversion s) {
 	gopath, _ := os.LookupEnv("GOPATH")
 	gopath += "/src/"
 	for _, ln := range lns {
-		ln = sr(ln, "\\", "/")
+		ln = sra(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
 		if spre(lnstr, "https://") {
 			lnstr = lnstr[si(lnstr, "//")+2:]
@@ -1089,7 +1089,7 @@ func githubpkgunzip(pkgs []s) {
 	gopath, _ := os.LookupEnv("GOPATH")
 	gopath += "/src/"
 	for _, ln := range pkgs {
-		ln = sr(ln, "\\", "/")
+		ln = sra(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
 		if spre(lnstr, "https://") {
 			lnstr = lnstr[si(lnstr, "//")+2:]
@@ -1186,7 +1186,7 @@ func pgkdownloadvendor(lns []string, reservpkg, forcereget bool, version string)
 	goroot, _ := os.LookupEnv("GOROOT")
 	gopath += "/src/"
 	for _, ln := range lns {
-		ln = sr(ln, "\\", "/")
+		ln = sra(ln, "\\", "/")
 		lnstr := strings.Trim(ln, " \r\n\t/\\")
 		if spre(lnstr, "https://") {
 			lnstr = lnstr[si(lnstr, "//")+2:]

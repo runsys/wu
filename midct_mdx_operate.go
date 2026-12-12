@@ -590,3 +590,116 @@ func mdx_source_from_tncnn() {
 	}
 
 }
+
+
+
+func MdxSourceItemAllPositionCollect(datapath string) {
+	fmt.Println("datapath", datapath)
+
+	var inf *os.File
+	var srce error
+	inf, srce = os.OpenFile(datapath, os.O_RDONLY, 0666)
+	if srce != nil {
+		panic(srce)
+	}
+	buf := make([]byte, 128*1024*1024)
+	bufbeg := int64(0)
+	ed, ede := inf.Seek(0, os.SEEK_END)
+	if ede != nil {
+		panic(ede)
+	}
+	inf.Seek(0, os.SEEK_SET)
+	item_pos := make(map[string][]int64)
+	itemls := []string{}
+	cttbeg := int64(0)
+	//re1:=regexp.MustCompile("(?ism)(\\s*\\n\\s*)+")
+	//re2:=regexp.MustCompile("(?ism)[ \t]{2,}")
+	cnt := 0
+	for i := int64(0); i < ed; {
+		rded := int64(128 * 1024 * 1024)
+		if ed-i < rded-bufbeg {
+			rded = bufbeg + (ed - i)
+		}
+		rdn, rde := inf.Read(buf[bufbeg:rded])
+		if rde != nil || rdn == 0 {
+			fmt.Println("rde", rde, "rdn", rdn)
+			break
+		}
+		i += int64(rdn)
+		rdn2 := bufbeg + int64(rdn)
+		for {
+			bi := bytes.Index(buf[cttbeg:rdn2], []byte("\r\n</>\r\n"))
+			if bi != -1 {
+				//fmt.Println("bi ,cttbeg,rdn2", bi, cttbeg, rdn2)
+				ctt := bytes.Trim(buf[cttbeg:cttbeg+d(bi)], "\t\r\n")
+				titi := bytes.Index(ctt, []byte("\n"))
+				if titi == -1 {
+					copy(buf, buf[cttbeg:rdn2])
+					bufbeg = rdn2 - cttbeg
+					cttbeg = 0
+					fmt.Println("i", i, "cnt", cnt, "bi", bi, "cttbeg", cttbeg, "rdn2", rdn2, "bufbeg", bufbeg, "ed", ed)
+					//fmt.Println(string(buf[:bufbeg]))
+					break
+				} else {
+					//body := bytes.Trim(ctt[titi+1:], " \t\n\r")
+					tit := bytes.Trim(ctt[:titi], "\r\n\t")
+					if string(tit) != " " {
+						tit = bytes.Trim(ctt[:titi], " \t\r\n")
+					}
+					if string(tit) == "" {
+						tit = []byte(" ")
+					}
+					ps, _ := item_pos[s(tit)]
+					if len(ps) == 0 {
+						itemls = append(itemls, s(tit))
+					}
+					item_pos[s(tit)] = append(item_pos[s(tit)], cttbeg)
+					cnt += 1
+					if cnt%100000 == 0 {
+						fmt.Println("count", cnt)
+					}
+					cttbeg2 := int64(bytes.Index(buf[cttbeg+int64(bi)+2:], z("\n")))
+					if cttbeg2 != -1 {
+						cttbeg = cttbeg + int64(bi) + 2 + cttbeg2 + 1
+					} else {
+						copy(buf, buf[cttbeg+int64(bi)+3:rdn2])
+						bufbeg = rdn2 - int64(cttbeg+int64(bi)+3)
+						cttbeg = 0
+						fmt.Println("i", i, "cnt", cnt, "bi", bi, "cttbeg", cttbeg, "rdn2", rdn2, "bufbeg", bufbeg)
+						//fmt.Println(string(buf[:bufbeg]))
+						break
+					}
+				}
+			} else {
+				copy(buf, buf[cttbeg:rdn2])
+				bufbeg = rdn2 - cttbeg
+				cttbeg = 0
+				fmt.Println("i", i, "cttbeg", cttbeg, "bufbeg", bufbeg)
+				break
+			}
+		}
+	}
+	outf, outfe := os.OpenFile(datapath+"_itempos_collect.txt", os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0666)
+	if outfe != nil {
+		panic(outfe)
+	}
+	for _, tit := range itemls {
+		val := item_pos[tit]
+		key := tit
+		titli := z{}
+		titli = append(titli, z(key)...)
+		titli = append(titli, z("\t")...)
+		for _, pos := range val {
+			titli = append(titli, dsz(pos)...)
+			titli = append(titli, z(" ")...)
+		}
+		titli = ztr(titli, " \t\r\n")
+		outf.Write(titli)
+		outf.Write(z("\n"))
+	}
+	outf.Close()
+	fmt.Println("count", cnt)
+	inf.Close()
+	fmt.Println("总共条目数量", cnt, "收集条目数量", len(item_pos))
+	return
+}
