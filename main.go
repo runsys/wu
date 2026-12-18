@@ -2292,13 +2292,17 @@ other:
 [deflate filepath [outfilepath]]
 [enxz filepath [outfilepath]]
 [dexz filepath [outfilepath]]
-[CharsetUnique|csu text]
-[CharsetExclude|cse source_text exluce_chars]
-[CharsetMerge|csm text_or_textfile...]
+[CharsetUnique|csu text|textfile]
+[CharsetExclude|cse source_text|file exluce_chars|file]
+[CharsetMerge|csm text_or_text|file...]
 [CharsetRegexString|csrs charset]
 [CharsetIntersect|csi text1 text2...]
 [CharsetRange|csr 左边起始字符或者unicode值-左边结束字符或者unicode值]
 [CharsetToRange|cstr charset_text|file]
+[TextLineUnique|csu text|textfile]
+[TextLineExclude|cse source_text|file exluce_chars|file]
+[TextLineMerge|csm text_or_text|file...]
+[TextLineIntersect|csi text|file text|file...]
 [Help find]
 [version show_version]
 source directory's wubkignore.rules file:
@@ -2348,6 +2352,167 @@ wlb软件交流QQ群:626303483
 	var ren_find, ren_repw string
 	ff = true
 	switch os.Args[1] {
+	case "TextLineIntersect", "tli":
+		cm := make(map[string]bool)
+		var tli []string
+		if fie(os.Args[2]) {
+			tli = fili(os.Args[2])
+		} else {
+			tli = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(os.Args[2],-1)
+		}
+		for _, c := range tli {
+			cm[c] = true
+		}
+		for _, text := range os.Args[3:] {
+			var tl []string
+			if fie(text) {
+				tl = fili(text)
+			}else{
+				tl = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(text,-1)
+			}
+			cm2 := make(map[string]bool)
+			for _, c := range tl {
+				cm2[c] = true
+			}
+			for c, _ := range cm {
+				if cm2[c] == false {
+					delete(cm, c)
+				}
+			}
+		}
+		cl := []string{}
+		for c, _ := range cm {
+			cl = append(cl, c)
+		}
+		qs[string](scmp, cl)
+		if fie(os.Args[2]) {
+			outf:=newf(os.Args[2]+"intersect")
+			for _, c:=range cl {
+				outf.Write(z(c+"\n"))
+			}
+			outf.Close()
+		}else{
+			for _, c:=range cl {
+				fmt.Println(c)
+			}
+		}
+		return
+	case "TextLineMerge", "tlm":
+		cm := make(map[string]bool)
+		for _, text := range os.Args[2:] {
+			var tli []string
+			if fie(text) {
+				tli = fili(text)
+			}else{
+				tli = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(text,-1)
+			}
+			for _, c := range tli {
+				cm[c] = true
+			}
+		}
+		cl := []string{}
+		for c, _ := range cm {
+			cl = append(cl, c)
+		}
+		qs[string](scmp, cl)
+		if fie(os.Args[2]) {
+			outf:=newf(os.Args[2]+".merge")
+			for _,c:=range cl {
+				outf.Write(z(c+"\n"))
+			}
+			outf.Close()
+		}else{
+			for _, c:=range cl {
+				fmt.Println(c)
+			}
+		}
+		return
+	case "TextLineExclude", "tle":
+		var srct []string
+		if fie(os.Args[2]) {
+			srct = fili(os.Args[2])
+		} else {
+			srct = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(os.Args[2],-1)
+		}
+		var ext []string
+		if fie(os.Args[3]) {
+			ext = fili(os.Args[3])
+		} else {
+			ext = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(os.Args[3],-1)
+		}
+		cm := make(map[string]bool)
+		for _, c := range ext {
+			cm[c] = true
+		}
+		cl := []string{}
+		clm := make(map[string]bool)
+		for _, c := range srct {
+			if cm[c] == false {
+				if clm[c] == false {
+					clm[c] = true
+					cl = append(cl, c)
+				}
+			}
+		}
+		qs[string](scmp, cl)
+		if fie(os.Args[2]) {
+			outf:=newf(os.Args[2]+".exclude")
+			for _, c:=range cl {
+				outf.Write(z(c+"\n"))
+			}
+			outf.Close()
+		}else{
+			for _, c:=range cl {
+				fmt.Println(c)
+			}
+		}
+		return
+	case "TextLineUnique", "tlu":
+		cm := make(map[string]bool)
+		var tl []string
+		if fie(os.Args[2]) {
+			tl = fili(os.Args[2])
+		} else {
+			tl = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(os.Args[2],-1)
+		}
+		for _, c := range tl {
+			cm[c] = true
+		}
+		cl := []string{}
+		for c, _ := range cm {
+			cl = append(cl, c)
+		}
+		qs[string](scmp, cl)
+		if fie(os.Args[2]) {
+			outf:=newf(os.Args[2]+".unique")
+			for _, c:=range cl {
+				outf.Write(z(c+"\n"))
+			}
+			outf.Close()
+		}else{
+			for _, c:=range cl {
+				fmt.Println(c)
+			}
+		}
+		return
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	case "CharsetToRange", "cstr":
 		text := os.Args[2]
 		if fie(text) {
