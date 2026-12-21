@@ -2303,6 +2303,8 @@ other:
 [TextLineExclude|cse source_text|file exluce_chars|file]
 [TextLineMerge|csm text_or_text|file...]
 [TextLineIntersect|csi text|file text|file...]
+[ArrangeN|an arrange_number items_text|file_seporate_by_,| |\n|\t; [seporate_symbol]]
+[CombineN|cn combine_number items_text|file_seporate_by_,| |\n|\t; [seporate_symbol]]
 [Help find]
 [version show_version]
 source directory's wubkignore.rules file:
@@ -2352,13 +2354,116 @@ wlb软件交流QQ群:626303483
 	var ren_find, ren_repw string
 	ff = true
 	switch os.Args[1] {
+	case "ArrangeN", "an":
+		an := sI(os.Args[2])
+		data := os.Args[3]
+		var datas []string
+		if fie(data) {
+			datas = fili(data)
+			outf := newf(data + ".arrange")
+			defer outf.Close()
+			cur := make([]int, an)
+			for {
+				for ci, c := range cur {
+					if ci < len(cur)-1 {
+						outf.Write(z(datas[c] + "\t"))
+					} else {
+						outf.Write(z(datas[c]))
+					}
+				}
+				outf.Write(z("\n"))
+				badded := false
+				for n := len(cur) - 1; n >= 0; n -= 1 {
+					if cur[n]+1 < len(datas) {
+						cur[n] += 1
+						badded = true
+						break
+					} else {
+						if n-1 < 0 {
+							break
+						} else {
+							cur[n] = 0
+						}
+					}
+				}
+				if badded == false {
+					break
+				}
+			}
+		} else {
+			datas := regexp.MustCompile("[ \t\r\n,;]+").Split(data, -1)
+			cur := make([]int, an)
+			for {
+				va := []uint8{}
+				for ci, c := range cur {
+					if ci < len(cur)-1 {
+						va = append(va, z(datas[c]+"\t")...)
+					} else {
+						va = append(va, z(datas[c])...)
+					}
+				}
+				fmt.Println(s(va))
+				badded := false
+				for n := len(cur) - 1; n >= 0; n -= 1 {
+					if cur[n]+1 < len(datas) {
+						cur[n] += 1
+						badded = true
+						break
+					} else {
+						if n-1 < 0 {
+							break
+						} else {
+							cur[n] = 0
+						}
+					}
+				}
+				if badded == false {
+					break
+				}
+			}
+		}
+		return
+	case "CombineN", "cn":
+		cn := sI(os.Args[2])
+		data := os.Args[3]
+		var datas []string
+		if fie(data) {
+			datas = fili(data)
+			outf := newf(data + ".combine")
+			defer outf.Close()
+			cbdo[string](func(vals ...string) error {
+				for vi, val := range vals {
+					if vi < len(vals)-2 {
+						outf.Write(z(val + "\t"))
+					} else {
+						outf.Write(z(val))
+					}
+				}
+				return nil
+			}, cn, datas...)
+		} else {
+			datas := regexp.MustCompile("[ \t\r\n,;~^/\\\\\\+]+").Split(data, -1)
+			cbdo[string](func(vals ...string) error {
+				lid := []byte{}
+				for vi, val := range vals {
+					if vi < len(vals)-2 {
+						lid = append(lid, z(val+"\t")...)
+					} else {
+						lid = append(lid, z(val)...)
+					}
+				}
+				fmt.Println(s(lid))
+				return nil
+			}, cn, datas...)
+		}
+		return
 	case "TextLineIntersect", "tli":
 		cm := make(map[string]bool)
 		var tli []string
 		if fie(os.Args[2]) {
 			tli = fili(os.Args[2])
 		} else {
-			tli = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(os.Args[2],-1)
+			tli = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(os.Args[2], -1)
 		}
 		for _, c := range tli {
 			cm[c] = true
@@ -2367,8 +2472,8 @@ wlb软件交流QQ群:626303483
 			var tl []string
 			if fie(text) {
 				tl = fili(text)
-			}else{
-				tl = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(text,-1)
+			} else {
+				tl = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(text, -1)
 			}
 			cm2 := make(map[string]bool)
 			for _, c := range tl {
@@ -2386,13 +2491,13 @@ wlb软件交流QQ群:626303483
 		}
 		qs[string](scmp, cl)
 		if fie(os.Args[2]) {
-			outf:=newf(os.Args[2]+"intersect")
-			for _, c:=range cl {
-				outf.Write(z(c+"\n"))
+			outf := newf(os.Args[2] + "intersect")
+			for _, c := range cl {
+				outf.Write(z(c + "\n"))
 			}
 			outf.Close()
-		}else{
-			for _, c:=range cl {
+		} else {
+			for _, c := range cl {
 				fmt.Println(c)
 			}
 		}
@@ -2403,8 +2508,8 @@ wlb软件交流QQ群:626303483
 			var tli []string
 			if fie(text) {
 				tli = fili(text)
-			}else{
-				tli = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(text,-1)
+			} else {
+				tli = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(text, -1)
 			}
 			for _, c := range tli {
 				cm[c] = true
@@ -2416,13 +2521,13 @@ wlb软件交流QQ群:626303483
 		}
 		qs[string](scmp, cl)
 		if fie(os.Args[2]) {
-			outf:=newf(os.Args[2]+".merge")
-			for _,c:=range cl {
-				outf.Write(z(c+"\n"))
+			outf := newf(os.Args[2] + ".merge")
+			for _, c := range cl {
+				outf.Write(z(c + "\n"))
 			}
 			outf.Close()
-		}else{
-			for _, c:=range cl {
+		} else {
+			for _, c := range cl {
 				fmt.Println(c)
 			}
 		}
@@ -2432,13 +2537,13 @@ wlb软件交流QQ群:626303483
 		if fie(os.Args[2]) {
 			srct = fili(os.Args[2])
 		} else {
-			srct = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(os.Args[2],-1)
+			srct = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(os.Args[2], -1)
 		}
 		var ext []string
 		if fie(os.Args[3]) {
 			ext = fili(os.Args[3])
 		} else {
-			ext = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(os.Args[3],-1)
+			ext = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(os.Args[3], -1)
 		}
 		cm := make(map[string]bool)
 		for _, c := range ext {
@@ -2456,13 +2561,13 @@ wlb软件交流QQ群:626303483
 		}
 		qs[string](scmp, cl)
 		if fie(os.Args[2]) {
-			outf:=newf(os.Args[2]+".exclude")
-			for _, c:=range cl {
-				outf.Write(z(c+"\n"))
+			outf := newf(os.Args[2] + ".exclude")
+			for _, c := range cl {
+				outf.Write(z(c + "\n"))
 			}
 			outf.Close()
-		}else{
-			for _, c:=range cl {
+		} else {
+			for _, c := range cl {
 				fmt.Println(c)
 			}
 		}
@@ -2473,7 +2578,7 @@ wlb软件交流QQ群:626303483
 		if fie(os.Args[2]) {
 			tl = fili(os.Args[2])
 		} else {
-			tl = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(os.Args[2],-1)
+			tl = rsr("[ \r\n\t,、，\\|/\\\\；～~•]+^│]+").Split(os.Args[2], -1)
 		}
 		for _, c := range tl {
 			cm[c] = true
@@ -2484,35 +2589,18 @@ wlb软件交流QQ群:626303483
 		}
 		qs[string](scmp, cl)
 		if fie(os.Args[2]) {
-			outf:=newf(os.Args[2]+".unique")
-			for _, c:=range cl {
-				outf.Write(z(c+"\n"))
+			outf := newf(os.Args[2] + ".unique")
+			for _, c := range cl {
+				outf.Write(z(c + "\n"))
 			}
 			outf.Close()
-		}else{
-			for _, c:=range cl {
+		} else {
+			for _, c := range cl {
 				fmt.Println(c)
 			}
 		}
 		return
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
 	case "CharsetToRange", "cstr":
 		text := os.Args[2]
 		if fie(text) {
