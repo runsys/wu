@@ -8187,7 +8187,7 @@ wlb软件交流QQ群:626303483
 								rdl = I(end) - j
 							}
 							rdn, rde := ff.Read(buf[:rdl])
-							if rde == nil {
+							if rde == nil || rdn==rdl {
 								if j == 0 {
 									outf.Write(ztrl(buf[:rdn], trim))
 								} else if j+rdn == I(end) {
