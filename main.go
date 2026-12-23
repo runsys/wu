@@ -2196,6 +2196,7 @@ other:
 [FileSplitBySize|fsbs [size=number byte] file_path_to_split]
 [FileMergeEnterJoin|fmej [output=outfile] to_join_file1...]
 [FileMergeDirectJoin|fmdj [output=outfile] to_join_file1...]
+[FileMerge|fm sep=seporate_text trim=trim_chars output=outfile to_join_file...]
 [FileContentReplaceByRegex|fcrbr file_content_replace_file_path 查找正则表达式_多行前缀(?ism) 替换正则表达式#num]
 [FilePathShowContent|fpsc file_path显示文件1MB内容路径 show_position文件数据位置]
 [FilePathWriteTextContent|fpwtc file_path写文件1MB内容路径 position文件数据位置 text内容或者文件路径]
@@ -8158,6 +8159,49 @@ wlb软件交流QQ群:626303483
 						}
 					}
 					fr.Close()
+				}
+			}
+			return
+		} else if arg == "FileMerge" || arg == "fm" { // file merge by join symbol; 合并文件;
+			var sep, output, trim string
+			for _, v := range os.Args[2:] {
+				if spre(v, "sep=") {
+					sep = sdec(v[4:])
+				} else if spre(v, "output=") {
+					output = v[7:]
+				} else if spre(v, "trim=") {
+					trim = v[5:]
+				}
+			}
+			outf := newf(output)
+			defer outf.Close()
+			buf := make([]byte, 128*1024*1024)
+			for i := 2; i < len(os.Args); i += 1 {
+				if fie(os.Args[i]) {
+					ff, ffe := os.Open(os.Args[i])
+					if ffe == nil {
+						end, _ := ff.Seek(0, os.SEEK_END)
+						for j := 0; j < I(end); j += 1 {
+							rdl := 128 * 1024 * 1024
+							if I(end)-j < 128*1024*1024 {
+								rdl = I(end) - j
+							}
+							rdn, rde := ff.Read(buf[:rdl])
+							if rde == nil {
+								if j == 0 {
+									outf.Write(ztrl(buf[:rdn], trim))
+								} else if j+rdn == I(end) {
+									outf.Write(ztrr(buf[:rdn], trim))
+								} else {
+									outf.Write(buf[:rdn])
+								}
+							} else {
+								E("read error", rde)
+							}
+						}
+						ff.Close()
+						outf.Write(z(sep))
+					}
 				}
 			}
 			return

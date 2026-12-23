@@ -24031,8 +24031,8 @@ func zuntils(src []CodeChar, p int, et []string) (np int, etma string, err error
 		if err != nil {
 			return np, etma, err
 		}
-		for _, etv:=range et {
-			if bytes.HasPrefix(src[np:],z(etv)) {
+		for _, etv := range et {
+			if bytes.HasPrefix(src[np:], z(etv)) {
 				return np, etma, nil
 			}
 		}
@@ -31645,27 +31645,27 @@ func cbdo[T any](do func(vals ...T) error, n int, vals ...T) error {
 		return e("combine number or values length less than number error", n)
 	}
 	cur := make([]T, n)
-	valsi:=0
+	valsi := 0
 	for {
-		cur=cur[:0]
-		tvals:=vals[valsi:]
-		for i:=0;i<n;i+=1 {
-			cur=append(cur,tvals[0])
-			tvals=tvals[1:]
+		cur = cur[:0]
+		tvals := vals[valsi:]
+		for i := 0; i < n; i += 1 {
+			cur = append(cur, tvals[0])
+			tvals = tvals[1:]
 		}
-		er:=do(cur...)
+		er := do(cur...)
 		if er != nil {
 			return er
 		}
-		for _,t:=range tvals {
-			cur[len(cur)-1]=t
-			er:=do(cur...)
+		for _, t := range tvals {
+			cur[len(cur)-1] = t
+			er := do(cur...)
 			if er != nil {
 				return er
 			}
 		}
-		valsi+=1
-		if len(vals)-valsi<n {
+		valsi += 1
+		if len(vals)-valsi < n {
 			break
 		}
 	}
@@ -33374,6 +33374,20 @@ func hI(src any) int {
 }
 
 // hex to int8
+func huu(src any) uint8 {
+	switch v := src.(type) {
+	case string:
+		rl, rle := strconv.ParseUint(v, 16, 64)
+		if rle == nil {
+			return uu(rl)
+		}
+	default:
+		E("类型错误", tn(src), src)
+	}
+	return ^uint8(0)
+}
+
+// hex to int8
 func hu1(src any) uint8 {
 	switch v := src.(type) {
 	case string:
@@ -33631,4 +33645,69 @@ func DirGetNamesMap(dirpath string, namesmap ...map[string]bool) (out map[string
 		}
 	}
 	return namesmap[0]
+}
+
+// string decode c string
+func sdec(v string) (out string) {
+	oz := []byte{}
+	for i := 0; i < len(v); i += 1 {
+		if v[i] == '\\' {
+			switch v[i+1] {
+			case '\\':
+				oz = append(oz, '\\')
+				i += 1
+			case 'r':
+				oz = append(oz, '\r')
+				i += 1
+			case 'n':
+				oz = append(oz, '\n')
+				i += 1
+			case 't':
+				oz = append(oz, '\t')
+				i += 1
+			case '"':
+				oz = append(oz, '\'')
+				i += 1
+			case 'x':
+				oz = append(oz, huu(v[i+1:i+3]))
+				i += 3
+			case 'u':
+				oz = append(oz, sz([]rune{hd4(v[i+1 : i+5])})...)
+				i += 5
+			default:
+				E("error c string slash code")
+			}
+		} else {
+			oz = append(oz, v[i])
+		}
+	}
+	return s(oz)
+}
+
+// string encode to c string
+func senc(v string) (out string) {
+	oz := []byte{}
+	for i := 0; i < len(v); i += 1 {
+		switch v[i] {
+		case '\\':
+			oz = append(oz, z("\\\\")...)
+		case '\r':
+			oz = append(oz, z("\\r")...)
+		case '\n':
+			oz = append(oz, z("\\n")...)
+		case '\t':
+			oz = append(oz, z("\\t")...)
+		case '"':
+			oz = append(oz, z("\\\"")...)
+		default:
+			if v[i] < 32 {
+				oz = append(oz, z("\\x"+uuh(v[i]))...)
+			} else if v[i] == 127 {
+				oz = append(oz, z("\\x"+uuh(v[i]))...)
+			} else {
+				oz = append(oz, v[i])
+			}
+		}
+	}
+	return s(oz)
 }
