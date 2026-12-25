@@ -8178,16 +8178,17 @@ wlb软件交流QQ群:626303483
 			buf := make([]byte, 128*1024*1024)
 			for i := 2; i < len(os.Args); i += 1 {
 				if fie(os.Args[i]) {
-					ff, ffe := os.Open(os.Args[i])
+					ff, ffe := os.OpenFile(os.Args[i], os.O_RDONLY, 0666)
 					if ffe == nil {
 						end, _ := ff.Seek(0, os.SEEK_END)
-						for j := 0; j < I(end); j += 1 {
+						ff.Seek(0, os.SEEK_SET)
+						for j := 0; j < I(end); j += 128*1024*1024 {
 							rdl := 128 * 1024 * 1024
 							if I(end)-j < 128*1024*1024 {
 								rdl = I(end) - j
 							}
 							rdn, rde := ff.Read(buf[:rdl])
-							if rde == nil || rdn==rdl {
+							if rde == nil || rdn == rdl {
 								if j == 0 {
 									outf.Write(ztrl(buf[:rdn], trim))
 								} else if j+rdn == I(end) {
@@ -8196,7 +8197,7 @@ wlb软件交流QQ群:626303483
 									outf.Write(buf[:rdn])
 								}
 							} else {
-								E("read error", rde)
+								E("read error", rde, "rdl", rdl, "rdn", rdn, "end", end)
 							}
 						}
 						ff.Close()
