@@ -2148,6 +2148,7 @@ other:
 [SearchFileMove|sfm	seaarch_move_target_dir search_file_expression]
 [cptask|cpt source_path target_path;it can be with size time cr pr;copy with task file for maybe break]
 [cp source_path|path_regex target_path size=min,max time=min,max regex=path_regex content=regex]
+[cprange source|s=start,end target|t=start,end source_file target_file]
 [mv	source_path|source_regex target_path size=min,max time=min,max regex=path_regex content=regex]
 [mvls lpath_list_file root_path target_path]
 [rm search_file_expression]
@@ -2355,6 +2356,95 @@ wlb软件交流QQ群:626303483
 	var ren_find, ren_repw string
 	ff = true
 	switch os.Args[1] {
+	case "cprange","cpr":
+		var source_begin,source_end int64
+		var target_begin, target_end int64
+		for _, arg:=range os.Args[2:] {
+			if spre(arg,"source=") {
+				if si(arg,",")==-1 {
+					E("源文件位置参数错误")
+				}
+				lis:=rss(",",arg[len("source="):])
+				source_begin=sd(lis[0])
+				source_end=sd(lis[1])
+			}else if spre(arg,"s=") {
+				if si(arg,",")==-1 {
+					E("源文件位置参数错误")
+				}
+				lis:=rss(",",arg[len("s="):])
+				source_begin=sd(lis[0])
+				source_end=sd(lis[1])
+			}else if spre(arg,"target=") {
+				if si(arg,",")==-1 {
+					E("目标文件位置参数错误")
+				}
+				lis:=rss(",",arg[len("target="):])
+				target_begin=sd(lis[0])
+				target_end=sd(lis[1])
+			}else if spre(arg,"t=") {
+				if si(arg,",")==-1 {
+					E("目标文件位置参数错误")
+				}
+				lis:=rss(",",arg[len("t="):])
+				target_begin=sd(lis[0])
+				target_end=sd(lis[1])
+			}
+		}
+		source:=os.Args[len(os.Args)-2]
+		target:=os.Args[len(os.Args)-1]
+		srcf,srcfe:=os.OpenFile(source,os.O_RDONLY,0666)
+		if srcfe==nil {
+			srcend,_:=srcf.Seek(0,os.SEEK_END)
+			if source_end==0 {
+				source_end=srcend
+			}
+			srcf.Seek(0,os.SEEK_SET)
+			tarf, tarfe:=os.OpenFile(target, os.O_WRONLY,0666)
+			if tarfe!=nil {
+				E("target open error", tarfe)
+			}
+			tarend,_:=tarf.Seek(0,os.SEEK_END)
+			if target_end==0 {
+				target_end=tarend
+			}
+			tarf.Seek(0,os.SEEK_SET)
+			if tarend!=target_end {
+				if target_end-target_begin!=source_end-source_begin {
+					E("数据大小不匹配")
+				}
+			}
+			tarf.Seek(target_begin,os.SEEK_SET)
+			buf:=make([]byte,128*1024*1024)
+			for i:=source_begin;i<source_end;i+=128*1024*1024 {
+				newpos,_:=srcf.Seek(i, os.SEEK_SET)
+				if newpos==i {
+					rdl:=d(128*1024*1024)
+					if source_end-i<128*1024*1024 {
+						rdl=source_end-i
+					}
+					rdn,rde:=srcf.Read(buf[:rdl])
+					if rde==nil {
+						if d(rdn)==rdl {
+							tarf.Write(buf[:rdn])
+						} else {
+							E("read length error",rdn,"need", rdl)
+						}
+					}else{
+						E("source read error",rde)
+					}
+
+				}else{
+					E("seek source file error",newpos)
+				}
+			}
+			tarf.Close()
+			srcf.Close()
+			fmt.Println("成功完成")
+			return
+		}else{
+			fmt.Println("源文件打开失败")
+		}
+		return
 	case "ArrangeN", "an":
 		an := sI(os.Args[2])
 		data := os.Args[3]

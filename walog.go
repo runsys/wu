@@ -57,10 +57,28 @@ import (
 	//"github.com/go-vgo/robotgo"
 
 	"github.com/golang/snappy"
-	"github.com/pierrec/lz4"
+	//"github.com/pierrec/lz4"
 	"github.com/ulikunitz/xz"
 	"gonum.org/v1/gonum/dsp/fourier"
 )
+
+func f4eq(v1, v2, eps float32) bool {
+	if v1 == v2 {
+		return true
+	}
+	diff := math.Abs(float64(v1 - v2))
+	maxAbs := math.Max(math.Abs(float64(v1)), math.Abs(float64(v2)))
+	return diff < float64(eps)*maxAbs
+}
+
+func f8eq(v1, v2, eps float64) bool {
+	if v1 == v2 {
+		return true
+	}
+	diff := math.Abs(v1 - v2)
+	maxAbs := math.Max(math.Abs(v1), math.Abs(v2))
+	return diff < eps*maxAbs
+}
 
 var convTradData *convtrad
 
@@ -104,6 +122,7 @@ func convtradinit() {
 		convTradData.T2S[tdcu[k]] = cncu[k]
 	}
 	//字母转简体
+	convTradData.S2T['　'] = ' '
 	convTradData.S2T['Ａ'] = 'A'
 	convTradData.S2T['Ｂ'] = 'B'
 	convTradData.S2T['Ｃ'] = 'C'
@@ -215,7 +234,7 @@ func convtradinit() {
 	convTradData.T2S['─'] = '-'
 	convTradData.T2S['│'] = '|'
 	convTradData.T2S['、'] = ','
-	convTradData.T2S['。'] = '.'
+	//convTradData.T2S['。'] = '.'
 	convTradData.T2S['！'] = '!'
 	convTradData.T2S['＂'] = '"'
 	convTradData.T2S['％'] = '%'
@@ -364,6 +383,7 @@ var entnadrs = enptrs + " \r\n\t" //english text no alpha digit regex string
 var utf8bom = 0xefbbbf
 var uagent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0"
 var cnzyf = `abcdefghijklmnopqrstuwxyzàáèéìíòóùúüāēěīōūǎǐǒǔǘǚǜ`
+var enp4r string = "~`!@#$%\\^&*\\(\\)_\\+\\-={}\\|\\[\\]\\\\:\";'<>\\?,./ \t\r\n"      //english punct for regex
 var enptodot4r string = "~`!@#$%\\^&*\\(\\)_\\+\\-={}\\|\\[\\]\\\\:\";'<>\\?,/' \t\r\n" //punct for regex
 var upc = `!-~¡-¬®-ʸʻ-ˁːˑˠ-ˤˮͰ-ͳͶͷͺ-;Ά-ΊΌΎ-ΡΣ-ϵϷ-ҁҊ-ԣԱ-Ֆՙ-՟ա-և։֊־׀׃׆א-תװ-״؉؊،؍؛؞؟ء-ي٠-ٯٱ-ەۥۦۮ-ۼۿ-܍ܐܒ-ܯݍ-ޥޱ߀-ߪߴߵ߷-ߺऄ-हऽॐक़-ॡ।-ॲॻ-ॿঅ-ঌএঐও-নপ-রলশ-হঽৎড়ঢ়য়-ৡ০-ৱਅ-ਊਏਐਓ-ਨਪ-ਰਲਲ਼ਵਸ਼ਸਹਖ਼-ੜਫ਼੦-੯ੲ-ੴઅ-ઍએ-ઑઓ-નપ-રલળવ-હઽૐૠૡ૦-૯ଅ-ଌଏଐଓ-ନପ-ରଲଳଵ-ହଽଡ଼ଢ଼ୟ-ୡ୦-୯ୱஃஅ-ஊஎ-ஐஒ-கஙசஜஞடணதந-பம-ஹௐ௦-௯అ-ఌఎ-ఐఒ-నప-ళవ-హఽౘౙౠౡ౦-౯ಅ-ಌಎ-ಐಒ-ನಪ-ಳವ-ಹಽೞೠೡ೦-೯അ-ഌഎ-ഐഒ-നപ-ഹഽൠൡ൦-൯ൺ-ൿඅ-ඖක-නඳ-රලව-ෆ෴ก-ฺเ-๛ກຂຄງຈຊຍດ-ທນ-ຟມ-ຣລວສຫອ-ະາຳຽເ-ໄໆ໐-໙ໜໝༀ༄-༒༠-༩༺-༽ཀ-ཇཉ-ཬ྅ྈ-ྋ࿐-࿔က-ဪဿ-ၕၚ-ၝၡၥၦၮ-ၰၵ-ႁႎ႐-႙Ⴀ-Ⴥა-ჼᄀ-ᅙᅟ-ᆢᆨ-ᇹሀ-ቈቊ-ቍቐ-ቖቘቚ-ቝበ-ኈኊ-ኍነ-ኰኲ-ኵኸ-ኾዀዂ-ዅወ-ዖዘ-ጐጒ-ጕጘ-ፚ፡-፨ᎀ-ᎏᎠ-Ᏼᐁ-ᙶᚁ-᚜ᚠ-ᛰᜀ-ᜌᜎ-ᜑᜠ-ᜱ᜵᜶ᝀ-ᝑᝠ-ᝬᝮ-ᝰក-ឳ។-៚ៜ០-៩᠀-᠊᠐-᠙ᠠ-ᡷᢀ-ᢨᢪᤀ-ᤜ᥄-ᥭᥰ-ᥴᦀ-ᦩᧁ-ᧇ᧐-᧙᧞᧟ᨀ-ᨖ᨞᨟ᬅ-ᬳᭅ-ᭋ᭐-᭠ᮃ-ᮠᮮ-᮹ᰀ-ᰣ᰻-᱉ᱍ-᱿ᴀ-ᶿḀ-ἕἘ-Ἕἠ-ὅὈ-Ὅὐ-ὗὙὛὝὟ-ώᾀ-ᾴᾶ-ᾼιῂ-ῄῆ-ῌῐ-ΐῖ-Ίῠ-Ῥῲ-ῴῶ-ῼ‐-…‰-⁃⁅-⁑⁓-⁞ⁱ⁽-ⁿ₍₎ₐ-ₔℂℇℊ-ℓℕℙ-ℝℤΩℨK-ℭℯ-ℹℼ-ℿⅅ-ⅉⅎⅠ-ↈ〈〉❨-❵⟅⟆⟦-⟯⦃-⦘⧘-⧛⧼⧽Ⰰ-Ⱞⰰ-ⱞⱠ-Ɐⱱ-ⱽⲀ-ⳤ⳹-⳼⳾-ⴥⴰ-ⵥⵯⶀ-ⶖⶠ-ⶦⶨ-ⶮⶰ-ⶶⶸ-ⶾⷀ-ⷆⷈ-ⷎⷐ-ⷖⷘ-ⷞ⸀-⸮⸰、-〃々-】〔-〟〡-〩〰-〵〸-〽ぁ-ゖゝ-ヿㄅ-ㄭㄱ-ㆎㆠ-ㆷㇰ-ㇿ㐀-䶵一-鿃ꀀ-ꒌꔀ-ꘫꙀ-ꙟꙢ-ꙮ꙳꙾Ꚁ-ꚗꜢ-ꞇꞋꞌꟻ-ꠁꠃ-ꠅꠇ-ꠊꠌ-ꠢꡀ-꡷ꢂ-ꢳ꣎-꣙꤀-ꤥ꤮-ꥆ꥟ꨀ-ꨨꩀ-ꩂꩄ-ꩋ꩐-꩙꩜-꩟가-힣豈-鶴侮-頻並-龎ﬀ-ﬆﬓ-ﬗיִײַ-ﬨשׁ-זּטּ-לּמּנּסּףּפּצּ-ﮱﯓ-﴿ﵐ-ﶏﶒ-ﷇﷰ-ﷻ︐-︙ ︰-﹒﹔-﹡﹣﹨﹪﹫ﹰ-ﹴﹶ-ﻼ！-＃％-＊，-；？-］＿ａ-｛｝｟-ﾾￂ-ￇￊ-ￏￒ-ￗￚ-ￜ`
 var dmr = regexp.MustCompile("^[0-9]$")
@@ -419,7 +439,9 @@ var cncvdcgmr *regexp.Regexp = regexp.MustCompile("(?ism)^[0-9a-zA-Z" + cnc + gk
 var cncomr *regexp.Regexp = regexp.MustCompile("(?ism)^[" + cnc + "]+[·][·" + cnc + "]+$")                                        //cnc with o=·
 var mathsyms string = "=°±×÷‖‰′←↑→↓↔↕↖↗↘↙⇒⇔∀∂∈√∝∞∠∥∧∨∩∪∫∬∮∯∰∴∵∷∽≈≌≠≡≤≥≮≯⊂⊃⊆⊇⊕⊙⊥⌒〃＝￢￣"
 var cncfr *regexp.Regexp = regexp.MustCompile("(?ism)[" + cnc + "]+")
+var cnwordmr *regexp.Regexp = regexp.MustCompile("(?ism)^[a-zA-Z0-9~`!@#$%\\^&*\\(\\)_\\+\\-={}\\|\\[\\]\\\\:\";'<>\\?,./ ]*[" + cnc + "]+[a-zA-Z0-9~`!@#$%\\^&*\\(\\)_\\+\\-={}\\|\\[\\]\\\\:\";'<>\\?,./ " + cnc + "]*$")
 var cncmr *regexp.Regexp = regexp.MustCompile("(?ism)^[" + cnc + "]+$")
+var ensenmr *regexp.Regexp = regexp.MustCompile("(?ism)^[a-zA-Z 0-9" + enp4r + "]+$")
 var encmr *regexp.Regexp = regexp.MustCompile("(?ism)^[a-zA-Z]+$")
 var enclmr *regexp.Regexp = regexp.MustCompile("(?sm)^[a-z]+$")
 var encumr *regexp.Regexp = regexp.MustCompile("(?sm)^[A-Z][a-zA-Z]*$")
@@ -812,11 +834,11 @@ var LogStackLineEnd string = "" //\n or <<;
 var warp_cnc_length_max int = 128
 
 func E(as ...any) error {
-	panic(string(zp("^", "error", runtime.P(), true, as...)))
+	panic(string(zp("^", "error", sl(), true, as...)))
 }
 
 func e(as ...any) error {
-	return errors.New(string(zp("^", "error", runtime.P(), true, as...)))
+	return errors.New(string(zp("^", "error", sl(), true, as...)))
 }
 
 var pbks s
@@ -837,7 +859,7 @@ var printlevel int = 0 //2
 // print debug;
 func dpr(aa ...any) (rl string) {
 	if printlevel <= 0 {
-		rl := s(zp("^", "d", runtime.P(), true, aa...))
+		rl := s(zp("^", "d", sl(), true, aa...))
 		log.Println(rl)
 	}
 	return rl
@@ -846,7 +868,7 @@ func dpr(aa ...any) (rl string) {
 // print infomation;
 func ipr(aa ...any) (rl string) {
 	if printlevel <= 1 {
-		rl := s(zp("^", "i", runtime.P(), true, aa...))
+		rl := s(zp("^", "i", sl(), true, aa...))
 		log.Println(rl)
 	}
 	return rl
@@ -855,7 +877,7 @@ func ipr(aa ...any) (rl string) {
 // print warning;
 func wpr(aa ...any) (rl string) {
 	if printlevel <= 2 {
-		rl := s(zp("^", "w", runtime.P(), true, aa...))
+		rl := s(zp("^", "w", sl(), true, aa...))
 		log.Println(rl)
 	}
 	return rl
@@ -864,21 +886,21 @@ func wpr(aa ...any) (rl string) {
 // print error;
 func epr(aa ...any) (rl string) {
 	if printlevel <= 3 {
-		rl := s(zp("^", "e", runtime.P(), true, aa...))
+		rl := s(zp("^", "e", sl(), true, aa...))
 		log.Println(rl)
 	}
 	return rl
 }
 
 func spr(aa ...any) (rl string) {
-	rl = s(zp("^", "", runtime.P(), true, aa...))
+	rl = s(zp("^", "", sl(), true, aa...))
 	return rl
 }
 
 // print panic;
 func ppr(aa ...any) (rl string) {
 	if printlevel <= 4 {
-		rl := s(zp("^", "p", runtime.P(), true, aa...))
+		rl := s(zp("^", "p", sl(), true, aa...))
 		log.Println(rl)
 		panic(rl)
 	}
@@ -1098,6 +1120,65 @@ func sl(stackdeep ...int) s {
 	}
 	return s(stackbs)
 }
+
+
+
+// print stack line with message
+func pl(args ...any) {
+	var deep int = 8
+	var stackbs []byte
+	prena := ""
+	prefuna := ""
+	for i := 0; i < deep; i++ {
+		pc, file, line, ok := runtime.Caller(i)
+		lastrspos := strings.LastIndex(file, "/")
+		if ok {
+			lan := file[lastrspos+1:]
+			sn := file
+			if lastrspos != -1 {
+				sn = file[strings.LastIndex(file[:lastrspos], "/")+1:]
+			}
+			if !(strings.HasSuffix(sn, "/testing.go")) && strings.HasSuffix(sn, ".s") == false {
+				fc := runtime.FuncForPC(pc)
+				funa := fc.Name()
+				if slia(funa, "./") != -1 {
+					funa = funa[slia(funa, "./")+1:]
+				}
+				if sn != "fmt/print.go" && (ssuf(sn, "/walog.go") == false || ssuf(sn, "/walog.go") && line > 691) {
+					if funa == prefuna {
+						funa = ""
+					} else {
+						prefuna = funa
+						funa = "-" + funa
+					}
+					if len(stackbs) == 0 {
+						//stackbs = append(stackbs, []byte(fmt.Sprintf("[%s][%d]%s", nf(), line, sn))...)
+						stackbs = append(stackbs, []byte(fmt.Sprintf("[%d%s]%s", line, funa, sn))...)
+					} else {
+						if s(prena) == s(file) {
+							stackbs = append(stackbs, []byte(fmt.Sprintf(",%d%s", line, funa))...)
+						} else {
+							stackbs = append(stackbs, []byte(fmt.Sprintf("[%d%s]%s", line, funa, lan))...)
+						}
+					}
+					prena = file
+				} else {
+					if zhs(stackbs, "~") == false {
+						stackbs = append(stackbs, []byte("~")...)
+					}
+					deep += 1
+				}
+			} else {
+				deep += 1
+			}
+		} else {
+			break
+		}
+	}
+	args=append(args,s(stackbs))
+	fmt.Println(args...)
+}
+
 
 func tnrep(a string) string {
 	if UseUpperBool {
@@ -1691,7 +1772,6 @@ type Sortable interface {
 // path seporator
 var PS string = "/"
 var LocalTimezoneSecs, LocalTimezoneNano uint64
-var maingid uint64
 
 // html to text var
 var speccharls = []string{"&aacute;", "&acirc;", "&acute;", "&aelig;", "&agrave;", "&alefsym;", "&alpha;", "&amp;", "&and;", "&ang;", "&aring;", "&asymp;", "&atilde;", "&auml;", "&bdquo;", "&beta;", "&brvbar;", "&bull;", "&cap;", "&ccedil;", "&cedil;", "&cent;", "&chi;", "&circ;", "&clubs;", "&cong;", "&copy;", "&crarr;", "&cup;", "&curren;", "&dagger;", "&darr;", "&deg;", "&delta;", "&diams;", "&divide;", "&eacute;", "&ecirc;", "&egrave;", "&empty;", "&emsp;", "&ensp;", "&epsilon;", "&equiv;", "&eta;", "&eth;", "&euml;", "&exist;", "&fnof;", "&forall;", "&frac12;", "&frac14;", "&frac34;", "&frasl;", "&gamma;", "&ge;", "&gt;", "&harr;", "&hearts;", "&hellip;", "&iacute;", "&icirc;", "&iexcl;", "&igrave;", "&image;", "&infin;", "&int;", "&iota;", "&iquest;", "&isin;", "&iuml;", "&kappa;", "&lambda;", "&laquo;", "&larr;", "&lceil;", "&ldquo;", "&le;", "&lfloor;", "&lowast;", "&loz;", "&lrm;", "&lsaquo;", "&lsquo;", "&lt;", "&macr;", "&mdash;", "&micro;", "&middot;", "&minus;", "&mu;", "&nabla;", "&nbsp;", "&ndash;", "&ne;", "&ni;", "&not;", "&notin;", "&nsub;", "&ntilde;", "&nu;", "&oacute;", "&ocirc;", "&oelig;", "&ograve;", "&oline;", "&omega;", "&omicron;", "&oplus;", "&or;", "&ordf;", "&ordm;", "&oslash;", "&otilde;", "&otimes;", "&ouml;", "&para;", "&part;", "&permil;", "&perp;", "&phi;", "&pi;", "&piv;", "&plusmn;", "&pound;", "&prime;", "&prod;", "&prop;", "&psi;", "&quot;", "&radic;", "&raquo;", "&rarr;", "&rceil;", "&rdquo;", "&real;", "&reg;", "&rfloor;", "&rho;", "&rsaquo;", "&rsquo;", "&sbquo;", "&scaron;", "&sdot;", "&sect;", "&shy;", "&sigma;", "&sigmaf;", "&sim;", "&spades;", "&sub;", "&sube;", "&sum;", "&sup1;", "&sup2;", "&sup3;", "&sup;", "&supe;", "&szlig;", "&tau;", "&there4;", "&theta;", "&thetasym;", "&thinsp;", "&thorn;", "&tilde;", "&times;", "&trade;", "&uacute;", "&uarr;", "&ucirc;", "&ugrave;", "&uml;", "&upsih;", "&upsilon;", "&uuml;", "&weierp;", "&xi;", "&yacute;", "&yen;", "&yuml;", "&zeta;", "&zwj;", "&zwnj;", "&lang;", "&rang;", "&apos;", "&euro;", "&rlm;"}
@@ -1703,7 +1783,6 @@ var MAXHTMLNAMETAG int = 6
 func init() {
 	convtradinit()
 
-	maingid = runtime.GID()
 	_, offset := time.Now().Zone()
 	LocalTimezoneSecs = uint64(offset)
 	if fie("LocalTimezoneSecs") {
@@ -2148,6 +2227,71 @@ func sf(v s) (fv f) {
 func szf(v z) (fv f) {
 	fv, _ = strconv.ParseFloat(s(v), 64)
 	return fv
+}
+
+// string decode c string
+func sdec(v string) (out string) {
+	oz := []byte{}
+	for i := 0; i < len(v); i += 1 {
+		if v[i] == '\\' {
+			switch v[i+1] {
+			case '\\':
+				oz = append(oz, '\\')
+				i += 1
+			case 'r':
+				oz = append(oz, '\r')
+				i += 1
+			case 'n':
+				oz = append(oz, '\n')
+				i += 1
+			case 't':
+				oz = append(oz, '\t')
+				i += 1
+			case '"':
+				oz = append(oz, '\'')
+				i += 1
+			case 'x':
+				oz = append(oz, huu(v[i+1:i+3]))
+				i += 3
+			case 'u':
+				oz = append(oz, sz([]rune{hd4(v[i+1 : i+5])})...)
+				i += 5
+			default:
+				E("error c string slash code")
+			}
+		} else {
+			oz = append(oz, v[i])
+		}
+	}
+	return s(oz)
+}
+
+// string encode to c string
+func senc(v string) (out string) {
+	oz := []byte{}
+	for i := 0; i < len(v); i += 1 {
+		switch v[i] {
+		case '\\':
+			oz = append(oz, z("\\\\")...)
+		case '\r':
+			oz = append(oz, z("\\r")...)
+		case '\n':
+			oz = append(oz, z("\\n")...)
+		case '\t':
+			oz = append(oz, z("\\t")...)
+		case '"':
+			oz = append(oz, z("\\\"")...)
+		default:
+			if v[i] < 32 {
+				oz = append(oz, z("\\x"+uuh(v[i]))...)
+			} else if v[i] == 127 {
+				oz = append(oz, z("\\x"+uuh(v[i]))...)
+			} else {
+				oz = append(oz, v[i])
+			}
+		}
+	}
+	return s(oz)
 }
 
 // string to float32;
@@ -2727,7 +2871,7 @@ func rss(regexstr s, source any) []s {
 }
 
 // regex split to bytes
-func rsB(regexstr s, source any) (out [][]byte) {
+func rsz(regexstr s, source any) (out [][]byte) {
 	re, e := regexp.Compile(regexstr)
 	if e == nil {
 		switch srcv := source.(type) {
@@ -6365,7 +6509,7 @@ func UrlAbs(path, referpath string) string {
 		if ed != -1 {
 			return UrlStd(referpath[:ed+1] + path)
 		} else {
-			fmt.P("warning url refer path format error", referpath)
+			pl("warning url refer path format error", referpath)
 			return ""
 		}
 	}
@@ -6375,7 +6519,7 @@ func UrlAbs(path, referpath string) string {
 			if ed != -1 {
 				return UrlStd(referpath[:8+ed] + path)
 			} else {
-				fmt.P("warning url refer path format error", referpath)
+				pl("warning url refer path format error", referpath)
 				return ""
 			}
 		}
@@ -6385,7 +6529,7 @@ func UrlAbs(path, referpath string) string {
 		if ed != -1 {
 			return UrlStd(referpath[:ed] + path)
 		} else {
-			fmt.P("warning url refer path format error", referpath)
+			pl("warning url refer path format error", referpath)
 			return ""
 		}
 	}
@@ -6472,8 +6616,8 @@ func parelcur(pa string) string {
 func parel(path, relpath string) string {
 	pa := pastd(path)
 	cdir := relpath
-	p1s := strings.SplitAny(pa, "/\\")
-	p2s := strings.SplitAny(cdir, "/\\")
+	p1s := ssa(pa, "/\\")
+	p2s := ssa(cdir, "/\\")
 	i := 0
 	for i = 0; i < len(p1s); i++ {
 		if i < len(p2s) && p1s[i] == p2s[i] {
@@ -6516,6 +6660,12 @@ func sscmp(s1, s2 []s) int {
 	} else {
 		return 0
 	}
+}
+
+//split any char in sep
+func ssa(src, sep string) (out []string) {
+	r:=rsr("["+srs(sep)+"]")
+	return r.Split(src,-1)
 }
 
 func srr(v, regex, with string) string {
@@ -7272,32 +7422,32 @@ func desnappy(data, outbuf []byte) []byte {
 	return un
 }
 
-func enlz4(src, outbuf []byte) []byte {
-	b := bytes.NewBuffer(outbuf)
-	b.Reset()
-	zw := lz4.NewWriter(b)
-	zw.Write(src)
-	zw.Close()
-	return b.Bytes()
-}
+// func enlz4(src, outbuf []byte) []byte {
+// 	b := bytes.NewBuffer(outbuf)
+// 	b.Reset()
+// 	zw := lz4.NewWriter(b)
+// 	zw.Write(src)
+// 	zw.Close()
+// 	return b.Bytes()
+// }
 
-func delz4(src, outbuf []byte) []byte {
-	wr := bytes.NewBuffer(outbuf)
-	wr.Reset()
-	var b *bytes.Reader
-	b = bytes.NewReader(src)
-	zr := lz4.NewReader(b)
-	uncompressedSize, err := io.Copy(wr, zr)
-	if err != nil {
-		log.Println("Lz4Decode src", src)
-		E(":Lz4Lz4Decode error")
-	}
-	unbs := wr.Bytes()
-	if len(unbs) != int(uncompressedSize) {
-		E(":error")
-	}
-	return unbs
-}
+// func delz4(src, outbuf []byte) []byte {
+// 	wr := bytes.NewBuffer(outbuf)
+// 	wr.Reset()
+// 	var b *bytes.Reader
+// 	b = bytes.NewReader(src)
+// 	zr := lz4.NewReader(b)
+// 	uncompressedSize, err := io.Copy(wr, zr)
+// 	if err != nil {
+// 		log.Println("Lz4Decode src", src)
+// 		E(":Lz4Lz4Decode error")
+// 	}
+// 	unbs := wr.Bytes()
+// 	if len(unbs) != int(uncompressedSize) {
+// 		E(":error")
+// 	}
+// 	return unbs
+// }
 
 func enxz(src, outbuf []byte) []byte {
 	b := bytes.NewBuffer(outbuf)
@@ -9398,7 +9548,6 @@ func htmlFindAttr(pageurl string, htmlctt_no_script []byte, tag_attr_regex *rege
 		attrname := string(htmlctt_no_script[maes[i][4]:maes[i][5]])
 		urlstr := string(htmlctt_no_script[maes[i][6]:maes[i][7]])
 		urlstr = strings.Trim(urlstr, "\r\n\t ")
-		fmt.P("urlstr", urlstr)
 		if len(urlstr) > 0 {
 			ued := -1
 			url := ""
@@ -33599,10 +33748,16 @@ type Task struct {
 type LangName struct {
 	Name         string
 	Sub          []*LangName
+	time_sub     *amap[int64, *LangName]
 	time_task    *amap[int64, *LangName]
 	trigger_task map[string]*LangName
 }
 
+var lnr *LangName //lang name root
+func NameTextLangName(name, text string) (out *LangName) {
+
+	return out
+}
 func (ln *LangName) LoadLangPath(path string) {
 }
 func (ln *LangName) LoadLangText(text string) {
@@ -33628,7 +33783,7 @@ func (ln *LangName) Unload() {
 }
 
 // 获取目录下面所有名字
-func DirGetNamesMap(dirpath string, namesmap ...map[string]bool) (out map[string]bool) {
+func DirGetNameSet(dirpath string, namesmap ...map[string]bool) (out map[string]bool) {
 	if namesmap == nil {
 		namesmap = append(namesmap, make(map[string]bool))
 	}
@@ -33640,74 +33795,9 @@ func DirGetNamesMap(dirpath string, namesmap ...map[string]bool) (out map[string
 			}
 			namesmap[0][su.Name()] = true
 			if su.IsDir() {
-				DirGetNamesMap(dirpath+"/"+su.Name(), namesmap...)
+				DirGetNameSet(dirpath+"/"+su.Name(), namesmap...)
 			}
 		}
 	}
 	return namesmap[0]
-}
-
-// string decode c string
-func sdec(v string) (out string) {
-	oz := []byte{}
-	for i := 0; i < len(v); i += 1 {
-		if v[i] == '\\' {
-			switch v[i+1] {
-			case '\\':
-				oz = append(oz, '\\')
-				i += 1
-			case 'r':
-				oz = append(oz, '\r')
-				i += 1
-			case 'n':
-				oz = append(oz, '\n')
-				i += 1
-			case 't':
-				oz = append(oz, '\t')
-				i += 1
-			case '"':
-				oz = append(oz, '\'')
-				i += 1
-			case 'x':
-				oz = append(oz, huu(v[i+1:i+3]))
-				i += 3
-			case 'u':
-				oz = append(oz, sz([]rune{hd4(v[i+1 : i+5])})...)
-				i += 5
-			default:
-				E("error c string slash code")
-			}
-		} else {
-			oz = append(oz, v[i])
-		}
-	}
-	return s(oz)
-}
-
-// string encode to c string
-func senc(v string) (out string) {
-	oz := []byte{}
-	for i := 0; i < len(v); i += 1 {
-		switch v[i] {
-		case '\\':
-			oz = append(oz, z("\\\\")...)
-		case '\r':
-			oz = append(oz, z("\\r")...)
-		case '\n':
-			oz = append(oz, z("\\n")...)
-		case '\t':
-			oz = append(oz, z("\\t")...)
-		case '"':
-			oz = append(oz, z("\\\"")...)
-		default:
-			if v[i] < 32 {
-				oz = append(oz, z("\\x"+uuh(v[i]))...)
-			} else if v[i] == 127 {
-				oz = append(oz, z("\\x"+uuh(v[i]))...)
-			} else {
-				oz = append(oz, v[i])
-			}
-		}
-	}
-	return s(oz)
 }
