@@ -31,7 +31,7 @@ func mdx_source_rewrite() {
 		panic(srce)
 	}
 	buf := make([]byte, 128*1024*1024)
-	bufbeg := d0
+	bufbeg := i8(0)
 	ed, ede := inf.Seek(0, os.SEEK_END)
 	if ede != nil {
 		E(ede)
@@ -67,12 +67,12 @@ func mdx_source_rewrite() {
 		}
 	}
 
-	cttbeg := d0
+	cttbeg := i8(0)
 	//re1:=regexp.MustCompile("(?ism)(\\s*\\n\\s*)+")
 	//re2:=regexp.MustCompile("(?ism)[ \t]{2,}")
 	cnt := 0
-	for i := d0; i < ed; {
-		rded := d(128 * 1024 * 1024)
+	for i := i8(0); i < ed; {
+		rded := i8(128 * 1024 * 1024)
 		if ed-i < rded-bufbeg {
 			rded = bufbeg + (ed - i)
 		}
@@ -81,13 +81,13 @@ func mdx_source_rewrite() {
 			fmt.Println("rde", rde, "rdn", rdn)
 			break
 		}
-		i += d(rdn)
-		rdn2 := bufbeg + d(rdn)
+		i += i8(rdn)
+		rdn2 := bufbeg + i8(rdn)
 		for {
 			bi := zi(buf[cttbeg:rdn2], "\r\n</>\r\n")
 			if bi != -1 {
 				//fmt.Println("bi ,cttbeg,rdn2", bi, cttbeg, rdn2)
-				ctt := ztr(buf[cttbeg:cttbeg+d(bi)], "\t\r\n")
+				ctt := ztr(buf[cttbeg:cttbeg+i8(bi)], "\t\r\n")
 				titi := zi(ctt, "\n")
 				if titi == -1 {
 					pos, pose := outf.Seek(0, os.SEEK_CUR)
@@ -106,28 +106,28 @@ func mdx_source_rewrite() {
 						tit = ztrs(ctt[:titi])
 					}
 					if s(tit) == "" {
-						tit = z(" ")
+						tit = U1(" ")
 					}
 					outf.Write(tit)
-					outf.Write(z("\r\n"))
+					outf.Write(U1("\r\n"))
 					for rpi, rpf := range replace_find {
-						body = bytes.Replace(body, z(rpf), z(replace_with[rpi]), 1)
+						body = bytes.Replace(body, U1(rpf), U1(replace_with[rpi]), 1)
 					}
 					for rpai, rpaf := range replaceall_find {
-						body = bytes.Replace(body, z(rpaf), z(replaceall_with[rpai]), -1)
+						body = bytes.Replace(body, U1(rpaf), U1(replaceall_with[rpai]), -1)
 					}
 					for rrfi, rrf := range regexreplace_find {
 						body = zrexi(body, rrf, regexreplace_with[rrfi], -1)
 					}
 					if len(stdmdxurl_regexfindf) > 0 {
 						for _, rrf := range stdmdxurl_regexfindf {
-							bodyn := z{}
+							bodyn := U1{}
 							bodypre := 0
 							maes := rrf.FindAllSubmatchIndex(body, -1)
 							for _, ma := range maes {
 								un := urlde(s(body[ma[2]:ma[3]]))
 								bodyn = append(bodyn, body[bodypre:ma[2]]...)
-								bodyn = append(bodyn, z(un)...)
+								bodyn = append(bodyn, U1(un)...)
 								bodypre = ma[3]
 							}
 							bodyn = append(bodyn, body[bodypre:]...)
@@ -136,19 +136,19 @@ func mdx_source_rewrite() {
 					}
 
 					outf.Write(body)
-					outf.Write(z("\r\n</>\r\n"))
+					outf.Write(U1("\r\n</>\r\n"))
 					cnt += 1
 					if cnt%100000 == 0 {
 						fmt.Println("count", cnt)
 					}
-					cttbeg2 := d(zi(buf[cttbeg+d(bi)+2:], "\n"))
+					cttbeg2 := i8(zi(buf[cttbeg+i8(bi)+2:], "\n"))
 					if cttbeg2 != -1 {
-						cttbeg = cttbeg + d(bi) + 2 + cttbeg2 + 1
+						cttbeg = cttbeg + i8(bi) + 2 + cttbeg2 + 1
 					} else {
 						pos, pose := outf.Seek(0, os.SEEK_CUR)
 						fmt.Println("1out cur pos,pose", pos, pose, "i", i, "cnt", cnt, "bi", bi, "cttbeg", cttbeg, "rdn2", rdn2, "bufbeg", bufbeg)
-						copy(buf, buf[cttbeg+d(bi)+3:rdn2])
-						bufbeg = rdn2 - d(cttbeg+d(bi)+3)
+						copy(buf, buf[cttbeg+i8(bi)+3:rdn2])
+						bufbeg = rdn2 - i8(cttbeg+i8(bi)+3)
 						cttbeg = 0
 						fmt.Println("1out cur pos,pose", pos, pose, "i", i, "cnt", cnt, "bi", bi, "cttbeg", cttbeg, "rdn2", rdn2, "bufbeg", bufbeg)
 						//fmt.Println(string(buf[:bufbeg]))
@@ -233,7 +233,7 @@ func mdx_source_unique() {
 					if it != "" {
 						ti := strings.Index(it, "\n")
 						if ti == -1 {
-							fmt.Println(len(it), it, "arg", arg, z(it))
+							fmt.Println(len(it), it, "arg", arg, U1(it))
 						}
 						if ti != -1 {
 							tit := strings.Trim(it[:ti], "\r\t\n ")
@@ -243,7 +243,7 @@ func mdx_source_unique() {
 							if tit != "" {
 								ctt := strings.Trim(it[ti+1:], " \t\r\n")
 								ctt = nlre.ReplaceAllString(ctt, "\r\n")
-								if bytes.Index(titctt[tit], z(ctt)) == -1 {
+								if bytes.Index(titctt[tit], U1(ctt)) == -1 {
 									if strings.Index(dictname, "158本") == -1 {
 										titctt[tit] = append(titctt[tit], []byte("<h3>《"+dictname+"》</h3>"+ctt+"\r\n")...)
 									} else {
@@ -262,7 +262,7 @@ func mdx_source_unique() {
 					if it != "" {
 						ti := strings.Index(it, "\n")
 						if ti == -1 {
-							fmt.Println(len(it), it, "arg", arg, z(it))
+							fmt.Println(len(it), it, "arg", arg, U1(it))
 						}
 						if ti != -1 {
 							tit := strings.Trim(it[:ti], "\r\t\n ")
@@ -272,7 +272,7 @@ func mdx_source_unique() {
 							if tit != "" {
 								ctt := strings.Trim(it[ti+1:], " \t\r\n")
 								ctt = nlre.ReplaceAllString(ctt, "\r\n")
-								if bytes.Index(titctt[tit], z(ctt)) == -1 {
+								if bytes.Index(titctt[tit], U1(ctt)) == -1 {
 									if strings.Index(dictname, "158本") == -1 {
 										titctt[tit] = append(titctt[tit], []byte("<h3>《"+dictname+"》</h3>"+ctt+"\r\n")...)
 									} else {
@@ -299,7 +299,7 @@ func mdx_source_unique() {
 			continue
 		}
 		if strings.Index(s(v), "ing ♥ these ♥ friggin ♥ hearts ♥ everywhere.♥♥♥♥♥♥♥♥<br />♥ ♥ ♥ ♥ <br />♥ ♥ ♥ ♥</span></p></li></ul></div>") == -1 {
-			srcf.Write(z(k + "\r\n" + s(v) + "</>\r\n"))
+			srcf.Write(U1(k + "\r\n" + s(v) + "</>\r\n"))
 		}
 	}
 	srcf.Close()
@@ -428,7 +428,7 @@ func mdx_source_append() {
 						it = strings.Replace(it, replaceall_find, replaceall_with, -1)
 					}
 					it = nlre.ReplaceAllString(it, "\r\n")
-					srcf.Write(z(it))
+					srcf.Write(U1(it))
 					cnt += 1
 					fmt.Println("count", cnt, pre, pre+edi+7)
 				}
@@ -457,7 +457,7 @@ func mdx_source_append() {
 						it = strings.Replace(it, replaceall_find, replaceall_with, -1)
 					}
 					it = nlre.ReplaceAllString(it, "\r\n")
-					srcf.Write(z(it))
+					srcf.Write(U1(it))
 					if cnt%100000 == 0 {
 						fmt.Println("count", cnt, pre, pre+edi+7)
 						if cnt == 0 {
@@ -631,7 +631,7 @@ func MdxSourceItemAllPositionCollect(datapath string) {
 			bi := bytes.Index(buf[cttbeg:rdn2], []byte("\r\n</>\r\n"))
 			if bi != -1 {
 				//fmt.Println("bi ,cttbeg,rdn2", bi, cttbeg, rdn2)
-				ctt := bytes.Trim(buf[cttbeg:cttbeg+d(bi)], "\t\r\n")
+				ctt := bytes.Trim(buf[cttbeg:cttbeg+i8(bi)], "\t\r\n")
 				titi := bytes.Index(ctt, []byte("\n"))
 				if titi == -1 {
 					copy(buf, buf[cttbeg:rdn2])
@@ -658,7 +658,7 @@ func MdxSourceItemAllPositionCollect(datapath string) {
 					if cnt%100000 == 0 {
 						fmt.Println("count", cnt)
 					}
-					cttbeg2 := int64(bytes.Index(buf[cttbeg+int64(bi)+2:], z("\n")))
+					cttbeg2 := int64(bytes.Index(buf[cttbeg+int64(bi)+2:], U1("\n")))
 					if cttbeg2 != -1 {
 						cttbeg = cttbeg + int64(bi) + 2 + cttbeg2 + 1
 					} else {
@@ -686,16 +686,16 @@ func MdxSourceItemAllPositionCollect(datapath string) {
 	for _, tit := range itemls {
 		val := item_pos[tit]
 		key := tit
-		titli := z{}
-		titli = append(titli, z(key)...)
-		titli = append(titli, z("\t")...)
+		titli := U1{}
+		titli = append(titli, U1(key)...)
+		titli = append(titli, U1("\t")...)
 		for _, pos := range val {
 			titli = append(titli, dsz(pos)...)
-			titli = append(titli, z(" ")...)
+			titli = append(titli, U1(" ")...)
 		}
 		titli = ztr(titli, " \t\r\n")
 		outf.Write(titli)
-		outf.Write(z("\n"))
+		outf.Write(U1("\n"))
 	}
 	outf.Close()
 	fmt.Println("count", cnt)

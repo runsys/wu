@@ -1,0 +1,19 @@
+not same with old sha1s:
+a.txt	78c430c1d670d2a8d8adc5c338041e0dbb877ca8	86cff3aecc7307d7963ce26c218acc6ec970632f
+
+
+
+news:
+新建 OpenDocument 绘图.odg	da39a3ee5e6b4b0d3255bfef95601890afd80709
+
+
+
+only in old:
+
+
+
+news:
+
+
+
+only in old:

@@ -205,12 +205,12 @@ func pgkdownload(lns []string, reservpkg, forcereget bool) {
 					}
 					lis := rsr("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
 					dpr("regex match", len(lis), "lis", lis)
-					fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\n"))
+					fia(gopath+"/go_pkg_convert_to_github_address.txt", U1(lnstr+"\n"))
 					for _, li := range lis {
 						li[3] = strs(li[3])
 						if shp(li[3], "github.com") {
 							realpkgpath = lnstr
-							fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\t"+li[1]+"\n"))
+							fia(gopath+"/go_pkg_convert_to_github_address.txt", U1(lnstr+"\t"+li[1]+"\n"))
 							lnstr = li[1]
 							break
 						} else {
@@ -505,12 +505,12 @@ func pgkdown(lns []string) {
 					dpr("query url", "https://pkg.go.dev/"+lnstr, "ctt", len(ctt))
 					lis := rsr("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
 					dpr("regex match", len(lis))
-					fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\n"))
+					fia(gopath+"/go_pkg_convert_to_github_address.txt", U1(lnstr+"\n"))
 					for _, li := range lis {
 						li[3] = strs(li[3])
 						if shp(li[3], "github.com") {
 							realpkgpath = lnstr
-							fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\t"+li[1]+"\n"))
+							fia(gopath+"/go_pkg_convert_to_github_address.txt", U1(lnstr+"\t"+li[1]+"\n"))
 							lnstr = li[1]
 							break
 						} else {
@@ -648,12 +648,12 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 					dpr("query url", "https://pkg.go.dev/"+lnstr, "ctt", len(ctt))
 					lis := rsr("(?ism)<a href=\"([^>]*)\" title=\"([^>]*)\" target=\"_blank\" rel=\"noopener\">([^<]+)</a>").FindAllStringSubmatch(s(ctt), -1)
 					dpr("regex match", len(lis))
-					fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\n"))
+					fia(gopath+"/go_pkg_convert_to_github_address.txt", U1(lnstr+"\n"))
 					for _, li := range lis {
 						li[3] = strs(li[3])
 						if shp(li[3], "github.com") {
 							realpkgpath = lnstr
-							fia(gopath+"/go_pkg_convert_to_github_address.txt", z(lnstr+"\t"+li[1]+"\n"))
+							fia(gopath+"/go_pkg_convert_to_github_address.txt", U1(lnstr+"\t"+li[1]+"\n"))
 							lnstr = li[1]
 							break
 						} else {
@@ -732,7 +732,7 @@ func pgkdownloadlatest(lns []string, reservpkg, forcereget bool, findversion, ve
 					ver := ""
 				retryget:
 					var httpcode int
-					var ctt z
+					var ctt U1
 					savepath := gopath + pkgpath
 					if vendorpath != "" {
 						savepath = vendorpath + "/" + pkgpath + "/"
@@ -1030,7 +1030,7 @@ func pgklsv(lns []string, reservpkg, forcereget bool, findversion s) {
 					//https://codeload.github.com/felixge/httpsnoop/zip/master
 					ver := ""
 					var httpcode int
-					var ctt z
+					var ctt U1
 					if cnt(findversion, ".") == 2 {
 						ver = findversion
 						if si(findversion, ".") != -1 {

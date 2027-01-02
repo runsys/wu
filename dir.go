@@ -11,14 +11,14 @@ func distat() {
 	dir_path := distd(os.Args[2])
 
 	// xinas := []s{"D:/c盘统计/20251111T154921_3.log", "D:/c盘统计/wu_distat20251111T184327.log", "D:/c盘统计/wu_distat20251111T184611.log", "D:/c盘统计/wu_distat20251111T185303.log", "D:/c盘统计/wu_distat20251111T185850.log", "D:/c盘统计/wu_distat20251111T190236.log", "D:/c盘统计/新建文件夹/20251111T154921_2.log", "D:/c盘统计/20251111T154921_2.log"}
-	// xisis := []d{423465170, 1005, 1200, 1973, 2219, 0, 0, 423446621}
-	// xitis := []d{1762858551, 1762857807, 1762857971, 1762858383, 1762858730, 1762858956, 1762857780, 1762858251}
+	// xisis := []i8{423465170, 1005, 1200, 1973, 2219, 0, 0, 423446621}
+	// xitis := []i8{1762858551, 1762857807, 1762857971, 1762858383, 1762858730, 1762858956, 1762857780, 1762858251}
 	// xinas := []s{"[D:/c盘统计/", "D:/c盘统计/新建文件夹/"}
-	// xisis := []d{846928345, 0}
-	// xitis := []d{1762858251, 1762857795}
+	// xisis := []i8{846928345, 0}
+	// xitis := []i8{1762858251, 1762857795}
 	// var xipt s
-	// var xisit d
-	// var xitit d
+	// var xisit i8
+	// var xitit i8
 	// qsn[int64](dcmp, func(i int) {
 	// 	xipt = xinas[i]
 	// 	xisit = xisis[i]
@@ -55,10 +55,10 @@ func distat() {
 		}
 	}
 	if ffe == nil {
-		size := d0
+		size := i8(0)
 		type siti struct {
-			si d
-			ti d
+			si i8
+			ti i8
 		}
 		disizm := make(map[string]*siti)
 		fisizm := make(map[string]*siti)
@@ -109,12 +109,12 @@ func distat() {
 			}
 		}
 		statfsize(dir_path, dir_path)
-		ff.Write(z("总大小:" + ds(size) + "\n"))
+		ff.Write(U1("总大小:" + ds(size) + "\n"))
 
-		ff.Write(z("wudistat按照文件大小排序:\n"))
+		ff.Write(U1("wudistat按照文件大小排序:\n"))
 		finas := []s{}
-		fisis := []d{}
-		fitis := []d{}
+		fisis := []i8{}
+		fitis := []i8{}
 		for k, v := range fisizm {
 			finas = append(finas, k)
 			fisis = append(fisis, v.si)
@@ -125,8 +125,8 @@ func distat() {
 		// fmt.Println(fitis)
 
 		var fipt s
-		var fisit d
-		var fitit d
+		var fisit i8
+		var fitit i8
 		qsn[int64](dcmp, func(i int) {
 			fipt = finas[i]
 			fisit = fisis[i]
@@ -149,10 +149,10 @@ func distat() {
 			pa := finas[i]
 			si := fisis[i]
 			ti := fitis[i]
-			ff.Write(z(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
+			ff.Write(U1(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
 		}
 
-		ff.Write(z("wudistat按照文件日期排序:\n"))
+		ff.Write(U1("wudistat按照文件日期排序:\n"))
 		qsn[int64](dcmp, func(i int) {
 			fipt = finas[i]
 			fisit = fisis[i]
@@ -172,10 +172,10 @@ func distat() {
 			pa := finas[i]
 			si := fisis[i]
 			ti := fitis[i]
-			ff.Write(z(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
+			ff.Write(U1(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
 		}
 
-		ff.Write(z("wudistat按照文件名称排序:\n"))
+		ff.Write(U1("wudistat按照文件名称排序:\n"))
 		qsn[string](scmp, func(i int) {
 			fipt = finas[i]
 			fisit = fisis[i]
@@ -195,13 +195,13 @@ func distat() {
 			pa := finas[i]
 			si := fisis[i]
 			ti := fitis[i]
-			ff.Write(z(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
+			ff.Write(U1(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
 		}
 
-		ff.Write(z("wudistat按照目录大小排序:\n"))
+		ff.Write(U1("wudistat按照目录大小排序:\n"))
 		names := []s{}
-		tis := []d{}
-		sis := []d{}
+		tis := []i8{}
+		sis := []i8{}
 		for k, v := range disizm {
 			names = append(names, k)
 			tis = append(tis, v.ti)
@@ -211,8 +211,8 @@ func distat() {
 		// fmt.Println(sis)
 		// fmt.Println(tis)
 		var pat s
-		var sit d
-		var tit d
+		var sit i8
+		var tit i8
 		qsn[int64](dcmp, func(i int) {
 			pat = names[i]
 			sit = sis[i]
@@ -235,10 +235,10 @@ func distat() {
 			pa := names[i]
 			si := sis[i]
 			ti := tis[i]
-			ff.Write(z(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
+			ff.Write(U1(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
 		}
 
-		ff.Write(z("wudistat按照目录日期排序:\n"))
+		ff.Write(U1("wudistat按照目录日期排序:\n"))
 		qsn[int64](dcmp, func(i int) {
 			pat = names[i]
 			sit = sis[i]
@@ -258,10 +258,10 @@ func distat() {
 			pa := names[i]
 			si := sis[i]
 			ti := tis[i]
-			ff.Write(z(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
+			ff.Write(U1(pa + "\t" + ds(si) + "\t" + msec3339(ti) + "\n"))
 		}
 
-		ff.Write(z("wudistat按照目录名称排序:\n"))
+		ff.Write(U1("wudistat按照目录名称排序:\n"))
 		qsn[string](scmp, func(i int) {
 			pat = names[i]
 			sit = sis[i]
@@ -278,7 +278,7 @@ func distat() {
 				tis[i] = tit
 			}, names, 0, len(names)-1)
 		for i, na := range names {
-			ff.Write(z(na + "\t" + ds(sis[i]) + "\t" + msec3339(tis[i]) + "\n"))
+			ff.Write(U1(na + "\t" + ds(sis[i]) + "\t" + msec3339(tis[i]) + "\n"))
 		}
 	} else {
 		ppr(ffe)
@@ -288,7 +288,7 @@ func distat() {
 func disizecmd() {
 	//disize dir_path
 	dir_path := distd(os.Args[2])
-	totalsize := d0
+	totalsize := i8(0)
 	diallfi(dir_path, func(path s, islink bool, info fs.DirEntry) error {
 		totalsize += fisi(path)
 		return nil
@@ -300,7 +300,7 @@ func disizecmd() {
 func digitsize() {
 	//digitsize dir_path
 	dir_path := distd(os.Args[2])
-	totalsize := d0
+	totalsize := i8(0)
 	dialldi(dir_path, func(path s, islink bool, info fs.DirEntry) error {
 		if ssuf(path, "/.git/") {
 			totalsize += disize(path)

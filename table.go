@@ -50,7 +50,7 @@ func FileTableUnique() {
 		return
 	}
 	for _, item := range items {
-		outf.Write(z(item + "\n"))
+		outf.Write(U1(item + "\n"))
 	}
 	outf.Close()
 	os.Remove(infp + ".wu.备份")
@@ -104,7 +104,7 @@ func FileTableSortUnique() {
 	sort.Strings(itemks)
 	for _, itemk := range itemks {
 		item := items[itemm[itemk]]
-		outf.Write(z(item + "\n"))
+		outf.Write(U1(item + "\n"))
 	}
 	outf.Close()
 
@@ -159,7 +159,7 @@ func FileTableRegexMatchDelete() {
 		return
 	}
 	for _, item := range items {
-		outf.Write(z(item + "\n"))
+		outf.Write(U1(item + "\n"))
 	}
 	outf.Close()
 	os.Remove(infp + ".wu.备份")
@@ -213,7 +213,7 @@ func FileTableRegexMatchReserve() {
 		return
 	}
 	for _, item := range items {
-		outf.Write(z(item + "\n"))
+		outf.Write(U1(item + "\n"))
 	}
 	outf.Close()
 	os.Remove(infp + ".wu.备份")
@@ -259,7 +259,7 @@ func FileTableStatItemCount() {
 		return
 	}
 	for _, item := range items {
-		outf.Write(z(item + "\t" + Is(itemm[item]) + "\n"))
+		outf.Write(U1(item + "\t" + Is(itemm[item]) + "\n"))
 	}
 	outf.Close()
 }

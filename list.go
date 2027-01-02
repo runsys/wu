@@ -45,7 +45,7 @@ func listuni() {
 		return
 	}
 	for _, item := range items {
-		outf.Write(z(item + "\n"))
+		outf.Write(U1(item + "\n"))
 	}
 	outf.Close()
 	os.Remove(infp + ".wu.备份")
@@ -89,7 +89,7 @@ func listsortuni() {
 	}
 	sort.Strings(items)
 	for _, item := range items {
-		outf.Write(z(item + "\n"))
+		outf.Write(U1(item + "\n"))
 	}
 	outf.Close()
 	os.Remove(infp + ".wu.备份")
@@ -141,7 +141,7 @@ func listrm() {
 		return
 	}
 	for _, item := range items {
-		outf.Write(z(item + "\n"))
+		outf.Write(U1(item + "\n"))
 	}
 	outf.Close()
 	os.Remove(infp + ".wu.备份")
@@ -193,7 +193,7 @@ func listreserve() {
 		return
 	}
 	for _, item := range items {
-		outf.Write(z(item + "\n"))
+		outf.Write(U1(item + "\n"))
 	}
 	outf.Close()
 	os.Remove(infp + ".wu.备份")
@@ -235,7 +235,7 @@ func liststat() {
 		return
 	}
 	for _, item := range items {
-		outf.Write(z(item + "\t" + Is(itemm[item]) + "\n"))
+		outf.Write(U1(item + "\t" + Is(itemm[item]) + "\n"))
 	}
 	outf.Close()
 }

@@ -16,7 +16,7 @@ func frdl() {
 		ind = -1
 		findstr = os.Args[2]
 	}
-	rl := z{}
+	rl := U1{}
 	rowsep := ""
 	rowind := ""
 	rowstart := ""
@@ -40,13 +40,13 @@ func frdl() {
 				for lii, li := range lis {
 					if si(li, findstr) != -1 {
 						linum := lii + 1
-						rl = append(rl, z(Is(linum)+"\t"+fi+"\n")...)
+						rl = append(rl, U1(Is(linum)+"\t"+fi+"\n")...)
 						break
 					}
 				}
 			}
 			if ind >= 0 && ind < len(lis) {
-				rl = append(rl, z(lis[ind]+"\t"+fi+"\n")...)
+				rl = append(rl, U1(lis[ind]+"\t"+fi+"\n")...)
 			}
 			if fie(strs(lis[len(lis)/2])) || rowsep != "" {
 				for _, li := range lis {
@@ -62,14 +62,14 @@ func frdl() {
 										for lii, li := range lis2 {
 											if si(li, findstr) != -1 {
 												linum := lii + 1
-												rl = append(rl, z(Is(linum)+"\t"+col+"\n")...)
+												rl = append(rl, U1(Is(linum)+"\t"+col+"\n")...)
 												break
 											}
 										}
 									}
 									if ind >= 0 && ind < len(lis2) {
 										//fmt.Println(strs(lis2[ind]), col)
-										rl = append(rl, z(strs(lis2[ind])+"\t"+col+"\n")...)
+										rl = append(rl, U1(strs(lis2[ind])+"\t"+col+"\n")...)
 									}
 								}
 							}
@@ -83,14 +83,14 @@ func frdl() {
 										for lii, li := range lis2 {
 											if si(li, findstr) != -1 {
 												linum := lii + 1
-												rl = append(rl, z(Is(linum)+"\t"+col+"\n")...)
+												rl = append(rl, U1(Is(linum)+"\t"+col+"\n")...)
 												break
 											}
 										}
 									}
 									if ind >= 0 && ind < len(lis2) {
 										//fmt.Println(strs(lis2[ind]), col)
-										rl = append(rl, z(strs(lis2[ind])+"\t"+col+"\n")...)
+										rl = append(rl, U1(strs(lis2[ind])+"\t"+col+"\n")...)
 									}
 								}
 							}
@@ -104,14 +104,14 @@ func frdl() {
 										for lii, li := range lis2 {
 											if si(li, findstr) != -1 {
 												linum := lii + 1
-												rl = append(rl, z(Is(linum)+"\t"+col+"\n")...)
+												rl = append(rl, U1(Is(linum)+"\t"+col+"\n")...)
 												break
 											}
 										}
 									}
 									if ind >= 0 && ind < len(lis2) {
 										//fmt.Println(strs(lis2[ind]), col)
-										rl = append(rl, z(strs(lis2[ind])+"\t"+li+"\n")...)
+										rl = append(rl, U1(strs(lis2[ind])+"\t"+li+"\n")...)
 									}
 								}
 							}
@@ -125,13 +125,13 @@ func frdl() {
 								for lii, li := range lis {
 									if si(li, findstr) != -1 {
 										linum := lii + 1
-										rl = append(rl, z(Is(linum)+"\t"+li+"\n")...)
+										rl = append(rl, U1(Is(linum)+"\t"+li+"\n")...)
 										break
 									}
 								}
 							}
 							if ind >= 0 && ind < len(lis) {
-								rl = append(rl, z(lis[ind]+"\t"+li+"\n")...)
+								rl = append(rl, U1(lis[ind]+"\t"+li+"\n")...)
 							}
 						}
 					}

@@ -1,10 +1,10 @@
 // walog by wangrlinrbo suirosu exgaya epowsal wlb iwlb@outlook.com exgaya@gmail.com from 20241230 all right reserved;
 // 短名字就是为了输入快, 全部小写, 有缩写的用缩写, 不用下划线,直接连写全部小写
-// range=rg, suffix=suf, prefix=pref, regex=rx, find=fd, match=ma, filepath=fi, dirpath=di, alpha=a, digit=d, alphadigit=ad,split=sp,replace=rp,
+// range=rg, suffix=suf, prefix=pref, regex=rx, find=fd, match=ma, filepath=fi, dirpath=di, alpha=a, digit=i8, alphadigit=ad,split=sp,replace=rp,
 // repeat=re,hex=h,target=tar,path=pa,link=lk, any=a,quote=q, many=m,pointer=poi,permutation=pm,combination=cb,quicksort=qs,quicksortmultiple=qsn,
-// number=n|num,ceiling=ceil,byte=uu,bit=bi,rune=ru, bytes=z, bits count=bin,bytes count=btn|bytes,integer and unsigned=iu, get=g, put=p,type=ty,
+// number=n|num,ceiling=ceil,byte=u1,bit=bi,rune=ru, bytes=U1, bits count=bin,bytes count=btn|bytes,integer and unsigned=iu, get=g, put=p,type=ty,
 // nr=no recursive,
-// 理想类型: i=int i1=int8 i2=int16 i4=int32 i8=int64 f=float64 f4=float32 f8=float64 u=uint u1=uint8 u2=uint16 u4=uint32 u8=uint64 s=string B=[]byte r=regex.Regexp rss=regex_string 取消d0d1常量有歧义为变量
+// 理想类型: i=int i1=int8 i2=int16 i4=int32 i8=int64 f8=float64 f4=float32 f8=float64 u8=uint u1=uint8 u2=uint16 u4=uint32 u8=uint64 s=string B=[]byte r=regex.Regexp rss=regex_string 取消d0d1常量有歧义为变量
 package main
 
 import (
@@ -62,6 +62,4927 @@ import (
 	"gonum.org/v1/gonum/dsp/fourier"
 )
 
+type i1 = int8
+type i2 = int16
+type i4 = int32
+type i8 = int64
+type u1 = uint8
+type u2 = uint16
+type u4 = uint32
+type u8 = uint64
+type f4 = float32
+type f8 = float64
+type s = string
+type b = bool
+type I1 = []int8
+type I2 = []int16
+type I4 = []int32
+type I8 = []int64
+type U1 = []uint8
+type U2 = []uint16
+type U4 = []uint32
+type U8 = []uint64
+type F4 = []float32
+type F8 = []float64
+type S = []string
+type B = []bool
+type I = int     //仅用于外部类型转换
+type U = uint    //仅用于外部类型转换
+type Il = []int  //仅用于外部类型转换
+type Ul = []uint //仅用于外部类型转换
+
+var Imax = int(math.MaxInt)
+var Imin = int(math.MinInt)
+var Umax = uint(math.MaxUint)
+var Umin = uint(0)
+var i8max = i8(math.MaxInt64)
+var i8min = i8(math.MinInt64)
+var i4max = i4(math.MaxInt32)
+var i4min = i4(math.MinInt32)
+var i2max = i2(math.MaxInt16)
+var i2min = i2(math.MinInt16)
+var i1max = i1(math.MaxInt8)
+var i1min = i1(math.MinInt8)
+var u8max = ^uint64(0)
+var u8min = uint64(0)
+var u4max = ^uint32(0)
+var u4min = uint32(0)
+var u2max = ^uint16(0)
+var u2min = uint16(0)
+var u1max = ^uint8(0)
+var u1min = uint8(0)
+var f8max = math.MaxFloat64
+var f8min = -math.MaxFloat64
+var f4max = math.MaxFloat32
+var f4min = -math.MaxFloat32
+var timemax = time.Unix(math.MaxInt64/2, 0)
+
+func li1(v any) (out i1) {
+	return i1(reflect.ValueOf(v).Len())
+}
+
+func li2(v any) (out i2) {
+	return i2(reflect.ValueOf(v).Len())
+}
+
+func li4(v any) (out i4) {
+	return i4(reflect.ValueOf(v).Len())
+}
+
+func li8(v any) (out i8) {
+	return i8(reflect.ValueOf(v).Len())
+}
+
+func lu1(v any) (out u1) {
+	return u1(reflect.ValueOf(v).Len())
+}
+
+func lu2(v any) (out u2) {
+	return u2(reflect.ValueOf(v).Len())
+}
+
+func lu4(v any) (out u4) {
+	return u4(reflect.ValueOf(v).Len())
+}
+
+func lu8(v any) (out u8) {
+	return u8(reflect.ValueOf(v).Len())
+}
+
+func lU(v any) (out U) {
+	return U(reflect.ValueOf(v).Len())
+}
+
+func i1m(in i1) (out *byte) {
+	return (*byte)(unsafe.Pointer(&in))
+}
+func i2m(in i2) (out *byte) {
+	return (*byte)(unsafe.Pointer(&in))
+}
+func i4m(in i4) (out *byte) {
+	return (*byte)(unsafe.Pointer(&in))
+}
+func i8m(in i8) (out *byte) {
+	return (*byte)(unsafe.Pointer(&in))
+}
+func u1m(in u1) (out *byte) {
+	return (*byte)(unsafe.Pointer(&in))
+}
+func u2m(in u2) (out *byte) {
+	return (*byte)(unsafe.Pointer(&in))
+}
+func u4m(in u4) (out *byte) {
+	return (*byte)(unsafe.Pointer(&in))
+}
+func u8m(in u8) (out *byte) {
+	return (*byte)(unsafe.Pointer(&in))
+}
+func f4m(in f4) (out *byte) {
+	return (*byte)(unsafe.Pointer(&in))
+}
+func f8m(in f8) (out *byte) {
+	return (*byte)(unsafe.Pointer(&in))
+}
+func Im(in I) (out *byte) {
+	return (*byte)(unsafe.Pointer(&in))
+}
+func Um(in U) (out *byte) {
+	return (*byte)(unsafe.Pointer(&in))
+}
+func i1i1(in i1) (out i1) {
+	return i1(in)
+}
+func i1i2(in i1) (out i2) {
+	return i2(in)
+}
+func i1i4(in i1) (out i4) {
+	return i4(in)
+}
+func i1i8(in i1) (out i8) {
+	return i8(in)
+}
+func i1u1(in i1) (out u1) {
+	return u1(in)
+}
+func i1u2(in i1) (out u2) {
+	return u2(in)
+}
+func i1u4(in i1) (out u4) {
+	return u4(in)
+}
+func i1u8(in i1) (out u8) {
+	return u8(in)
+}
+func i1f4(in i1) (out f4) {
+	return f4(in)
+}
+func i1f8(in i1) (out f8) {
+	return f8(in)
+}
+func i1I(in i1) (out I) {
+	return I(in)
+}
+func i1U(in i1) (out U) {
+	return U(in)
+}
+func i1s(in i1) (out s) {
+	return s(in)
+}
+func i1b(in i1) (out b) {
+	return in != 0
+}
+func i1I1(in i1) (out I1) {
+	return I1{in}
+}
+func i1I2(in i1) (out I2) {
+	return I2{i2(in)}
+}
+func i1I4(in i1) (out I4) {
+	return I4{i4(in)}
+}
+func i1I8(in i1) (out I8) {
+	return I8{i8(in)}
+}
+func i1U1(in i1) (out U1) {
+	return U1{u1(in)}
+}
+func i1U2(in i1) (out U2) {
+	return U2{u2(in)}
+}
+func i1U4(in i1) (out U4) {
+	return U4{u4(in)}
+}
+func i1U8(in i1) (out U8) {
+	return U8{u8(in)}
+}
+func i1F4(in i1) (out F4) {
+	return F4{f4(in)}
+}
+func i1F8(in i1) (out F8) {
+	return F8{f8(in)}
+}
+func i1Il(in i1) (out Il) {
+	return Il{I(in)}
+}
+func i1Ul(in i1) (out Ul) {
+	return Ul{U(in)}
+}
+func i1S(in i1) (out S) {
+	return S{strconv.FormatInt(i8(in), 10)}
+}
+func i1B(in i1) (out B) {
+	return B{in != 0}
+}
+func i1h(in i1) (out string) {
+	return spf(2, '0', strconv.FormatInt(i8(in), 16))
+}
+func i1bit(in i1) (out string) {
+	return fmt.Sprintf("%08b", in)
+}
+func i2i1(in i2) (out i1) {
+	return i1(in)
+}
+func i2i2(in i2) (out i2) {
+	return i2(in)
+}
+func i2i4(in i2) (out i4) {
+	return i4(in)
+}
+func i2i8(in i2) (out i8) {
+	return i8(in)
+}
+func i2u1(in i2) (out u1) {
+	return u1(in)
+}
+func i2u2(in i2) (out u2) {
+	return u2(in)
+}
+func i2u4(in i2) (out u4) {
+	return u4(in)
+}
+func i2u8(in i2) (out u8) {
+	return u8(in)
+}
+func i2f4(in i2) (out f4) {
+	return f4(in)
+}
+func i2f8(in i2) (out f8) {
+	return f8(in)
+}
+func i2I(in i2) (out I) {
+	return I(in)
+}
+func i2U(in i2) (out U) {
+	return U(in)
+}
+func i2s(in i2) (out s) {
+	return s(in)
+}
+func i2b(in i2) (out b) {
+	return in != 0
+}
+func i2I1(in i2) (out I1) {
+	return I1{i1(in)}
+}
+func i2I2(in i2) (out I2) {
+	return I2{i2(in)}
+}
+func i2I4(in i2) (out I4) {
+	return I4{i4(in)}
+}
+func i2I8(in i2) (out I8) {
+	return I8{i8(in)}
+}
+func i2U1(in i2) (out U1) {
+	return U1{u1(in)}
+}
+func i2U2(in i2) (out U2) {
+	return U2{u2(in)}
+}
+func i2U4(in i2) (out U4) {
+	return U4{u4(in)}
+}
+func i2U8(in i2) (out U8) {
+	return U8{u8(in)}
+}
+func i2F4(in i2) (out F4) {
+	return F4{f4(in)}
+}
+func i2F8(in i2) (out F8) {
+	return F8{f8(in)}
+}
+func i2Il(in i2) (out Il) {
+	return Il{I(in)}
+}
+func i2Ul(in i2) (out Ul) {
+	return Ul{U(in)}
+}
+func i2S(in i2) (out S) {
+	return S{strconv.FormatInt(i8(in), 10)}
+}
+func i2B(in i2) (out B) {
+	return B{in != 0}
+}
+func i2h(in i2) (out string) {
+	return spf(4, '0', strconv.FormatInt(i8(in), 16))
+}
+func i2bit(in i2) (out string) {
+	return fmt.Sprintf("%016b", in)
+}
+func i4i1(in i4) (out i1) {
+	return i1(in)
+}
+func i4i2(in i4) (out i2) {
+	return i2(in)
+}
+func i4i4(in i4) (out i4) {
+	return i4(in)
+}
+func i4i8(in i4) (out i8) {
+	return i8(in)
+}
+func i4u1(in i4) (out u1) {
+	return u1(in)
+}
+func i4u2(in i4) (out u2) {
+	return u2(in)
+}
+func i4u4(in i4) (out u4) {
+	return u4(in)
+}
+func i4u8(in i4) (out u8) {
+	return u8(in)
+}
+func i4f4(in i4) (out f4) {
+	return f4(in)
+}
+func i4f8(in i4) (out f8) {
+	return f8(in)
+}
+func i4I(in i4) (out I) {
+	return I(in)
+}
+func i4U(in i4) (out U) {
+	return U(in)
+}
+func i4s(in i4) (out s) {
+	return s(in)
+}
+func i4b(in i4) (out b) {
+	return in != 0
+}
+func i4I1(in i4) (out I1) {
+	return I1{i1(in)}
+}
+func i4I2(in i4) (out I2) {
+	return I2{i2(in)}
+}
+func i4I4(in i4) (out I4) {
+	return I4{i4(in)}
+}
+func i4I8(in i4) (out I8) {
+	return I8{i8(in)}
+}
+func i4U1(in i4) (out U1) {
+	return U1{u1(in)}
+}
+func i4U2(in i4) (out U2) {
+	return U2{u2(in)}
+}
+func i4U4(in i4) (out U4) {
+	return U4{u4(in)}
+}
+func i4U8(in i4) (out U8) {
+	return U8{u8(in)}
+}
+func i4F4(in i4) (out F4) {
+	return F4{f4(in)}
+}
+func i4F8(in i4) (out F8) {
+	return F8{f8(in)}
+}
+func i4Il(in i4) (out Il) {
+	return Il{I(in)}
+}
+func i4Ul(in i4) (out Ul) {
+	return Ul{U(in)}
+}
+func i4S(in i4) (out S) {
+	return S{strconv.FormatInt(i8(in), 10)}
+}
+func i4B(in i4) (out B) {
+	return B{in != 0}
+}
+func i4h(in i4) (out string) {
+	return spf(8, '0', strconv.FormatInt(i8(in), 16))
+}
+func i4bit(in i4) (out string) {
+	return fmt.Sprintf("%032b", in)
+}
+func i8i1(in i8) (out i1) {
+	return i1(in)
+}
+func i8i2(in i8) (out i2) {
+	return i2(in)
+}
+func i8i4(in i8) (out i4) {
+	return i4(in)
+}
+func i8i8(in i8) (out i8) {
+	return i8(in)
+}
+func i8u1(in i8) (out u1) {
+	return u1(in)
+}
+func i8u2(in i8) (out u2) {
+	return u2(in)
+}
+func i8u4(in i8) (out u4) {
+	return u4(in)
+}
+func i8u8(in i8) (out u8) {
+	return u8(in)
+}
+func i8f4(in i8) (out f4) {
+	return f4(in)
+}
+func i8f8(in i8) (out f8) {
+	return f8(in)
+}
+func i8I(in i8) (out I) {
+	return I(in)
+}
+func i8U(in i8) (out U) {
+	return U(in)
+}
+func i8s(in i8) (out s) {
+	return strconv.FormatInt(i8(in), 10)
+}
+func i8b(in i8) (out b) {
+	return in != 0
+}
+func i8I1(in i8) (out I1) {
+	return I1{i1(in)}
+}
+func i8I2(in i8) (out I2) {
+	return I2{i2(in)}
+}
+func i8I4(in i8) (out I4) {
+	return I4{i4(in)}
+}
+func i8I8(in i8) (out I8) {
+	return I8{i8(in)}
+}
+func i8U1(in i8) (out U1) {
+	return U1{u1(in)}
+}
+func i8U2(in i8) (out U2) {
+	return U2{u2(in)}
+}
+func i8U4(in i8) (out U4) {
+	return U4{u4(in)}
+}
+func i8U8(in i8) (out U8) {
+	return U8{u8(in)}
+}
+func i8F4(in i8) (out F4) {
+	return F4{f4(in)}
+}
+func i8F8(in i8) (out F8) {
+	return F8{f8(in)}
+}
+func i8Il(in i8) (out Il) {
+	return Il{I(in)}
+}
+func i8Ul(in i8) (out Ul) {
+	return Ul{U(in)}
+}
+func i8S(in i8) (out S) {
+	return S{strconv.FormatInt(i8(in), 10)}
+}
+func i8B(in i8) (out B) {
+	return B{in != 0}
+}
+func i8h(in i8) (out string) {
+	return spf(16, '0', strconv.FormatInt(i8(in), 16))
+}
+func i8bit(in i8) (out string) {
+	return fmt.Sprintf("%064b", in)
+}
+func u1i1(in u1) (out i1) {
+	return i1(in)
+}
+func u1i2(in u1) (out i2) {
+	return i2(in)
+}
+func u1i4(in u1) (out i4) {
+	return i4(in)
+}
+func u1i8(in u1) (out i8) {
+	return i8(in)
+}
+func u1u1(in u1) (out u1) {
+	return u1(in)
+}
+func u1u2(in u1) (out u2) {
+	return u2(in)
+}
+func u1u4(in u1) (out u4) {
+	return u4(in)
+}
+func u1u8(in u1) (out u8) {
+	return u8(in)
+}
+func u1f4(in u1) (out f4) {
+	return f4(in)
+}
+func u1f8(in u1) (out f8) {
+	return f8(in)
+}
+func u1I(in u1) (out I) {
+	return I(in)
+}
+func u1U(in u1) (out U) {
+	return U(in)
+}
+func u1s(in u1) (out s) {
+	return s(in)
+}
+func u1b(in u1) (out b) {
+	return in != 0
+}
+func u1I1(in u1) (out I1) {
+	return I1{i1(in)}
+}
+func u1I2(in u1) (out I2) {
+	return I2{i2(in)}
+}
+func u1I4(in u1) (out I4) {
+	return I4{i4(in)}
+}
+func u1I8(in u1) (out I8) {
+	return I8{i8(in)}
+}
+func u1U1(in u1) (out U1) {
+	return U1{u1(in)}
+}
+func u1U2(in u1) (out U2) {
+	return U2{u2(in)}
+}
+func u1U4(in u1) (out U4) {
+	return U4{u4(in)}
+}
+func u1U8(in u1) (out U8) {
+	return U8{u8(in)}
+}
+func u1F4(in u1) (out F4) {
+	return F4{f4(in)}
+}
+func u1F8(in u1) (out F8) {
+	return F8{f8(in)}
+}
+func u1Il(in u1) (out Il) {
+	return Il{I(in)}
+}
+func u1Ul(in u1) (out Ul) {
+	return Ul{U(in)}
+}
+func u1S(in u1) (out S) {
+	return S{strconv.FormatUint(u8(in), 10)}
+}
+func u1B(in u1) (out B) {
+	return B{in != 0}
+}
+func u1h(in u1) (out string) {
+	return spf(2, '0', strconv.FormatUint(u8(in), 16))
+}
+func u1bit(in u1) (out string) {
+	return fmt.Sprintf("%08b", in)
+}
+func u2i1(in u2) (out i1) {
+	return i1(in)
+}
+func u2i2(in u2) (out i2) {
+	return i2(in)
+}
+func u2i4(in u2) (out i4) {
+	return i4(in)
+}
+func u2i8(in u2) (out i8) {
+	return i8(in)
+}
+func u2u1(in u2) (out u1) {
+	return u1(in)
+}
+func u2u2(in u2) (out u2) {
+	return u2(in)
+}
+func u2u4(in u2) (out u4) {
+	return u4(in)
+}
+func u2u8(in u2) (out u8) {
+	return u8(in)
+}
+func u2f4(in u2) (out f4) {
+	return f4(in)
+}
+func u2f8(in u2) (out f8) {
+	return f8(in)
+}
+func u2I(in u2) (out I) {
+	return I(in)
+}
+func u2U(in u2) (out U) {
+	return U(in)
+}
+func u2s(in u2) (out s) {
+	return strconv.FormatUint(u8(in), 10)
+}
+func u2b(in u2) (out b) {
+	return in != 0
+}
+func u2I1(in u2) (out I1) {
+	return I1{i1(in)}
+}
+func u2I2(in u2) (out I2) {
+	return I2{i2(in)}
+}
+func u2I4(in u2) (out I4) {
+	return I4{i4(in)}
+}
+func u2I8(in u2) (out I8) {
+	return I8{i8(in)}
+}
+func u2U1(in u2) (out U1) {
+	return U1{u1(in)}
+}
+func u2U2(in u2) (out U2) {
+	return U2{u2(in)}
+}
+func u2U4(in u2) (out U4) {
+	return U4{u4(in)}
+}
+func u2U8(in u2) (out U8) {
+	return U8{u8(in)}
+}
+func u2F4(in u2) (out F4) {
+	return F4{f4(in)}
+}
+func u2F8(in u2) (out F8) {
+	return F8{f8(in)}
+}
+func u2Il(in u2) (out Il) {
+	return Il{I(in)}
+}
+func u2Ul(in u2) (out Ul) {
+	return Ul{U(in)}
+}
+func u2S(in u2) (out S) {
+	return S{strconv.FormatUint(u8(in), 10)}
+}
+func u2B(in u2) (out B) {
+	return B{in != 0}
+}
+func u2h(in u2) (out string) {
+	return spf(4, '0', strconv.FormatUint(u8(in), 16))
+}
+func u2bit(in u2) (out string) {
+	return fmt.Sprintf("%016b", in)
+}
+func u4i1(in u4) (out i1) {
+	return i1(in)
+}
+func u4i2(in u4) (out i2) {
+	return i2(in)
+}
+func u4i4(in u4) (out i4) {
+	return i4(in)
+}
+func u4i8(in u4) (out i8) {
+	return i8(in)
+}
+func u4u1(in u4) (out u1) {
+	return u1(in)
+}
+func u4u2(in u4) (out u2) {
+	return u2(in)
+}
+func u4u4(in u4) (out u4) {
+	return u4(in)
+}
+func u4u8(in u4) (out u8) {
+	return u8(in)
+}
+func u4f4(in u4) (out f4) {
+	return f4(in)
+}
+func u4f8(in u4) (out f8) {
+	return f8(in)
+}
+func u4I(in u4) (out I) {
+	return I(in)
+}
+func u4U(in u4) (out U) {
+	return U(in)
+}
+func u4s(in u4) (out s) {
+	return s(in)
+}
+func u4b(in u4) (out b) {
+	return in != 0
+}
+func u4I1(in u4) (out I1) {
+	return I1{i1(in)}
+}
+func u4I2(in u4) (out I2) {
+	return I2{i2(in)}
+}
+func u4I4(in u4) (out I4) {
+	return I4{i4(in)}
+}
+func u4I8(in u4) (out I8) {
+	return I8{i8(in)}
+}
+func u4U1(in u4) (out U1) {
+	return U1{u1(in)}
+}
+func u4U2(in u4) (out U2) {
+	return U2{u2(in)}
+}
+func u4U4(in u4) (out U4) {
+	return U4{u4(in)}
+}
+func u4U8(in u4) (out U8) {
+	return U8{u8(in)}
+}
+func u4F4(in u4) (out F4) {
+	return F4{f4(in)}
+}
+func u4F8(in u4) (out F8) {
+	return F8{f8(in)}
+}
+func u4Il(in u4) (out Il) {
+	return Il{I(in)}
+}
+func u4Ul(in u4) (out Ul) {
+	return Ul{U(in)}
+}
+func u4S(in u4) (out S) {
+	return S{strconv.FormatUint(u8(in), 10)}
+}
+func u4B(in u4) (out B) {
+	return B{in != 0}
+}
+func u4h(in u4) (out string) {
+	return spf(8, '0', strconv.FormatUint(u8(in), 16))
+}
+func u4bit(in u4) (out string) {
+	return fmt.Sprintf("%032b", in)
+}
+func u8i1(in u8) (out i1) {
+	return i1(in)
+}
+func u8i2(in u8) (out i2) {
+	return i2(in)
+}
+func u8i4(in u8) (out i4) {
+	return i4(in)
+}
+func u8i8(in u8) (out i8) {
+	return i8(in)
+}
+func u8u1(in u8) (out u1) {
+	return u1(in)
+}
+func u8u2(in u8) (out u2) {
+	return u2(in)
+}
+func u8u4(in u8) (out u4) {
+	return u4(in)
+}
+func u8u8(in u8) (out u8) {
+	return u8(in)
+}
+func u8f4(in u8) (out f4) {
+	return f4(in)
+}
+func u8f8(in u8) (out f8) {
+	return f8(in)
+}
+func u8I(in u8) (out I) {
+	return I(in)
+}
+func u8U(in u8) (out U) {
+	return U(in)
+}
+func u8s(in u8) (out s) {
+	return s(in)
+}
+func u8b(in u8) (out b) {
+	return in != 0
+}
+func u8I1(in u8) (out I1) {
+	return I1{i1(in)}
+}
+func u8I2(in u8) (out I2) {
+	return I2{i2(in)}
+}
+func u8I4(in u8) (out I4) {
+	return I4{i4(in)}
+}
+func u8I8(in u8) (out I8) {
+	return I8{i8(in)}
+}
+func u8U1(in u8) (out U1) {
+	return U1{u1(in)}
+}
+func u8U2(in u8) (out U2) {
+	return U2{u2(in)}
+}
+func u8U4(in u8) (out U4) {
+	return U4{u4(in)}
+}
+func u8U8(in u8) (out U8) {
+	return U8{u8(in)}
+}
+func u8F4(in u8) (out F4) {
+	return F4{f4(in)}
+}
+func u8F8(in u8) (out F8) {
+	return F8{f8(in)}
+}
+func u8Il(in u8) (out Il) {
+	return Il{I(in)}
+}
+func u8Ul(in u8) (out Ul) {
+	return Ul{U(in)}
+}
+func u8S(in u8) (out S) {
+	return S{strconv.FormatUint(u8(in), 10)}
+}
+func u8B(in u8) (out B) {
+	return B{in != 0}
+}
+func u8h(in u8) (out string) {
+	return spf(16, '0', strconv.FormatUint(u8(in), 16))
+}
+func u8bit(in u8) (out string) {
+	return fmt.Sprintf("%064b", in)
+}
+func f4i1(in f4) (out i1) {
+	return i1(in)
+}
+func f4i2(in f4) (out i2) {
+	return i2(in)
+}
+func f4i4(in f4) (out i4) {
+	return i4(in)
+}
+func f4i8(in f4) (out i8) {
+	return i8(in)
+}
+func f4u1(in f4) (out u1) {
+	return u1(in)
+}
+func f4u2(in f4) (out u2) {
+	return u2(in)
+}
+func f4u4(in f4) (out u4) {
+	return u4(in)
+}
+func f4u8(in f4) (out u8) {
+	return u8(in)
+}
+func f4f4(in f4) (out f4) {
+	return f4(in)
+}
+func f4f8(in f4) (out f8) {
+	return f8(in)
+}
+func f4I(in f4) (out I) {
+	return I(in)
+}
+func f4U(in f4) (out U) {
+	return U(in)
+}
+func f4s(in f4) (out s) {
+	return strconv.FormatFloat(float64(in), 'g', 7, 32)
+}
+func f4b(in f4) (out b) {
+	return f4eq(in, 0, 1e-7)
+}
+func f4I1(in f4) (out I1) {
+	return I1{i1(in)}
+}
+func f4I2(in f4) (out I2) {
+	return I2{i2(in)}
+}
+func f4I4(in f4) (out I4) {
+	return I4{i4(in)}
+}
+func f4I8(in f4) (out I8) {
+	return I8{i8(in)}
+}
+func f4U1(in f4) (out U1) {
+	return U1{u1(in)}
+}
+func f4U2(in f4) (out U2) {
+	return U2{u2(in)}
+}
+func f4U4(in f4) (out U4) {
+	return U4{u4(in)}
+}
+func f4U8(in f4) (out U8) {
+	return U8{u8(in)}
+}
+func f4F4(in f4) (out F4) {
+	return F4{f4(in)}
+}
+func f4F8(in f4) (out F8) {
+	return F8{f8(in)}
+}
+func f4Il(in f4) (out Il) {
+	return Il{I(in)}
+}
+func f4Ul(in f4) (out Ul) {
+	return Ul{U(in)}
+}
+func f4S(in f4) (out S) {
+	return S{strconv.FormatFloat(float64(in), 'g', 7, 32)}
+}
+func f4B(in f4) (out B) {
+	return B{f4eq(in, 0, 1e-7)}
+}
+func f4h(in f4) (out string) {
+	return spf(8, '0', strconv.FormatUint(u8(math.Float32bits(in)), 16))
+}
+func f4bit(in f4) (out string) {
+	return fmt.Sprintf("%032b", math.Float32bits(in))
+}
+func f8i1(in f8) (out i1) {
+	return i1(in)
+}
+func f8i2(in f8) (out i2) {
+	return i2(in)
+}
+func f8i4(in f8) (out i4) {
+	return i4(in)
+}
+func f8i8(in f8) (out i8) {
+	return i8(in)
+}
+func f8u1(in f8) (out u1) {
+	return u1(in)
+}
+func f8u2(in f8) (out u2) {
+	return u2(in)
+}
+func f8u4(in f8) (out u4) {
+	return u4(in)
+}
+func f8u8(in f8) (out u8) {
+	return u8(in)
+}
+func f8f4(in f8) (out f4) {
+	return f4(in)
+}
+func f8f8(in f8) (out f8) {
+	return f8(in)
+}
+func f8I(in f8) (out I) {
+	return I(in)
+}
+func f8U(in f8) (out U) {
+	return U(in)
+}
+func f8s(in f8) (out s) {
+	return strconv.FormatFloat(float64(in), 'g', 16, 64)
+}
+func f8b(in f8) (out b) {
+	return f8eq(in, 0, 1e-16)
+}
+func f8I1(in f8) (out I1) {
+	return I1{i1(in)}
+}
+func f8I2(in f8) (out I2) {
+	return I2{i2(in)}
+}
+func f8I4(in f8) (out I4) {
+	return I4{i4(in)}
+}
+func f8I8(in f8) (out I8) {
+	return I8{i8(in)}
+}
+func f8U1(in f8) (out U1) {
+	return U1{u1(in)}
+}
+func f8U2(in f8) (out U2) {
+	return U2{u2(in)}
+}
+func f8U4(in f8) (out U4) {
+	return U4{u4(in)}
+}
+func f8U8(in f8) (out U8) {
+	return U8{u8(in)}
+}
+func f8F4(in f8) (out F4) {
+	return F4{f4(in)}
+}
+func f8F8(in f8) (out F8) {
+	return F8{f8(in)}
+}
+func f8Il(in f8) (out Il) {
+	return Il{I(in)}
+}
+func f8Ul(in f8) (out Ul) {
+	return Ul{U(in)}
+}
+func f8S(in f8) (out S) {
+	return S{strconv.FormatFloat(float64(in), 'g', 16, 64)}
+}
+func f8B(in f8) (out B) {
+	return B{f8eq(in, 0, 1e-16)}
+}
+func f8h(in f8) (out string) {
+	return spf(16, '0', strconv.FormatUint(u8(math.Float64bits(in)), 16))
+}
+func f8bit(in f8) (out string) {
+	return fmt.Sprintf("%064b", math.Float64bits(in))
+}
+func Ii1(in I) (out i1) {
+	return i1(in)
+}
+func Ii2(in I) (out i2) {
+	return i2(in)
+}
+func Ii4(in I) (out i4) {
+	return i4(in)
+}
+func Ii8(in I) (out i8) {
+	return i8(in)
+}
+func Iu1(in I) (out u1) {
+	return u1(in)
+}
+func Iu2(in I) (out u2) {
+	return u2(in)
+}
+func Iu4(in I) (out u4) {
+	return u4(in)
+}
+func Iu8(in I) (out u8) {
+	return u8(in)
+}
+func If4(in I) (out f4) {
+	return f4(in)
+}
+func If8(in I) (out f8) {
+	return f8(in)
+}
+func II(in I) (out I) {
+	return I(in)
+}
+func IU(in I) (out U) {
+	return U(in)
+}
+func Is(in I) (out s) {
+	return strconv.FormatInt(i8(in),10)
+}
+func Ib(in I) (out b) {
+	return in != 0
+}
+func II1(in I) (out I1) {
+	return I1{i1(in)}
+}
+func II2(in I) (out I2) {
+	return I2{i2(in)}
+}
+func II4(in I) (out I4) {
+	return I4{i4(in)}
+}
+func II8(in I) (out I8) {
+	return I8{i8(in)}
+}
+func IU1(in I) (out U1) {
+	return U1{u1(in)}
+}
+func IU2(in I) (out U2) {
+	return U2{u2(in)}
+}
+func IU4(in I) (out U4) {
+	return U4{u4(in)}
+}
+func IU8(in I) (out U8) {
+	return U8{u8(in)}
+}
+func IF4(in I) (out F4) {
+	return F4{f4(in)}
+}
+func IF8(in I) (out F8) {
+	return F8{f8(in)}
+}
+func IIl(in I) (out Il) {
+	return Il{I(in)}
+}
+func IUl(in I) (out Ul) {
+	return Ul{U(in)}
+}
+func IS(in I) (out S) {
+	return S{strconv.FormatInt(i8(in), 10)}
+}
+func IB(in I) (out B) {
+	return B{in != 0}
+}
+func Ih(in I) (out string) {
+	return spf(16, '0', strconv.FormatInt(i8(in), 16))
+}
+func Ibit(in I) (out string) {
+	return fmt.Sprintf("%064b", in)
+}
+func Ui1(in U) (out i1) {
+	return i1(in)
+}
+func Ui2(in U) (out i2) {
+	return i2(in)
+}
+func Ui4(in U) (out i4) {
+	return i4(in)
+}
+func Ui8(in U) (out i8) {
+	return i8(in)
+}
+func Uu1(in U) (out u1) {
+	return u1(in)
+}
+func Uu2(in U) (out u2) {
+	return u2(in)
+}
+func Uu4(in U) (out u4) {
+	return u4(in)
+}
+func Uu8(in U) (out u8) {
+	return u8(in)
+}
+func Uf4(in U) (out f4) {
+	return f4(in)
+}
+func Uf8(in U) (out f8) {
+	return f8(in)
+}
+func UI(in U) (out I) {
+	return I(in)
+}
+func UU(in U) (out U) {
+	return U(in)
+}
+func Us(in U) (out s) {
+	return strconv.FormatUint(u8(in), 10)
+}
+func Ub(in U) (out b) {
+	return in != 0
+}
+func UI1(in U) (out I1) {
+	return I1{i1(in)}
+}
+func UI2(in U) (out I2) {
+	return I2{i2(in)}
+}
+func UI4(in U) (out I4) {
+	return I4{i4(in)}
+}
+func UI8(in U) (out I8) {
+	return I8{i8(in)}
+}
+func UU1(in U) (out U1) {
+	return U1{u1(in)}
+}
+func UU2(in U) (out U2) {
+	return U2{u2(in)}
+}
+func UU4(in U) (out U4) {
+	return U4{u4(in)}
+}
+func UU8(in U) (out U8) {
+	return U8{u8(in)}
+}
+func UF4(in U) (out F4) {
+	return F4{f4(in)}
+}
+func UF8(in U) (out F8) {
+	return F8{f8(in)}
+}
+func UIl(in U) (out Il) {
+	return Il{I(in)}
+}
+func UUl(in U) (out Ul) {
+	return Ul{U(in)}
+}
+func US(in U) (out S) {
+	return S{strconv.FormatUint(u8(in), 10)}
+}
+func UB(in U) (out B) {
+	return B{in != 0}
+}
+func Uh(in U) (out string) {
+	return spf(16, '0', strconv.FormatUint(u8(in), 10))
+}
+func Ubit(in U) (out string) {
+	return fmt.Sprintf("%064b", in)
+}
+func si1(in s) (out i1) {
+	val, _ := strconv.ParseInt(in, 10, 32)
+	return i1(val)
+}
+func si2(in s) (out i2) {
+	val, _ := strconv.ParseInt(in, 10, 32)
+	return i2(val)
+}
+func si4(in s) (out i4) {
+	val, _ := strconv.ParseInt(in, 10, 32)
+	return i4(val)
+}
+func si8(in s) (out i8) {
+	val, _ := strconv.ParseInt(in, 10, 64)
+	return i8(val)
+}
+func su1(in s) (out u1) {
+	val, _ := strconv.ParseUint(in, 10, 32)
+	return u1(val)
+}
+func su2(in s) (out u2) {
+	val, _ := strconv.ParseUint(in, 10, 32)
+	return u2(val)
+}
+func su4(in s) (out u4) {
+	val, _ := strconv.ParseUint(in, 10, 32)
+	return u4(val)
+}
+func su8(in s) (out u8) {
+	val, _ := strconv.ParseUint(in, 10, 64)
+	return u8(val)
+}
+func sf4(in s) (out f4) {
+	val, _ := strconv.ParseFloat(in, 32)
+	return f4(val)
+}
+func sf8(in s) (out f8) {
+	val, _ := strconv.ParseFloat(in, 64)
+	return f8(val)
+}
+func sI(in s) (out I) {
+	val, _ := strconv.ParseInt(in, 10, 64)
+	return I(val)
+}
+func sU(in s) (out U) {
+	val, _ := strconv.ParseUint(in, 10, 64)
+	return U(val)
+}
+func ss(in s) (out s) {
+	return s(in)
+}
+func sb(in s) (out b) {
+	if in == "true" {
+		return true
+	}
+	return false
+}
+func sI1(in s) (out I1) {
+	tv := []byte{}
+	for i := 0; i < len(in); i += 1 {
+		if isd(in[i]) {
+			tv = append(tv, in[i])
+		} else {
+			if len(tv) > 0 {
+				val, _ := strconv.ParseInt(s(tv), 10, 32)
+				out = append(out, i1(val))
+				tv = tv[:0]
+			}
+		}
+	}
+	return out
+}
+func sI2(in s) (out I2) {
+	tv := []byte{}
+	for i := 0; i < len(in); i += 1 {
+		if isd(in[i]) {
+			tv = append(tv, in[i])
+		} else {
+			if len(tv) > 0 {
+				val, _ := strconv.ParseInt(s(tv), 10, 32)
+				out = append(out, i2(val))
+				tv = tv[:0]
+			}
+		}
+	}
+	return out
+}
+func sI4(in s) (out I4) {
+	tv := []byte{}
+	for i := 0; i < len(in); i += 1 {
+		if isd(in[i]) {
+			tv = append(tv, in[i])
+		} else {
+			if len(tv) > 0 {
+				val, _ := strconv.ParseInt(s(tv), 10, 32)
+				out = append(out, i4(val))
+				tv = tv[:0]
+			}
+		}
+	}
+	return out
+}
+func sI8(in s) (out I8) {
+	tv := []byte{}
+	for i := 0; i < len(in); i += 1 {
+		if isd(in[i]) {
+			tv = append(tv, in[i])
+		} else {
+			if len(tv) > 0 {
+				val, _ := strconv.ParseInt(s(tv), 10, 64)
+				out = append(out, i8(val))
+				tv = tv[:0]
+			}
+		}
+	}
+	return out
+}
+func sU1(in s) (out U1) {
+	tv := []byte{}
+	for i := 0; i < len(in); i += 1 {
+		if isd(in[i]) {
+			tv = append(tv, in[i])
+		} else {
+			if len(tv) > 0 {
+				val, _ := strconv.ParseUint(s(tv), 10, 32)
+				out = append(out, u1(val))
+				tv = tv[:0]
+			}
+		}
+	}
+	return out
+}
+func sU2(in s) (out U2) {
+	tv := []byte{}
+	for i := 0; i < len(in); i += 1 {
+		if isd(in[i]) {
+			tv = append(tv, in[i])
+		} else {
+			if len(tv) > 0 {
+				val, _ := strconv.ParseUint(s(tv), 10, 32)
+				out = append(out, u2(val))
+				tv = tv[:0]
+			}
+		}
+	}
+	return out
+}
+func sU4(in s) (out U4) {
+	tv := []byte{}
+	for i := 0; i < len(in); i += 1 {
+		if isd(in[i]) {
+			tv = append(tv, in[i])
+		} else {
+			if len(tv) > 0 {
+				val, _ := strconv.ParseUint(s(tv), 10, 32)
+				out = append(out, u4(val))
+				tv = tv[:0]
+			}
+		}
+	}
+	return out
+}
+func sU8(in s) (out U8) {
+	tv := []byte{}
+	for i := 0; i < len(in); i += 1 {
+		if isd(in[i]) {
+			tv = append(tv, in[i])
+		} else {
+			if len(tv) > 0 {
+				val, _ := strconv.ParseUint(s(tv), 10, 64)
+				out = append(out, u8(val))
+				tv = tv[:0]
+			}
+		}
+	}
+	return out
+}
+func sF4(in s) (out F4) {
+	tv := []byte{}
+	bhavedot := false
+	for i := 0; i < len(in); i += 1 {
+		if isd(in[i]) {
+			tv = append(tv, in[i])
+			if bhavedot == false && i+1 < len(in) && in[i+1] == '.' {
+				tv = append(tv, '.')
+				i += 1
+			}
+		} else {
+			if len(tv) > 0 {
+				val, _ := strconv.ParseFloat(s(tv), 32)
+				out = append(out, f4(val))
+				tv = tv[:0]
+			}
+		}
+	}
+	return out
+}
+func sF8(in s) (out F8) {
+	tv := []byte{}
+	bhavedot := false
+	for i := 0; i < len(in); i += 1 {
+		if isd(in[i]) {
+			tv = append(tv, in[i])
+			if bhavedot == false && i+1 < len(in) && in[i+1] == '.' {
+				tv = append(tv, '.')
+				i += 1
+			}
+		} else {
+			if len(tv) > 0 {
+				val, _ := strconv.ParseFloat(s(tv), 64)
+				out = append(out, f8(val))
+				tv = tv[:0]
+			}
+		}
+	}
+	return out
+}
+func sIl(in s) (out Il) {
+	tv := []byte{}
+	for i := 0; i < len(in); i += 1 {
+		if isd(in[i]) {
+			tv = append(tv, in[i])
+		} else {
+			if len(tv) > 0 {
+				val, _ := strconv.ParseInt(s(tv), 10, 64)
+				out = append(out, I(val))
+				tv = tv[:0]
+			}
+		}
+	}
+	return out
+}
+func sUl(in s) (out Ul) {
+	tv := []byte{}
+	for i := 0; i < len(in); i += 1 {
+		if isd(in[i]) {
+			tv = append(tv, in[i])
+		} else {
+			if len(tv) > 0 {
+				val, _ := strconv.ParseUint(s(tv), 10, 64)
+				out = append(out, U(val))
+				tv = tv[:0]
+			}
+		}
+	}
+	return out
+}
+func sS(in s) (out S) {
+	return S{(in)}
+}
+func sB(in s) (out B) {
+	return B{in == "true"}
+}
+func sh(in s) (out string) {
+	val := []byte{}
+	for i := 0; i < len(in); i += 1 {
+		val = append(val, U1(fmt.Sprintf("%02x", in[i]))...)
+	}
+	return s(val)
+}
+func sbit(in s) (out string) {
+	val := []byte{}
+	for i := 0; i < len(in); i += 1 {
+		val = append(val, U1(fmt.Sprintf("%08b", in[i]))...)
+	}
+	return s(val)
+}
+func bi1(in b) (out i1) {
+	if in {
+		return 1
+	}
+	return 0
+}
+func bi2(in b) (out i2) {
+	if in {
+		return 1
+	}
+	return 0
+}
+func bi4(in b) (out i4) {
+	if in {
+		return 1
+	}
+	return 0
+}
+func bi8(in b) (out i8) {
+	if in {
+		return 1
+	}
+	return 0
+}
+func bu1(in b) (out u1) {
+	if in {
+		return 1
+	}
+	return 0
+}
+func bu2(in b) (out u2) {
+	if in {
+		return 1
+	}
+	return 0
+}
+func bu4(in b) (out u4) {
+	if in {
+		return 1
+	}
+	return 0
+}
+func bu8(in b) (out u8) {
+	if in {
+		return 1
+	}
+	return 0
+}
+func bf4(in b) (out f4) {
+	if in {
+		return 1
+	}
+	return 0
+}
+func bf8(in b) (out f8) {
+	if in {
+		return 1
+	}
+	return 0
+}
+func bI(in b) (out I) {
+	if in {
+		return 1
+	}
+	return 0
+}
+func bU(in b) (out U) {
+	if in {
+		return 1
+	}
+	return 0
+}
+func bs(in b) (out s) {
+	if in {
+		return "true"
+	} else {
+		return "false"
+	}
+}
+func bb(in b) (out b) {
+	return b(in)
+}
+func bI1(in b) (out I1) {
+	if in {
+		return I1{1}
+	}
+	return I1{0}
+}
+func bI2(in b) (out I2) {
+	if in {
+		return I2{1}
+	}
+	return I2{0}
+}
+func bI4(in b) (out I4) {
+	if in {
+		return I4{1}
+	}
+	return I4{0}
+}
+func bI8(in b) (out I8) {
+	if in {
+		return I8{1}
+	}
+	return I8{0}
+}
+func bU1(in b) (out U1) {
+	if in {
+		return U1{1}
+	}
+	return U1{0}
+}
+func bU2(in b) (out U2) {
+	if in {
+		return U2{1}
+	}
+	return U2{0}
+}
+func bU4(in b) (out U4) {
+	if in {
+		return U4{1}
+	}
+	return U4{0}
+}
+func bU8(in b) (out U8) {
+	if in {
+		return U8{1}
+	}
+	return U8{0}
+}
+func bF4(in b) (out F4) {
+	if in {
+		return F4{1}
+	}
+	return F4{0}
+}
+func bF8(in b) (out F8) {
+	if in {
+		return F8{1}
+	}
+	return F8{0}
+}
+func bIl(in b) (out Il) {
+	if in {
+		return Il{1}
+	}
+	return Il{0}
+}
+func bUl(in b) (out Ul) {
+	if in {
+		return Ul{1}
+	}
+	return Ul{0}
+}
+func bS(in b) (out S) {
+	if in {
+		return S{"true"}
+	}
+	return S{"false"}
+}
+func bB(in b) (out B) {
+	return B{in}
+}
+func bh(in b) (out string) {
+	if in {
+		return "01"
+	}
+	return "00"
+}
+func bbit(in b) (out string) {
+	if in {
+		return "00000001"
+	}
+	return "00000000"
+}
+func I1i1(in I1) (out i1) {
+	if len(in) == 1 {
+		return in[0]
+	}
+	panic("error parameter")
+	return out
+}
+func I1i2(in I1) (out i2) {
+	if len(in) == 1 {
+		return i2(in[0])
+	}
+	panic("error parameter")
+	return out
+}
+func I1i4(in I1) (out i4) {
+	if len(in) == 1 {
+		return i4(in[0])
+	}
+	panic("error parameter")
+	return out
+}
+func I1i8(in I1) (out i8) {
+	if len(in) == 1 {
+		return i8(in[0])
+	}
+	panic("error parameter")
+	return out
+}
+func I1u1(in I1) (out u1) {
+	if len(in) == 1 {
+		return u1(in[0])
+	}
+	panic("error parameter")
+	return out
+}
+func I1u2(in I1) (out u2) {
+	if len(in) == 1 {
+		return u2(in[0])
+	}
+	panic("error parameter")
+	return out
+}
+func I1u4(in I1) (out u4) {
+	if len(in) == 1 {
+		return u4(in[0])
+	}
+	panic("error parameter")
+	return out
+}
+func I1u8(in I1) (out u8) {
+	if len(in) == 1 {
+		return u8(in[0])
+	}
+	panic("error parameter")
+	return out
+}
+func I1f4(in I1) (out f4) {
+	if len(in) == 1 {
+		return f4(in[0])
+	}
+	panic("error parameter")
+	return out
+}
+func I1f8(in I1) (out f8) {
+	if len(in) == 1 {
+		return f8(in[0])
+	}
+	panic("error parameter")
+	return out
+}
+func I1I(in I1) (out I) {
+	if len(in) == 1 {
+		return I(in[0])
+	}
+	panic("error parameter")
+	return out
+}
+func I1U(in I1) (out U) {
+	if len(in) == 1 {
+		return U(in[0])
+	}
+	panic("error parameter")
+	return out
+}
+func I1s(in I1) (out s) {
+	if len(in) == 1 {
+		return strconv.FormatInt(i8(in[0]), 10)
+	}
+	panic("error parameter")
+	return out
+}
+func I1b(in I1) (out b) {
+	if len(in) == 1 {
+		return in[0] != 0
+	}
+	panic("error parameter")
+	return out
+}
+func I1I1(in I1) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i1(in[i]))
+	}
+	return out
+}
+func I1I2(in I1) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i2(in[i]))
+	}
+	return out
+}
+func I1I4(in I1) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i4(in[i]))
+	}
+	return out
+}
+func I1I8(in I1) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i8(in[i]))
+	}
+	return out
+}
+func I1U1(in I1) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u1(in[i]))
+	}
+	return out
+}
+func I1U2(in I1) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u2(in[i]))
+	}
+	return out
+}
+func I1U4(in I1) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u4(in[i]))
+	}
+	return out
+}
+func I1U8(in I1) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u8(in[i]))
+	}
+	return out
+}
+func I1F4(in I1) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f4(in[i]))
+	}
+	return out
+}
+func I1F8(in I1) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f8(in[i]))
+	}
+	return out
+}
+func I1Il(in I1) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, I(in[i]))
+	}
+	return out
+}
+func I1Ul(in I1) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, U(in[i]))
+	}
+	return out
+}
+func I1S(in I1) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, strconv.FormatInt(i8(in[i]), 10))
+	}
+	return out
+}
+func I1B(in I1) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i] != 0)
+	}
+	return out
+}
+func I1h(in I1) (out string) {
+	var outv []byte
+	for i := 0; i < len(in); i += 1 {
+		outv = append(outv, U1(i1h(in[i]))...)
+	}
+	return out
+}
+func I1bit(in I1) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(i1bit(in[i]))...)
+	}
+	return s(ov)
+}
+func I2i1(in I2) (out i1) {
+	if len(in) == 1 {
+		return i1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I2i2(in I2) (out i2) {
+	if len(in) == 1 {
+		return i2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I2i4(in I2) (out i4) {
+	if len(in) == 1 {
+		return i4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I2i8(in I2) (out i8) {
+	if len(in) == 1 {
+		return i8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I2u1(in I2) (out u1) {
+	if len(in) == 1 {
+		return u1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I2u2(in I2) (out u2) {
+	if len(in) == 1 {
+		return u2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I2u4(in I2) (out u4) {
+	if len(in) == 1 {
+		return u4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I2u8(in I2) (out u8) {
+	if len(in) == 1 {
+		return u8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I2f4(in I2) (out f4) {
+	if len(in) == 1 {
+		return f4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I2f8(in I2) (out f8) {
+	if len(in) == 1 {
+		return f8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I2I(in I2) (out I) {
+	if len(in) == 1 {
+		return I(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I2U(in I2) (out U) {
+	if len(in) == 1 {
+		return U(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I2s(in I2) (out s) {
+	if len(in) == 1 {
+		return strconv.FormatInt(i8(in[0]), 10)
+	}
+	panic("parameter error")
+	return out
+}
+func I2b(in I2) (out b) {
+	if len(in) == 1 {
+		return in[0] != 0
+	}
+	panic("parameter error")
+	return out
+}
+func I2I1(in I2) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i1(in[i]))
+	}
+	return out
+}
+func I2I2(in I2) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i2(in[i]))
+	}
+	return out
+}
+func I2I4(in I2) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i4(in[i]))
+	}
+	return out
+}
+func I2I8(in I2) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i8(in[i]))
+	}
+	return out
+}
+func I2U1(in I2) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u1(in[i]))
+	}
+	return out
+}
+func I2U2(in I2) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u2(in[i]))
+	}
+	return out
+}
+func I2U4(in I2) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u4(in[i]))
+	}
+	return out
+}
+func I2U8(in I2) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u8(in[i]))
+	}
+	return out
+}
+func I2F4(in I2) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f4(in[i]))
+	}
+	return out
+}
+func I2F8(in I2) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f8(in[i]))
+	}
+	return out
+}
+func I2Il(in I2) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, I(in[i]))
+	}
+	return out
+}
+func I2Ul(in I2) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, U(in[i]))
+	}
+	return out
+}
+func I2S(in I2) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, strconv.FormatInt(i8(in[i]), 10))
+	}
+	return out
+}
+func I2B(in I2) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i] != 0)
+	}
+	return out
+}
+func I2h(in I2) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(i2h(in[i]))...)
+	}
+	return s(ov)
+}
+func I2bit(in I2) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(i2bit(in[i]))...)
+	}
+	return s(ov)
+}
+func I4i1(in I4) (out i1) {
+	if len(in) == 1 {
+		return i1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I4i2(in I4) (out i2) {
+	if len(in) == 1 {
+		return i2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I4i4(in I4) (out i4) {
+	if len(in) == 1 {
+		return i4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I4i8(in I4) (out i8) {
+	if len(in) == 1 {
+		return i8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I4u1(in I4) (out u1) {
+	if len(in) == 1 {
+		return u1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I4u2(in I4) (out u2) {
+	if len(in) == 1 {
+		return u2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I4u4(in I4) (out u4) {
+	if len(in) == 1 {
+		return u4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I4u8(in I4) (out u8) {
+	if len(in) == 1 {
+		return u8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I4f4(in I4) (out f4) {
+	if len(in) == 1 {
+		return f4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I4f8(in I4) (out f8) {
+	if len(in) == 1 {
+		return f8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I4I(in I4) (out I) {
+	if len(in) == 1 {
+		return I(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I4U(in I4) (out U) {
+	if len(in) == 1 {
+		return U(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I4s(in I4) (out s) {
+	if len(in) == 1 {
+		return strconv.FormatInt(i8(in[0]), 10)
+	}
+	panic("parameter error")
+	return out
+}
+func I4b(in I4) (out b) {
+	if len(in) == 1 {
+		return in[0] != 0
+	}
+	panic("parameter error")
+	return out
+}
+func I4I1(in I4) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i1(in[i]))
+	}
+	return out
+}
+func I4I2(in I4) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i2(in[i]))
+	}
+	return out
+}
+func I4I4(in I4) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i4(in[i]))
+	}
+	return out
+}
+func I4I8(in I4) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i8(in[i]))
+	}
+	return out
+}
+func I4U1(in I4) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u1(in[i]))
+	}
+	return out
+}
+func I4U2(in I4) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u2(in[i]))
+	}
+	return out
+}
+func I4U4(in I4) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u4(in[i]))
+	}
+	return out
+}
+func I4U8(in I4) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u8(in[i]))
+	}
+	return out
+}
+func I4F4(in I4) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f4(in[i]))
+	}
+	return out
+}
+func I4F8(in I4) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f8(in[i]))
+	}
+	return out
+}
+func I4Il(in I4) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, I(in[i]))
+	}
+	return out
+}
+func I4Ul(in I4) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, U(in[i]))
+	}
+	return out
+}
+func I4S(in I4) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, strconv.FormatInt(i8(in[i]), 10))
+	}
+	return out
+}
+func I4B(in I4) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i] != 0)
+	}
+	return out
+}
+func I4h(in I4) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(i4h(in[i]))...)
+	}
+	return s(ov)
+}
+func I4bit(in I4) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(i4bit(in[i]))...)
+	}
+	return s(ov)
+}
+func I8i1(in I8) (out i1) {
+	if len(in) == 1 {
+		return i1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I8i2(in I8) (out i2) {
+	if len(in) == 1 {
+		return i2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I8i4(in I8) (out i4) {
+	if len(in) == 1 {
+		return i4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I8i8(in I8) (out i8) {
+	if len(in) == 1 {
+		return i8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I8u1(in I8) (out u1) {
+	if len(in) == 1 {
+		return u1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I8u2(in I8) (out u2) {
+	if len(in) == 1 {
+		return u2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I8u4(in I8) (out u4) {
+	if len(in) == 1 {
+		return u4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I8u8(in I8) (out u8) {
+	if len(in) == 1 {
+		return u8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I8f4(in I8) (out f4) {
+	if len(in) == 1 {
+		return f4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I8f8(in I8) (out f8) {
+	if len(in) == 1 {
+		return f8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I8I(in I8) (out I) {
+	if len(in) == 1 {
+		return I(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I8U(in I8) (out U) {
+	if len(in) == 1 {
+		return U(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func I8s(in I8) (out s) {
+	if len(in) == 1 {
+		return strconv.FormatInt(i8(in[0]), 10)
+	}
+	panic("parameter error")
+	return out
+}
+func I8b(in I8) (out b) {
+	if len(in) == 1 {
+		return in[0] != 0
+	}
+	panic("parameter error")
+	return out
+}
+func I8I1(in I8) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i1(in[i]))
+	}
+	return out
+}
+func I8I2(in I8) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i2(in[i]))
+	}
+	return out
+}
+func I8I4(in I8) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i4(in[i]))
+	}
+	return out
+}
+func I8I8(in I8) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i8(in[i]))
+	}
+	return out
+}
+func I8U1(in I8) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u1(in[i]))
+	}
+	return out
+}
+func I8U2(in I8) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u2(in[i]))
+	}
+	return out
+}
+func I8U4(in I8) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u4(in[i]))
+	}
+	return out
+}
+func I8U8(in I8) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u8(in[i]))
+	}
+	return out
+}
+func I8F4(in I8) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f4(in[i]))
+	}
+	return out
+}
+func I8F8(in I8) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f8(in[i]))
+	}
+	return out
+}
+func I8Il(in I8) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, I(in[i]))
+	}
+	return out
+}
+func I8Ul(in I8) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, U(in[i]))
+	}
+	return out
+}
+func I8S(in I8) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, strconv.FormatInt(i8(in[i]), 10))
+	}
+	return out
+}
+func I8B(in I8) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i] != 0)
+	}
+	return out
+}
+func I8h(in I8) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(i8h(in[i]))...)
+	}
+	return s(ov)
+}
+func I8bit(in I8) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(i8bit(in[i]))...)
+	}
+	return s(ov)
+}
+func U1i1(in U1) (out i1) {
+	if len(in) == 1 {
+		return i1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U1i2(in U1) (out i2) {
+	if len(in) == 1 {
+		return i2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U1i4(in U1) (out i4) {
+	if len(in) == 1 {
+		return i4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U1i8(in U1) (out i8) {
+	if len(in) == 1 {
+		return i8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U1u1(in U1) (out u1) {
+	if len(in) == 1 {
+		return u1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U1u2(in U1) (out u2) {
+	if len(in) == 1 {
+		return u2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U1u4(in U1) (out u4) {
+	if len(in) == 1 {
+		return u4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U1u8(in U1) (out u8) {
+	if len(in) == 1 {
+		return u8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U1f4(in U1) (out f4) {
+	if len(in) == 1 {
+		return f4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U1f8(in U1) (out f8) {
+	if len(in) == 1 {
+		return f8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U1I(in U1) (out I) {
+	if len(in) == 1 {
+		return I(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U1U(in U1) (out U) {
+	if len(in) == 1 {
+		return U(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U1s(in U1) (out s) {
+	if len(in) == 1 {
+		return strconv.FormatUint(u8(in[0]), 10)
+	}
+	panic("parameter error")
+	return out
+}
+func U1b(in U1) (out b) {
+	if len(in) == 1 {
+		return in[0] != 0
+	}
+	panic("parameter error")
+	return out
+}
+func U1I1(in U1) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i1(in[i]))
+	}
+	return out
+}
+func U1I2(in U1) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i2(in[i]))
+	}
+	return out
+}
+func U1I4(in U1) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i4(in[i]))
+	}
+	return out
+}
+func U1I8(in U1) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i8(in[i]))
+	}
+	return out
+}
+func U1U1(in U1) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u1(in[i]))
+	}
+	return out
+}
+func U1U2(in U1) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u2(in[i]))
+	}
+	return out
+}
+func U1U4(in U1) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u4(in[i]))
+	}
+	return out
+}
+func U1U8(in U1) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u8(in[i]))
+	}
+	return out
+}
+func U1F4(in U1) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f4(in[i]))
+	}
+	return out
+}
+func U1F8(in U1) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f8(in[i]))
+	}
+	return out
+}
+func U1Il(in U1) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, I(in[i]))
+	}
+	return out
+}
+func U1Ul(in U1) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, U(in[i]))
+	}
+	return out
+}
+func U1S(in U1) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, strconv.FormatUint(u8(in[i]), 10))
+	}
+	return out
+}
+func U1B(in U1) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i] != 0)
+	}
+	return out
+}
+func U1h(in U1) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(u1h(in[i]))...)
+	}
+	return s(ov)
+}
+func U1bit(in U1) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(u1bit(in[i]))...)
+	}
+	return s(ov)
+}
+func U2i1(in U2) (out i1) {
+	if len(in) == 1 {
+		return i1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U2i2(in U2) (out i2) {
+	if len(in) == 1 {
+		return i2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U2i4(in U2) (out i4) {
+	if len(in) == 1 {
+		return i4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U2i8(in U2) (out i8) {
+	if len(in) == 1 {
+		return i8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U2u1(in U2) (out u1) {
+	if len(in) == 1 {
+		return u1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U2u2(in U2) (out u2) {
+	if len(in) == 1 {
+		return u2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U2u4(in U2) (out u4) {
+	if len(in) == 1 {
+		return u4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U2u8(in U2) (out u8) {
+	if len(in) == 1 {
+		return u8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U2f4(in U2) (out f4) {
+	if len(in) == 1 {
+		return f4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U2f8(in U2) (out f8) {
+	if len(in) == 1 {
+		return f8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U2I(in U2) (out I) {
+	if len(in) == 1 {
+		return I(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U2U(in U2) (out U) {
+	if len(in) == 1 {
+		return U(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U2s(in U2) (out s) {
+	if len(in) == 1 {
+		return strconv.FormatUint(u8(in[0]), 10)
+	}
+	panic("parameter error")
+	return out
+}
+func U2b(in U2) (out b) {
+	if len(in) == 1 {
+		return in[0] != 0
+	}
+	panic("parameter error")
+	return out
+}
+func U2I1(in U2) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i1(in[i]))
+	}
+	return out
+}
+func U2I2(in U2) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i2(in[i]))
+	}
+	return out
+}
+func U2I4(in U2) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i4(in[i]))
+	}
+	return out
+}
+func U2I8(in U2) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i8(in[i]))
+	}
+	return out
+}
+func U2U1(in U2) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u1(in[i]))
+	}
+	return out
+}
+func U2U2(in U2) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u2(in[i]))
+	}
+	return out
+}
+func U2U4(in U2) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u4(in[i]))
+	}
+	return out
+}
+func U2U8(in U2) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u8(in[i]))
+	}
+	return out
+}
+func U2F4(in U2) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f4(in[i]))
+	}
+	return out
+}
+func U2F8(in U2) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f8(in[i]))
+	}
+	return out
+}
+func U2Il(in U2) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, I(in[i]))
+	}
+	return out
+}
+func U2Ul(in U2) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, U(in[i]))
+	}
+	return out
+}
+func U2S(in U2) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, strconv.FormatUint(u8(in[i]), 10))
+	}
+	return out
+}
+func U2B(in U2) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i] != 0)
+	}
+	return out
+}
+func U2h(in U2) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(u2h(in[i]))...)
+	}
+	return s(ov)
+}
+func U2bit(in U2) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(u2bit(in[i]))...)
+	}
+	return s(ov)
+}
+func U4i1(in U4) (out i1) {
+	if len(in) == 1 {
+		return i1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U4i2(in U4) (out i2) {
+	if len(in) == 1 {
+		return i2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U4i4(in U4) (out i4) {
+	if len(in) == 1 {
+		return i4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U4i8(in U4) (out i8) {
+	if len(in) == 1 {
+		return i8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U4u1(in U4) (out u1) {
+	if len(in) == 1 {
+		return u1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U4u2(in U4) (out u2) {
+	if len(in) == 1 {
+		return u2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U4u4(in U4) (out u4) {
+	if len(in) == 1 {
+		return u4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U4u8(in U4) (out u8) {
+	if len(in) == 1 {
+		return u8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U4f4(in U4) (out f4) {
+	if len(in) == 1 {
+		return f4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U4f8(in U4) (out f8) {
+	if len(in) == 1 {
+		return f8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U4I(in U4) (out I) {
+	if len(in) == 1 {
+		return I(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U4U(in U4) (out U) {
+	if len(in) == 1 {
+		return U(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U4s(in U4) (out s) {
+	if len(in) == 1 {
+		return strconv.FormatUint(u8(in[0]), 10)
+	}
+	panic("parameter error")
+	return out
+}
+func U4b(in U4) (out b) {
+	if len(in) == 1 {
+		return in[0] != 0
+	}
+	panic("parameter error")
+	return out
+}
+func U4I1(in U4) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i1(in[i]))
+	}
+	return out
+}
+func U4I2(in U4) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i2(in[i]))
+	}
+	return out
+}
+func U4I4(in U4) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i4(in[i]))
+	}
+	return out
+}
+func U4I8(in U4) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i8(in[i]))
+	}
+	return out
+}
+func U4U1(in U4) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u1(in[i]))
+	}
+	return out
+}
+func U4U2(in U4) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u2(in[i]))
+	}
+	return out
+}
+func U4U4(in U4) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u4(in[i]))
+	}
+	return out
+}
+func U4U8(in U4) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u8(in[i]))
+	}
+	return out
+}
+func U4F4(in U4) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f4(in[i]))
+	}
+	return out
+}
+func U4F8(in U4) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f8(in[i]))
+	}
+	return out
+}
+func U4Il(in U4) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, I(in[i]))
+	}
+	return out
+}
+func U4Ul(in U4) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, U(in[i]))
+	}
+	return out
+}
+func U4S(in U4) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, strconv.FormatUint(u8(in[i]), 10))
+	}
+	return out
+}
+func U4B(in U4) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i] != 0)
+	}
+	return out
+}
+func U4h(in U4) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(u4h(in[i]))...)
+	}
+	return s(ov)
+}
+func U4bit(in U4) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(u4bit(in[i]))...)
+	}
+	return s(ov)
+}
+func U8i1(in U8) (out i1) {
+	if len(in) == 1 {
+		return i1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U8i2(in U8) (out i2) {
+	if len(in) == 1 {
+		return i2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U8i4(in U8) (out i4) {
+	if len(in) == 1 {
+		return i4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U8i8(in U8) (out i8) {
+	if len(in) == 1 {
+		return i8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U8u1(in U8) (out u1) {
+	if len(in) == 1 {
+		return u1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U8u2(in U8) (out u2) {
+	if len(in) == 1 {
+		return u2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U8u4(in U8) (out u4) {
+	if len(in) == 1 {
+		return u4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U8u8(in U8) (out u8) {
+	if len(in) == 1 {
+		return u8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U8f4(in U8) (out f4) {
+	if len(in) == 1 {
+		return f4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U8f8(in U8) (out f8) {
+	if len(in) == 1 {
+		return f8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U8I(in U8) (out I) {
+	if len(in) == 1 {
+		return I(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U8U(in U8) (out U) {
+	if len(in) == 1 {
+		return U(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func U8s(in U8) (out s) {
+	if len(in) == 1 {
+		return strconv.FormatUint(u8(in[0]), 10)
+	}
+	panic("parameter error")
+	return out
+}
+func U8b(in U8) (out b) {
+	if len(in) == 1 {
+		return in[0] != 0
+	}
+	panic("parameter error")
+	return out
+}
+func U8I1(in U8) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i1(in[i]))
+	}
+	return out
+}
+func U8I2(in U8) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i2(in[i]))
+	}
+	return out
+}
+func U8I4(in U8) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i4(in[i]))
+	}
+	return out
+}
+func U8I8(in U8) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i8(in[i]))
+	}
+	return out
+}
+func U8U1(in U8) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u1(in[i]))
+	}
+	return out
+}
+func U8U2(in U8) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u2(in[i]))
+	}
+	return out
+}
+func U8U4(in U8) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u4(in[i]))
+	}
+	return out
+}
+func U8U8(in U8) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u8(in[i]))
+	}
+	return out
+}
+func U8F4(in U8) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f4(in[i]))
+	}
+	return out
+}
+func U8F8(in U8) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f8(in[i]))
+	}
+	return out
+}
+func U8Il(in U8) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, I(in[i]))
+	}
+	return out
+}
+func U8Ul(in U8) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, U(in[i]))
+	}
+	return out
+}
+func U8S(in U8) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, strconv.FormatUint(u8(in[i]), 10))
+	}
+	return out
+}
+func U8B(in U8) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i] != 0)
+	}
+	return out
+}
+func U8h(in U8) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(u8h(in[i]))...)
+	}
+	return s(ov)
+}
+func U8bit(in U8) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(u8bit(in[i]))...)
+	}
+	return s(ov)
+}
+func F4i1(in F4) (out i1) {
+	if len(in) == 1 {
+		return i1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F4i2(in F4) (out i2) {
+	if len(in) == 1 {
+		return i2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F4i4(in F4) (out i4) {
+	if len(in) == 1 {
+		return i4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F4i8(in F4) (out i8) {
+	if len(in) == 1 {
+		return i8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F4u1(in F4) (out u1) {
+	if len(in) == 1 {
+		return u1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F4u2(in F4) (out u2) {
+	if len(in) == 1 {
+		return u2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F4u4(in F4) (out u4) {
+	if len(in) == 1 {
+		return u4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F4u8(in F4) (out u8) {
+	if len(in) == 1 {
+		return u8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F4f4(in F4) (out f4) {
+	if len(in) == 1 {
+		return f4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F4f8(in F4) (out f8) {
+	if len(in) == 1 {
+		return f8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F4I(in F4) (out I) {
+	if len(in) == 1 {
+		return I(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F4U(in F4) (out U) {
+	if len(in) == 1 {
+		return U(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F4s(in F4) (out s) {
+	if len(in) == 1 {
+		return strconv.FormatFloat(f8(in[0]), 'g', 7, 32)
+	}
+	panic("parameter error")
+	return out
+}
+func F4b(in F4) (out b) {
+	if len(in) == 1 {
+		return !f4eq(in[0], 0, 1e-7)
+	}
+	panic("parameter error")
+	return out
+}
+func F4I1(in F4) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i1(in[i]))
+	}
+	return out
+}
+func F4I2(in F4) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i2(in[i]))
+	}
+	return out
+}
+func F4I4(in F4) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i4(in[i]))
+	}
+	return out
+}
+func F4I8(in F4) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i8(in[i]))
+	}
+	return out
+}
+func F4U1(in F4) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u1(in[i]))
+	}
+	return out
+}
+func F4U2(in F4) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u2(in[i]))
+	}
+	return out
+}
+func F4U4(in F4) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u4(in[i]))
+	}
+	return out
+}
+func F4U8(in F4) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u8(in[i]))
+	}
+	return out
+}
+func F4F4(in F4) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f4(in[i]))
+	}
+	return out
+}
+func F4F8(in F4) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f8(in[i]))
+	}
+	return out
+}
+func F4Il(in F4) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, I(in[i]))
+	}
+	return out
+}
+func F4Ul(in F4) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, U(in[i]))
+	}
+	return out
+}
+func F4S(in F4) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, strconv.FormatUint(u8(in[i]), 10))
+	}
+	return out
+}
+func F4B(in F4) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i] != 0)
+	}
+	return out
+}
+func F4h(in F4) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(f4h(in[i]))...)
+	}
+	return s(ov)
+}
+func F4bit(in F4) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(f4bit(in[i]))...)
+	}
+	return s(ov)
+}
+func F8i1(in F8) (out i1) {
+	if len(in) == 1 {
+		return i1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F8i2(in F8) (out i2) {
+	if len(in) == 1 {
+		return i2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F8i4(in F8) (out i4) {
+	if len(in) == 1 {
+		return i4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F8i8(in F8) (out i8) {
+	if len(in) == 1 {
+		return i8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F8u1(in F8) (out u1) {
+	if len(in) == 1 {
+		return u1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F8u2(in F8) (out u2) {
+	if len(in) == 1 {
+		return u2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F8u4(in F8) (out u4) {
+	if len(in) == 1 {
+		return u4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F8u8(in F8) (out u8) {
+	if len(in) == 1 {
+		return u8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F8f4(in F8) (out f4) {
+	if len(in) == 1 {
+		return f4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F8f8(in F8) (out f8) {
+	if len(in) == 1 {
+		return f8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F8I(in F8) (out I) {
+	if len(in) == 1 {
+		return I(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F8U(in F8) (out U) {
+	if len(in) == 1 {
+		return U(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func F8s(in F8) (out s) {
+	if len(in) == 1 {
+		return strconv.FormatFloat(f8(in[0]), 'g', 16, 64)
+	}
+	panic("parameter error")
+	return out
+}
+func F8b(in F8) (out b) {
+	if len(in) == 1 {
+		return !f8eq(in[0], 0, 1e-16)
+	}
+	panic("parameter error")
+	return out
+}
+func F8I1(in F8) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i1(in[i]))
+	}
+	panic("parameter error")
+	return out
+}
+func F8I2(in F8) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i2(in[i]))
+	}
+	panic("parameter error")
+	return out
+}
+func F8I4(in F8) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i4(in[i]))
+	}
+	panic("parameter error")
+	return out
+}
+func F8I8(in F8) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i8(in[i]))
+	}
+	panic("parameter error")
+	return out
+}
+func F8U1(in F8) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u1(in[i]))
+	}
+	panic("parameter error")
+	return out
+}
+func F8U2(in F8) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u2(in[i]))
+	}
+	panic("parameter error")
+	return out
+}
+func F8U4(in F8) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u4(in[i]))
+	}
+	panic("parameter error")
+	return out
+}
+func F8U8(in F8) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u8(in[i]))
+	}
+	panic("parameter error")
+	return out
+}
+func F8F4(in F8) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f4(in[i]))
+	}
+	panic("parameter error")
+	return out
+}
+func F8F8(in F8) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f8(in[i]))
+	}
+	panic("parameter error")
+	return out
+}
+func F8Il(in F8) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, I(in[i]))
+	}
+	panic("parameter error")
+	return out
+}
+func F8Ul(in F8) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, U(in[i]))
+	}
+	panic("parameter error")
+	return out
+}
+func F8S(in F8) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, strconv.FormatFloat(f8(in[i]), 'g', 16, 64))
+	}
+	panic("parameter error")
+	return out
+}
+func F8B(in F8) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i] != 0)
+	}
+	panic("parameter error")
+	return out
+}
+func F8h(in F8) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(u8h(math.Float64bits(in[i])))...)
+	}
+	panic("parameter error")
+	return out
+}
+func F8bit(in F8) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(f8bit(in[i]))...)
+	}
+	panic("parameter error")
+	return out
+}
+func Ili1(in Il) (out i1) {
+	if len(in) == 1 {
+		return i1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ili2(in Il) (out i2) {
+	if len(in) == 1 {
+		return i2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ili4(in Il) (out i4) {
+	if len(in) == 1 {
+		return i4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ili8(in Il) (out i8) {
+	if len(in) == 1 {
+		return i8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ilu1(in Il) (out u1) {
+	if len(in) == 1 {
+		return u1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ilu2(in Il) (out u2) {
+	if len(in) == 1 {
+		return u2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ilu4(in Il) (out u4) {
+	if len(in) == 1 {
+		return u4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ilu8(in Il) (out u8) {
+	if len(in) == 1 {
+		return u8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ilf4(in Il) (out f4) {
+	if len(in) == 1 {
+		return f4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ilf8(in Il) (out f8) {
+	if len(in) == 1 {
+		return f8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func IlI(in Il) (out I) {
+	if len(in) == 1 {
+		return I(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func IlU(in Il) (out U) {
+	if len(in) == 1 {
+		return U(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ils(in Il) (out s) {
+	if len(in) == 1 {
+		return strconv.FormatInt(i8(in[0]), 10)
+	}
+	panic("parameter error")
+	return out
+}
+func Ilb(in Il) (out b) {
+	if len(in) == 1 {
+		return in[0] != 0
+	}
+	panic("parameter error")
+	return out
+}
+func IlI1(in Il) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i1(in[i]))
+	}
+	return out
+}
+func IlI2(in Il) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i2(in[i]))
+	}
+	return out
+}
+func IlI4(in Il) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i4(in[i]))
+	}
+	return out
+}
+func IlI8(in Il) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i8(in[i]))
+	}
+	return out
+}
+func IlU1(in Il) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u1(in[i]))
+	}
+	return out
+}
+func IlU2(in Il) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u2(in[i]))
+	}
+	return out
+}
+func IlU4(in Il) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u4(in[i]))
+	}
+	return out
+}
+func IlU8(in Il) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u8(in[i]))
+	}
+	return out
+}
+func IlF4(in Il) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f4(in[i]))
+	}
+	return out
+}
+func IlF8(in Il) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f8(in[i]))
+	}
+	return out
+}
+func IlIl(in Il) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, I(in[i]))
+	}
+	return out
+}
+func IlUl(in Il) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, U(in[i]))
+	}
+	return out
+}
+func IlS(in Il) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, strconv.FormatInt(i8(in[i]), 10))
+	}
+	return out
+}
+func IlB(in Il) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i] != 0)
+	}
+	return out
+}
+func Ilh(in Il) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(Ih(in[i]))...)
+	}
+	return s(ov)
+}
+func Ilbit(in Il) (out string) {
+	var ov []byte
+	for i := 0; i < len(in); i += 1 {
+		ov = append(ov, U1(Ibit(in[i]))...)
+	}
+	return s(ov)
+}
+func Uli1(in Ul) (out i1) {
+	if len(in) == 1 {
+		return i1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Uli2(in Ul) (out i2) {
+	if len(in) == 1 {
+		return i2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Uli4(in Ul) (out i4) {
+	if len(in) == 1 {
+		return i4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Uli8(in Ul) (out i8) {
+	if len(in) == 1 {
+		return i8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ulu1(in Ul) (out u1) {
+	if len(in) == 1 {
+		return u1(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ulu2(in Ul) (out u2) {
+	if len(in) == 1 {
+		return u2(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ulu4(in Ul) (out u4) {
+	if len(in) == 1 {
+		return u4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ulu8(in Ul) (out u8) {
+	if len(in) == 1 {
+		return u8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ulf4(in Ul) (out f4) {
+	if len(in) == 1 {
+		return f4(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Ulf8(in Ul) (out f8) {
+	if len(in) == 1 {
+		return f8(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func UlI(in Ul) (out I) {
+	if len(in) == 1 {
+		return I(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func UlU(in Ul) (out U) {
+	if len(in) == 1 {
+		return U(in[0])
+	}
+	panic("parameter error")
+	return out
+}
+func Uls(in Ul) (out s) {
+	if len(in) == 1 {
+		return strconv.FormatUint(u8(in[0]), 10)
+	}
+	panic("parameter error")
+	return out
+}
+func Ulb(in Ul) (out b) {
+	if len(in) == 1 {
+		return in[0] != 0
+	}
+	panic("parameter error")
+	return out
+}
+func UlI1(in Ul) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i1(in[i]))
+	}
+	return out
+}
+func UlI2(in Ul) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i2(in[i]))
+	}
+	return out
+}
+func UlI4(in Ul) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i4(in[i]))
+	}
+	return out
+}
+func UlI8(in Ul) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, i8(in[i]))
+	}
+	return out
+}
+func UlU1(in Ul) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u1(in[i]))
+	}
+	return out
+}
+func UlU2(in Ul) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u2(in[i]))
+	}
+	return out
+}
+func UlU4(in Ul) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u4(in[i]))
+	}
+	return out
+}
+func UlU8(in Ul) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, u8(in[i]))
+	}
+	return out
+}
+func UlF4(in Ul) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f4(in[i]))
+	}
+	return out
+}
+func UlF8(in Ul) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, f8(in[i]))
+	}
+	return out
+}
+func UlIl(in Ul) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, I(in[i]))
+	}
+	return out
+}
+func UlUl(in Ul) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, U(in[i]))
+	}
+	return out
+}
+func UlS(in Ul) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, strconv.FormatUint(u8(in[i]), 10))
+	}
+	return out
+}
+func UlB(in Ul) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i] != 0)
+	}
+	return out
+}
+func Ulh(in Ul) (out string) {
+	if len(in) == 1 {
+		return Uh(in[0])
+	}
+	return out
+}
+func Ulbit(in Ul) (out string) {
+	if len(in) == 1 {
+		return Ubit(in[0])
+	}
+	return out
+}
+func Si1(in S) (out i1) {
+	if len(in) == 1 {
+		val, _ := strconv.ParseInt(in[0], 10, 32)
+		return i1(val)
+	}
+	panic("parameter error")
+	return out
+}
+func Si2(in S) (out i2) {
+	if len(in) == 1 {
+		val, _ := strconv.ParseInt(in[0], 10, 32)
+		return i2(val)
+	}
+	panic("parameter error")
+	return out
+}
+func Si4(in S) (out i4) {
+	if len(in) == 1 {
+		val, _ := strconv.ParseInt(in[0], 10, 32)
+		return i4(val)
+	}
+	panic("parameter error")
+	return out
+}
+func Si8(in S) (out i8) {
+	if len(in) == 1 {
+		val, _ := strconv.ParseInt(in[0], 10, 64)
+		return i8(val)
+	}
+	panic("parameter error")
+	return out
+}
+func Su1(in S) (out u1) {
+	if len(in) == 1 {
+		val, _ := strconv.ParseUint(in[0], 10, 32)
+		return u1(val)
+	}
+	panic("parameter error")
+	return out
+}
+func Su2(in S) (out u2) {
+	if len(in) == 1 {
+		val, _ := strconv.ParseUint(in[0], 10, 32)
+		return u2(val)
+	}
+	panic("parameter error")
+	return out
+}
+func Su4(in S) (out u4) {
+	if len(in) == 1 {
+		val, _ := strconv.ParseUint(in[0], 10, 32)
+		return u4(val)
+	}
+	panic("parameter error")
+	return out
+}
+func Su8(in S) (out u8) {
+	if len(in) == 1 {
+		val, _ := strconv.ParseUint(in[0], 10, 64)
+		return u8(val)
+	}
+	panic("parameter error")
+	return out
+}
+func Sf4(in S) (out f4) {
+	if len(in) == 1 {
+		val, _ := strconv.ParseFloat(in[0], 32)
+		return f4(val)
+	}
+	panic("parameter error")
+	return out
+}
+func Sf8(in S) (out f8) {
+	if len(in) == 1 {
+		val, _ := strconv.ParseFloat(in[0], 64)
+		return f8(val)
+	}
+	panic("parameter error")
+	return out
+}
+func SI(in S) (out I) {
+	if len(in) == 1 {
+		val, _ := strconv.ParseInt(in[0], 10, 64)
+		return I(val)
+	}
+	panic("parameter error")
+	return out
+}
+func SU(in S) (out U) {
+	if len(in) == 1 {
+		val, _ := strconv.ParseUint(in[0], 10, 64)
+		return U(val)
+	}
+	panic("parameter error")
+	return out
+}
+func Ss(in S) (out s) {
+	if len(in) == 1 {
+		return in[0]
+	}
+	panic("parameter error")
+	return out
+}
+func Sb(in S) (out b) {
+	if len(in) == 1 {
+		return in[0] == "true"
+	}
+	panic("parameter error")
+	return out
+}
+func SI1(in S) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		val, _ := strconv.ParseInt(in[i], 10, 32)
+		out = append(out, i1(val))
+	}
+	return out
+}
+func SI2(in S) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		val, _ := strconv.ParseInt(in[i], 10, 32)
+		out = append(out, i2(val))
+	}
+	return out
+}
+func SI4(in S) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		val, _ := strconv.ParseInt(in[i], 10, 32)
+		out = append(out, i4(val))
+	}
+	return out
+}
+func SI8(in S) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		val, _ := strconv.ParseInt(in[i], 10, 64)
+		out = append(out, i8(val))
+	}
+	return out
+}
+func SU1(in S) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		val, _ := strconv.ParseUint(in[i], 10, 32)
+		out = append(out, u1(val))
+	}
+	return out
+}
+func SU2(in S) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		val, _ := strconv.ParseUint(in[i], 10, 32)
+		out = append(out, u2(val))
+	}
+	return out
+}
+func SU4(in S) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		val, _ := strconv.ParseUint(in[i], 10, 32)
+		out = append(out, u4(val))
+	}
+	return out
+}
+func SU8(in S) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		val, _ := strconv.ParseUint(in[i], 10, 64)
+		out = append(out, u8(val))
+	}
+	return out
+}
+func SF4(in S) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		val, _ := strconv.ParseFloat(in[i], 32)
+		out = append(out, f4(val))
+	}
+	return out
+}
+func SF8(in S) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		val, _ := strconv.ParseFloat(in[i], 64)
+		out = append(out, f8(val))
+	}
+	return out
+}
+func SIl(in S) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		val, _ := strconv.ParseInt(in[i], 10, 64)
+		out = append(out, I(val))
+	}
+	return out
+}
+func SUl(in S) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		val, _ := strconv.ParseUint(in[i], 10, 64)
+		out = append(out, U(val))
+	}
+	return out
+}
+func SS(in S) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i])
+	}
+	return out
+}
+func SB(in S) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i] == "true")
+	}
+	return out
+}
+func Sh(in S) (out string) {
+	if len(in) == 1 {
+		val := []byte{}
+		for i := 0; i < len(in); i += 1 {
+			val = append(val, U1(fmt.Sprintf("%02x", in[0]))...)
+		}
+		return s(val)
+	}
+	panic("parameter error")
+	return out
+}
+func Sbit(in S) (out string) {
+	if len(in) == 1 {
+		val := []byte{}
+		for i := 0; i < len(in); i += 1 {
+			val = append(val, U1(fmt.Sprintf("%08b", in[0]))...)
+		}
+		return s(val)
+	}
+	panic("parameter error")
+	return out
+}
+func Bi1(in B) (out i1) {
+	if len(in) == 1 {
+		if in[0] {
+			return 1
+		}
+		return 0
+	}
+	panic("parameter error")
+	return out
+}
+func Bi2(in B) (out i2) {
+	if len(in) == 1 {
+		if in[0] {
+			return 1
+		}
+		return 0
+	}
+	panic("parameter error")
+	return out
+}
+func Bi4(in B) (out i4) {
+	if len(in) == 1 {
+		if in[0] {
+			return 1
+		}
+		return 0
+	}
+	panic("parameter error")
+	return out
+}
+func Bi8(in B) (out i8) {
+	if len(in) == 1 {
+		if in[0] {
+			return 1
+		}
+		return 0
+	}
+	panic("parameter error")
+	return out
+}
+func Bu1(in B) (out u1) {
+	if len(in) == 1 {
+		if in[0] {
+			return 1
+		}
+		return 0
+	}
+	panic("parameter error")
+	return out
+}
+func Bu2(in B) (out u2) {
+	if len(in) == 1 {
+		if in[0] {
+			return 1
+		}
+		return 0
+	}
+	panic("parameter error")
+	return out
+}
+func Bu4(in B) (out u4) {
+	if len(in) == 1 {
+		if in[0] {
+			return 1
+		}
+		return 0
+	}
+	panic("parameter error")
+	return out
+}
+func Bu8(in B) (out u8) {
+	if len(in) == 1 {
+		if in[0] {
+			return 1
+		}
+		return 0
+	}
+	panic("parameter error")
+	return out
+}
+func Bf4(in B) (out f4) {
+	if len(in) == 1 {
+		if in[0] {
+			return 1
+		}
+		return 0
+	}
+	panic("parameter error")
+	return out
+}
+func Bf8(in B) (out f8) {
+	if len(in) == 1 {
+		if in[0] {
+			return 1
+		}
+		return 0
+	}
+	panic("parameter error")
+	return out
+}
+func BI(in B) (out I) {
+	if len(in) == 1 {
+		if in[0] {
+			return 1
+		}
+		return 0
+	}
+	panic("parameter error")
+	return out
+}
+func BU(in B) (out U) {
+	if len(in) == 1 {
+		if in[0] {
+			return 1
+		}
+		return 0
+	}
+	panic("parameter error")
+	return out
+}
+func Bs(in B) (out s) {
+	if len(in) == 1 {
+		if in[0] {
+			return "true"
+		}
+		return "false"
+	}
+	panic("parameter error")
+	return out
+}
+func Bb(in B) (out b) {
+	if len(in) == 1 {
+		return in[0]
+	}
+	panic("parameter error")
+	return out
+}
+func BI1(in B) (out I1) {
+	for i := 0; i < len(in); i += 1 {
+		if in[i] {
+			out = append(out, 1)
+		} else {
+			out = append(out, 0)
+		}
+	}
+	return out
+}
+func BI2(in B) (out I2) {
+	for i := 0; i < len(in); i += 1 {
+		if in[i] {
+			out = append(out, 1)
+		} else {
+			out = append(out, 0)
+		}
+	}
+	return out
+}
+func BI4(in B) (out I4) {
+	for i := 0; i < len(in); i += 1 {
+		if in[i] {
+			out = append(out, 1)
+		} else {
+			out = append(out, 0)
+		}
+	}
+	return out
+}
+func BI8(in B) (out I8) {
+	for i := 0; i < len(in); i += 1 {
+		if in[i] {
+			out = append(out, 1)
+		} else {
+			out = append(out, 0)
+		}
+	}
+	return out
+}
+func BU1(in B) (out U1) {
+	for i := 0; i < len(in); i += 1 {
+		if in[i] {
+			out = append(out, 1)
+		} else {
+			out = append(out, 0)
+		}
+	}
+	return out
+}
+func BU2(in B) (out U2) {
+	for i := 0; i < len(in); i += 1 {
+		if in[i] {
+			out = append(out, 1)
+		} else {
+			out = append(out, 0)
+		}
+	}
+	return out
+}
+func BU4(in B) (out U4) {
+	for i := 0; i < len(in); i += 1 {
+		if in[i] {
+			out = append(out, 1)
+		} else {
+			out = append(out, 0)
+		}
+	}
+	return out
+}
+func BU8(in B) (out U8) {
+	for i := 0; i < len(in); i += 1 {
+		if in[i] {
+			out = append(out, 1)
+		} else {
+			out = append(out, 0)
+		}
+	}
+	return out
+}
+func BF4(in B) (out F4) {
+	for i := 0; i < len(in); i += 1 {
+		if in[i] {
+			out = append(out, 1)
+		} else {
+			out = append(out, 0)
+		}
+	}
+	return out
+}
+func BF8(in B) (out F8) {
+	for i := 0; i < len(in); i += 1 {
+		if in[i] {
+			out = append(out, 1)
+		} else {
+			out = append(out, 0)
+		}
+	}
+	return out
+}
+func BIl(in B) (out Il) {
+	for i := 0; i < len(in); i += 1 {
+		if in[i] {
+			out = append(out, 1)
+		} else {
+			out = append(out, 0)
+		}
+	}
+	return out
+}
+func BUl(in B) (out Ul) {
+	for i := 0; i < len(in); i += 1 {
+		if in[i] {
+			out = append(out, 1)
+		} else {
+			out = append(out, 0)
+		}
+	}
+	return out
+}
+func BS(in B) (out S) {
+	for i := 0; i < len(in); i += 1 {
+		if in[i] {
+			out = append(out, "true")
+		} else {
+			out = append(out, "false")
+		}
+	}
+	return out
+}
+func BB(in B) (out B) {
+	for i := 0; i < len(in); i += 1 {
+		out = append(out, in[i])
+	}
+	return out
+}
+func Bh(in B) (out string) {
+	if len(in) == 1 {
+		if in[0] {
+			return "01"
+		}
+		return "00"
+	}
+	panic("parameter error")
+	return out
+}
+func Bbit(in B) (out string) {
+	if len(in) == 1 {
+		if in[0] {
+			return "00000001"
+		}
+		return "00000000"
+	}
+	panic("parameter error")
+	return out
+}
+func hi1(in string) (out i1) {
+	val, _ := strconv.ParseUint(in, 16, 32)
+	return i1(val)
+}
+func hi2(in string) (out i2) {
+	val, _ := strconv.ParseUint(in, 16, 32)
+	return i2(val)
+}
+func hi4(in string) (out i4) {
+	val, _ := strconv.ParseUint(in, 16, 64)
+	return i4(val)
+}
+func hi8(in string) (out i8) {
+	val, _ := strconv.ParseUint(in, 16, 64)
+	return i8(val)
+}
+func hu1(in string) (out u1) {
+	val, _ := strconv.ParseUint(in, 16, 32)
+	return u1(val)
+}
+func hu2(in string) (out u2) {
+	val, _ := strconv.ParseUint(in, 16, 32)
+	return u2(val)
+}
+func hu4(in string) (out u4) {
+	val, _ := strconv.ParseUint(in, 16, 64)
+	return u4(val)
+}
+func hu8(in string) (out u8) {
+	val, _ := strconv.ParseUint(in, 16, 64)
+	return u8(val)
+}
+func hf4(in string) (out f4) {
+	val, _ := strconv.ParseUint(in, 16, 32)
+	return math.Float32frombits(uint32(val))
+}
+func hf8(in string) (out f8) {
+	val, _ := strconv.ParseUint(in, 16, 64)
+	return math.Float64frombits(val)
+}
+func hI(in string) (out I) {
+	val, _ := strconv.ParseInt(in, 16, 64)
+	return I(val)
+}
+func hU(in string) (out U) {
+	val, _ := strconv.ParseUint(in, 16, 64)
+	return U(val)
+}
+func hs(in string) (out s) {
+	sval := []byte{}
+	for i := 0; i < len(in); i += 2 {
+		val, _ := strconv.ParseUint(in[i:i+2], 16, 32)
+		sval = append(sval, uint8(val))
+	}
+	return s(sval)
+}
+func hb(in string) (out b) {
+	if in == "1" {
+		return true
+	}
+	return false
+}
+func hI1(in string) (out I1) {
+	val, _ := strconv.ParseInt(in, 10, 32)
+	return I1{i1(val)}
+}
+func hI2(in string) (out I2) {
+	val, _ := strconv.ParseInt(in, 10, 32)
+	return I2{i2(val)}
+}
+func hI4(in string) (out I4) {
+	val, _ := strconv.ParseInt(in, 10, 32)
+	return I4{i4(val)}
+}
+func hI8(in string) (out I8) {
+	val, _ := strconv.ParseInt(in, 10, 64)
+	return I8{i8(val)}
+}
+func hU1(in string) (out U1) {
+	val, _ := strconv.ParseUint(in, 10, 32)
+	return U1{u1(val)}
+}
+func hU2(in string) (out U2) {
+	val, _ := strconv.ParseUint(in, 10, 32)
+	return U2{u2(val)}
+}
+func hU4(in string) (out U4) {
+	val, _ := strconv.ParseUint(in, 10, 32)
+	return U4{u4(val)}
+}
+func hU8(in string) (out U8) {
+	val, _ := strconv.ParseUint(in, 10, 64)
+	return U8{u8(val)}
+}
+func hF4(in string) (out F4) {
+	val, _ := strconv.ParseFloat(in, 32)
+	return F4{f4(val)}
+}
+func hF8(in string) (out F8) {
+	val, _ := strconv.ParseFloat(in, 64)
+	return F8{f8(val)}
+}
+func hIl(in string) (out Il) {
+	val, _ := strconv.ParseInt(in, 16, 64)
+	return Il{I(val)}
+}
+func hUl(in string) (out Ul) {
+	val, _ := strconv.ParseUint(in, 16, 64)
+	return Ul{U(val)}
+}
+func hS(in string) (out S) {
+	sval := []byte{}
+	for i := 0; i < len(in); i += 2 {
+		val, _ := strconv.ParseUint(in[i:i+2], 16, 32)
+		sval = append(sval, uint8(val))
+	}
+	return S{s(sval)}
+}
+func hB(in string) (out B) {
+	if in == "1" {
+		return B{true}
+	} else {
+		return B{false}
+	}
+}
+func hh(in string) (out string) {
+	return in
+}
+func hbit(in string) (out string) {
+	sval := []byte{}
+	for i := 0; i < len(in); i += 2 {
+		val, _ := strconv.ParseUint(in[i:i+2], 16, 32)
+		sval = append(sval, U1(fmt.Sprintf("%08b", val))...)
+	}
+	return s(sval)
+}
+func biti1(in string) (out i1) {
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			out |= 1 << (len(in) - i)
+		}
+	}
+	return out
+}
+func biti2(in string) (out i2) {
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			out |= 1 << (len(in) - i)
+		}
+	}
+	return out
+}
+func biti4(in string) (out i4) {
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			out |= 1 << (len(in) - i)
+		}
+	}
+	return out
+}
+func biti8(in string) (out i8) {
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			out |= 1 << (len(in) - i)
+		}
+	}
+	return out
+}
+func bitu1(in string) (out u1) {
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			out |= 1 << (len(in) - i)
+		}
+	}
+	return out
+}
+func bitu2(in string) (out u2) {
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			out |= 1 << (len(in) - i)
+		}
+	}
+	return out
+}
+func bitu4(in string) (out u4) {
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			out |= 1 << (len(in) - i)
+		}
+	}
+	return out
+}
+func bitu8(in string) (out u8) {
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			out |= 1 << (len(in) - i)
+		}
+	}
+	return out
+}
+func bitf4(in string) (out f4) {
+	bval := u4(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return math.Float32frombits(bval)
+}
+func bitf8(in string) (out f8) {
+	bval := u8(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return math.Float64frombits(bval)
+}
+func bitI(in string) (out I) {
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			out |= 1 << (len(in) - i)
+		}
+	}
+	return out
+}
+func bitU(in string) (out U) {
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			out |= 1 << (len(in) - i)
+		}
+	}
+	return out
+}
+
+//	func bits(in string)(out s) {
+//		for i:=len(in)-1;i>=0;i-=1 {
+//			if in[i]=='1' {
+//				out|=1<<(len(in)-i)
+//			}
+//		}
+//		return out
+//	}
+func bitb(in string) (out b) {
+	if in == "1" {
+		return true
+	}
+	return false
+}
+func bitI1(in string) (out I1) {
+	bval := i1(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return I1{bval}
+}
+func bitI2(in string) (out I2) {
+	bval := i2(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return I2{bval}
+}
+func bitI4(in string) (out I4) {
+	bval := i4(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return I4{bval}
+}
+func bitI8(in string) (out I8) {
+	bval := i8(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return I8{bval}
+}
+func bitU1(in string) (out U1) {
+	bval := u1(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return U1{bval}
+}
+func bitU2(in string) (out U2) {
+	bval := u2(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return U2{bval}
+}
+func bitU4(in string) (out U4) {
+	bval := u4(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return U4{bval}
+}
+func bitU8(in string) (out U8) {
+	bval := u8(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return U8{bval}
+}
+func bitF4(in string) (out F4) {
+	bval := u4(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return F4{math.Float32frombits(bval)}
+}
+func bitF8(in string) (out F8) {
+	bval := u8(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return F8{math.Float64frombits(bval)}
+}
+func bitIl(in string) (out Il) {
+	bval := I(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return Il{bval}
+}
+func bitUl(in string) (out Ul) {
+	bval := U(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return Ul{bval}
+}
+func bitS(in string) (out S) {
+	return S{in}
+}
+func bitB(in string) (out B) {
+	return B{in == "1"}
+}
+func bith(in string) (out string) {
+	bval := u8(0)
+	for i := len(in) - 1; i >= 0; i -= 1 {
+		if in[i] == '1' {
+			bval |= 1 << (len(in) - i)
+		}
+	}
+	return fmt.Sprintf("%x", bval)
+}
+func bitbit(in string) (out string) {
+	return in
+}
+
+// check
+func ck(a, b any) {
+	av := fmt.Sprintf("%v", a)
+	bv := fmt.Sprintf("%v", b)
+	if av != bv {
+		E("not equal error", a, b)
+	}
+}
+
 func f4eq(v1, v2, eps float32) bool {
 	if v1 == v2 {
 		return true
@@ -78,6 +4999,36 @@ func f8eq(v1, v2, eps float64) bool {
 	diff := math.Abs(v1 - v2)
 	maxAbs := math.Max(math.Abs(v1), math.Abs(v2))
 	return diff < eps*maxAbs
+}
+
+//line previous space count
+func lpsc(li string) (out int32) {
+	for i := 0; i < len(li); i += 1 {
+		if li[i] == '\t' {
+			out += 1
+		}
+	}
+	return out
+}
+
+// string previous fix length
+func spf(n i8, ch u1, v s) (out s) {
+	ov := []byte{}
+	for i := li8(v); i < n; i += 1 {
+		ov = append(ov, ch)
+	}
+	ov = append(ov, U1(v)...)
+	return s(ov)
+}
+
+// string suffix fix length
+func ssf(n i8, ch u1, v s) (out s) {
+	ov := []byte{}
+	ov = append(ov, U1(v)...)
+	for i := li8(v); i < n; i += 1 {
+		ov = append(ov, ch)
+	}
+	return s(ov)
 }
 
 var convTradData *convtrad
@@ -998,10 +5949,10 @@ func sml(stackdeep ...int) s {
 					funa = funa[slia(funa, "./")+1:]
 				}
 				if sn != "fmt/print.go" && (ssuf(sn, "/walog.go") == false || ssuf(sn, "/walog.go") && line > 691) {
-					stackfiles = append(stackfiles, z(fmt.Sprintf("%s[%d-%s]\n", file, line, funa)))
+					stackfiles = append(stackfiles, U1(fmt.Sprintf("%s[%d-%s]\n", file, line, funa)))
 				} else {
 					if len(stackfiles) == 0 || acmp(stackfiles[len(stackfiles)-1], "~") != 0 {
-						stackfiles = append(stackfiles, z("~"))
+						stackfiles = append(stackfiles, U1("~"))
 					}
 					deep += 1
 				}
@@ -1012,11 +5963,11 @@ func sml(stackdeep ...int) s {
 			break
 		}
 	}
-	stackbs = append(stackbs, z("^file invoke sequence last => {\n")...)
+	stackbs = append(stackbs, U1("^file invoke sequence last => {\n")...)
 	for i := len(stackfiles) - 1; i >= 0; i -= 1 {
 		stackbs = append(stackbs, stackfiles[i]...)
 	}
-	stackbs = append(stackbs, z(" } <= file invoke sequence first\n")...)
+	stackbs = append(stackbs, U1(" } <= file invoke sequence first\n")...)
 	return s(stackbs)
 }
 
@@ -1121,8 +6072,6 @@ func sl(stackdeep ...int) s {
 	return s(stackbs)
 }
 
-
-
 // print stack line with message
 func pl(args ...any) {
 	var deep int = 8
@@ -1175,10 +6124,9 @@ func pl(args ...any) {
 			break
 		}
 	}
-	args=append(args,s(stackbs))
+	args = append(args, s(stackbs))
 	fmt.Println(args...)
 }
-
 
 func tnrep(a string) string {
 	if UseUpperBool {
@@ -1299,7 +6247,7 @@ func tnrep(a string) string {
 }
 
 // bytes print for slice
-func zpsli[T any](a any) (out z) {
+func zpsli[T any](a any) (out U1) {
 	switch av := a.(type) {
 	case []T:
 		out = append(out, []byte(tnrep(reflect.TypeOf(av).String())+"{")...)
@@ -1380,12 +6328,12 @@ func zpsli[T any](a any) (out z) {
 		}
 		out = append(out, []byte("}")...)
 	default:
-		return z(fmt.Sprintf("%#v", a))
+		return U1(fmt.Sprintf("%#v", a))
 	}
 	return out
 }
 
-func zpslis[T Bytes](a any) (out z) {
+func zpslis[T Bytes](a any) (out U1) {
 	switch av := a.(type) {
 	case []T:
 		out = append(out, []byte(tnrep(reflect.TypeOf(av).String())+"{")...)
@@ -1466,7 +6414,7 @@ func zpslis[T Bytes](a any) (out z) {
 		}
 		out = append(out, []byte("}")...)
 	default:
-		return z(fmt.Sprintf("%#v", a))
+		return U1(fmt.Sprintf("%#v", a))
 	}
 	return out
 }
@@ -1477,7 +6425,7 @@ var UseUpperBool = false
 func zp(sep, tag, ed string, praddr bool, as ...any) []byte {
 	var spr []byte
 	if tag != "" {
-		spr = append(spr, z(tag+sep)...)
+		spr = append(spr, U1(tag+sep)...)
 	}
 	prvi := 0
 	for _, a := range as {
@@ -1588,20 +6536,20 @@ func zp(sep, tag, ed string, praddr bool, as ...any) []byte {
 		prvi = curcnlen
 	}
 	if ed != "" {
-		if bytes.HasSuffix(spr, z("\n")) {
+		if bytes.HasSuffix(spr, U1("\n")) {
 			spr = ztrr(spr, "\r\n")
 		}
-		if bytes.HasSuffix(spr, z(sep)) {
-			spr = append(spr, z(ed)...)
+		if bytes.HasSuffix(spr, U1(sep)) {
+			spr = append(spr, U1(ed)...)
 		} else {
-			spr = append(spr, z(sep+ed)...)
+			spr = append(spr, U1(sep+ed)...)
 		}
 	}
 	if len(spr) > 0 {
-		if bytes.HasSuffix(spr, z(sep)) {
+		if bytes.HasSuffix(spr, U1(sep)) {
 			spr = spr[:len(spr)-len(sep)]
 		}
-		if bytes.HasSuffix(spr, z("\n")) {
+		if bytes.HasSuffix(spr, U1("\n")) {
 			spr = ztrr(spr, "\r\n")
 		}
 	}
@@ -1618,95 +6566,6 @@ func logStrRepeat(b byte, n int) string {
 	}
 	return string(bs)
 }
-
-//wbase.go
-
-type z = []byte //B Bytes
-type Z = [][]byte
-type s = string
-type d = int64
-type d4 = int32
-type d2 = int16
-type dd = int8
-
-type i8 = int64
-type i4 = int32
-type i2 = int16
-type ii = int8
-
-type u = uint64
-type u4 = uint32
-type u2 = uint16
-type uu = uint8
-type f = float64
-type f4 = float32
-type I = int
-type U = uint
-type sg = string
-type ss = []string //S strings
-type D = time.Duration
-
-var d0 = int64(0)
-var d40 = int32(0)
-var d20 = int16(0)
-var do0 = int8(0)
-
-var i80 = int64(0)
-var i40 = int32(0)
-var i20 = int16(0)
-var ii0 = int8(0)
-
-var u0 = uint64(0)
-var u40 = uint32(0)
-var u20 = uint16(0)
-var uo0 = uint8(0)
-var f0 = float64(0)
-var f40 = float32(0)
-var I0 = int(0)
-var U0 = uint(0)
-var dd0 = int8(0)
-var uu0 = uint8(0)
-
-var d1 = int64(1)
-var d41 = int32(1)
-var d21 = int16(1)
-var do1 = int8(1)
-var u1 = uint64(1)
-var u41 = uint32(1)
-var u21 = uint16(1)
-var uo1 = uint8(1)
-var f1 = float64(1)
-var f41 = float32(1)
-
-// var I1 = int(1)
-// var U1 = uint(1)
-var dd1 = int8(1)
-var uu1 = uint8(1)
-var Ima = int(math.MaxInt)
-var Imi = int(math.MinInt)
-var Uma = ^U0
-var Umi = U0
-var dma = d(math.MaxInt64)
-var dmi = d(math.MinInt64)
-var uma = ^u0
-var umi = u0
-var d4ma = d4(math.MaxInt32)
-var d4mi = d4(math.MinInt32)
-var u4ma = ^u40
-var u4mi = u40
-var d2ma = d2(math.MaxInt16)
-var d2mi = d2(math.MinInt16)
-var u2ma = ^u20
-var u2mi = u20
-var ddma = dd(math.MaxInt8)
-var ddmi = dd(math.MinInt8)
-var uuma = ^uu0
-var uumi = uu0
-var timema = time.Unix(math.MaxInt64/2, 0)
-var f4mi = -math.MaxFloat32
-var f4ma = math.MaxFloat32
-var fmi = -math.MaxFloat64
-var fma = math.MaxFloat64
 
 const (
 	KB   = 1024
@@ -1863,7 +6722,7 @@ func islink(a any) bool {
 }
 
 // uint64 to hex string;
-func uh(v u) string {
+func uh(v u8) string {
 	return fmt.Sprintf("%016X", v)
 }
 
@@ -1902,7 +6761,7 @@ func ah(a any) string {
 	case []byte:
 		return hex.EncodeToString(v)
 	case string:
-		return hex.EncodeToString(z(v))
+		return hex.EncodeToString(U1(v))
 	default:
 		E("unknow type:" + tn(a))
 	}
@@ -1923,45 +6782,33 @@ func spsame(s1, s2 string) (same int) {
 }
 
 // string to uint64;
-func su(v string) (uv u) {
+func su(v string) (uv u8) {
 	uv, _ = strconv.ParseUint(s(v), 10, 64)
 	return uv
 }
 
-// string to uint32;
-func su4(v string) (r u4) {
-	uv, _ := strconv.ParseUint(s(v), 10, 64)
-	return u4(uv)
-}
-
 // string bytes to uint32;
-func szu4(v z) (r u4) {
+func szu4(v U1) (r u4) {
 	uv, _ := strconv.ParseUint(s(v), 10, 64)
 	return u4(uv)
-}
-
-// string to uint16;
-func su2(v string) (r u2) {
-	uv, _ := strconv.ParseUint(s(v), 10, 64)
-	return u2(uv)
 }
 
 // string bytes to uint16;
-func szu2(v z) (r u2) {
+func szu2(v U1) (r u2) {
 	uv, _ := strconv.ParseUint(s(v), 10, 64)
 	return u2(uv)
 }
 
 // string to uint8;
-func suu(v string) (r uu) {
+func suu(v string) (r u1) {
 	uv, _ := strconv.ParseUint(s(v), 10, 64)
-	return uu(uv)
+	return u1(uv)
 }
 
 // string bytes to uint8;
-func szuu(v z) (r uu) {
+func szuu(v U1) (r u1) {
 	uv, _ := strconv.ParseUint(s(v), 10, 64)
-	return uu(uv)
+	return u1(uv)
 }
 
 // int64 to sting;
@@ -1971,7 +6818,7 @@ func ds(v any) string {
 
 // int64 to sting;
 func dsz(v any) []byte {
-	return z(ds(v))
+	return U1(ds(v))
 }
 
 // int64 to fix length sting;
@@ -1986,7 +6833,7 @@ func d4s(v any) string {
 
 // int32 to sting;
 func d4sz(v any) []byte {
-	return z(d4s(v))
+	return U1(d4s(v))
 }
 
 // int64 to sting;
@@ -1996,7 +6843,7 @@ func d2s(v any) string {
 
 // int16 to sting;
 func d2sz(v any) []byte {
-	return z(d2s(v))
+	return U1(d2s(v))
 }
 
 // int64 to sting;
@@ -2006,12 +6853,12 @@ func dds(v any) string {
 
 // int8 to sting;
 func ddsz(v any) []byte {
-	return z(dds(v))
+	return U1(dds(v))
 }
 
 // uint64 to sting;
-func usz(v u) []byte {
-	return z(us(v))
+func usz(v u8) []byte {
+	return U1(us(v))
 }
 
 // uint64 to string;
@@ -2024,91 +6871,76 @@ func uhs(v any) string {
 	return strconv.FormatUint(nu(v), 16)
 }
 
-// uint32 to sting;
-func u4sz(v any) []byte {
-	return z(u4s(v))
-}
-
-// uint64 to string;
-func u4s(v any) string {
-	return strconv.FormatUint(nu4u(v), 10)
-}
-
 // uint16 to sting;
 func u2sz(v u2) []byte {
-	return z(u2s(v))
-}
-
-// uint64 to string;
-func u2s(v any) string {
-	return strconv.FormatUint(nu2u(v), 10)
+	return U1(u2s(v))
 }
 
 // string to int64;
-func sd(v string) (uv d) {
+func sd(v string) (uv i8) {
 	uv, _ = strconv.ParseInt(v, 10, 64)
 	return uv
 }
 
 // string to int64;
-func szd(v []byte) (uv d) {
+func szd(v []byte) (uv i8) {
 	uv, _ = strconv.ParseInt(s(v), 10, 64)
 	return uv
 }
 
 // string to int64;
-func szu(v []byte) (uv u) {
+func szu(v []byte) (uv u8) {
 	uv, _ = strconv.ParseUint(s(v), 10, 64)
 	return uv
 }
 
 // string to int64;
-func sd4(v string) (r d4) {
+func sd4(v string) (r i4) {
 	uv, _ := strconv.ParseInt(v, 10, 64)
-	return d4(uv)
+	return i4(uv)
 }
 
 // string bytes to int64;
-func szd4(v z) (r d4) {
+func szd4(v U1) (r i4) {
 	uv, _ := strconv.ParseInt(s(v), 10, 64)
-	return d4(uv)
+	return i4(uv)
 }
 
 // string to int64;
-func sd2(v string) (r d2) {
+func sd2(v string) (r i2) {
 	uv, _ := strconv.ParseInt(v, 10, 64)
-	return d2(uv)
+	return i2(uv)
 }
 
 // string bytes to int64;
-func szd2(v z) (r d2) {
+func szd2(v U1) (r i2) {
 	uv, _ := strconv.ParseInt(s(v), 10, 64)
-	return d2(uv)
+	return i2(uv)
 }
 
 // string to int64;
-func sdd(v string) (r dd) {
-	return dd(v[0])
+func sdd(v string) (r i1) {
+	return i1(v[0])
 }
 
 // string bytes to int8;
-func szdd(v []byte) (out dd) {
+func szdd(v []byte) (out i1) {
 	uv, _ := strconv.ParseInt(s(v), 10, 64)
-	return dd(uv)
+	return i1(uv)
 }
 
 // prefix float;
-func preFsz(av any) z {
-	var v z
+func preFsz(av any) U1 {
+	var v U1
 	switch av.(type) {
 	case string:
-		v = z(av.(string))
-	case z:
-		v = av.(z)
+		v = U1(av.(string))
+	case U1:
+		v = av.(U1)
 	default:
 		return nil
 	}
-	b := z{}
+	b := U1{}
 	i := 0
 	if len(v) > 0 && v[0] == '-' {
 		b = append(b, v[0])
@@ -2142,7 +6974,7 @@ func preFsz(av any) z {
 }
 
 // float64 to string to bytes;
-func fsz(v any) z {
+func fsz(v any) U1 {
 	return []byte(Fs(v))
 }
 
@@ -2165,18 +6997,8 @@ func f4u4bit(v f4) (out u4) {
 }
 
 // float64 to uint64 bits
-func fub(v f) (out u) {
+func fub(v f8) (out u8) {
 	return math.Float64bits(v)
-}
-
-// f4 to string bytes;
-func f4sz(v any) z {
-	return []byte(f4s(v))
-}
-
-// float32 to string;
-func f4s(v any) string {
-	return strconv.FormatFloat(nF(v), 'g', 7, 32)
 }
 
 // float32 to fix length string;
@@ -2220,11 +7042,11 @@ func numfs(a any, n int) s {
 }
 
 // string to float64; science format:1.324324e234; pow format: 1.234324p32432.3241324
-func sf(v s) (fv f) {
+func sf(v s) (fv f8) {
 	fv, _ = strconv.ParseFloat(s(v), 64)
 	return fv
 }
-func szf(v z) (fv f) {
+func szf(v U1) (fv f8) {
 	fv, _ = strconv.ParseFloat(s(v), 64)
 	return fv
 }
@@ -2272,20 +7094,20 @@ func senc(v string) (out string) {
 	for i := 0; i < len(v); i += 1 {
 		switch v[i] {
 		case '\\':
-			oz = append(oz, z("\\\\")...)
+			oz = append(oz, U1("\\\\")...)
 		case '\r':
-			oz = append(oz, z("\\r")...)
+			oz = append(oz, U1("\\r")...)
 		case '\n':
-			oz = append(oz, z("\\n")...)
+			oz = append(oz, U1("\\n")...)
 		case '\t':
-			oz = append(oz, z("\\t")...)
+			oz = append(oz, U1("\\t")...)
 		case '"':
-			oz = append(oz, z("\\\"")...)
+			oz = append(oz, U1("\\\"")...)
 		default:
 			if v[i] < 32 {
-				oz = append(oz, z("\\x"+uuh(v[i]))...)
+				oz = append(oz, U1("\\x"+uuh(v[i]))...)
 			} else if v[i] == 127 {
-				oz = append(oz, z("\\x"+uuh(v[i]))...)
+				oz = append(oz, U1("\\x"+uuh(v[i]))...)
 			} else {
 				oz = append(oz, v[i])
 			}
@@ -2294,71 +7116,31 @@ func senc(v string) (out string) {
 	return s(oz)
 }
 
-// string to float32;
-func sf4(v string) (f4v f4) {
-	fv, _ := strconv.ParseFloat(s(v), 64)
-	return f4(fv)
-}
-
 // string bytes to float32;
-func szf4(v z) (f4v f4) {
+func szf4(v U1) (f4v f4) {
 	fv, _ := strconv.ParseFloat(s(v), 64)
 	return f4(fv)
-}
-
-// string to int;
-func sI(v string) (uv I) {
-	b := apreI(v)
-	uv2, _ := strconv.ParseInt(s(b), 10, 64)
-	return I(uv2)
-}
-
-// int to string bytes;
-func Isz(v any) z {
-	return z(Is(v))
-}
-
-// int to string;
-func Is(v any) string {
-	return strconv.FormatInt(nd(v), 10)
 }
 
 // string bytes to int;
-func szI(v z) (uv I) {
+func szI(v U1) (uv I) {
 	b := apreI(s(v))
 	uv2, _ := strconv.ParseInt(s(b), 10, 64)
 	return I(uv2)
 }
 
-// uint to string
-func Usz(v any) z {
-	return z(Us(v))
-}
-
-// uint to string
-func Us(v any) string {
-	return strconv.FormatUint(nu(v), 10)
-}
-
-// string to uint
-func sU(v string) (uv U) {
-	b := apreI(v)
-	uv2, _ := strconv.ParseUint(s(b), 10, 64)
-	return U(uv2)
-}
-
 // prefix integer;
-func apreI(av any) z {
-	var v z
+func apreI(av any) U1 {
+	var v U1
 	switch av.(type) {
 	case string:
-		v = z(av.(string))
+		v = U1(av.(string))
 	case []byte:
-		v = z(av.(z))
+		v = U1(av.(U1))
 	default:
 		return nil
 	}
-	b := z{}
+	b := U1{}
 	i := 0
 	if len(v) > 0 && v[0] == '-' {
 		b = append(b, v[0])
@@ -2385,7 +7167,7 @@ func fars(v float64, dotleftn, dotrightn int) string {
 	if dotrightn > 16 {
 		dotrightn = 16
 	}
-	if math.Abs(v) >= math.Pow(10, f(dotleftn)) {
+	if math.Abs(v) >= math.Pow(10, f8(dotleftn)) {
 		return fmt.Sprintf("%."+strconv.Itoa(dotrightn)+"g", v)
 	} else {
 		nn := I(math.Log10(v))
@@ -2408,10 +7190,10 @@ func f4ars(v float32, dotleftn, dotrightn int) string {
 	if dotrightn > 7 {
 		dotrightn = 7
 	}
-	if math.Abs(f(v)) >= math.Pow(10, f(dotleftn)) {
+	if math.Abs(f8(v)) >= math.Pow(10, f8(dotleftn)) {
 		return fmt.Sprintf("%."+strconv.Itoa(dotrightn)+"g", v)
 	} else {
-		nn := I(math.Log10(f(v)))
+		nn := I(math.Log10(f8(v)))
 		if nn < 0 {
 			nn = 0
 		}
@@ -2459,7 +7241,7 @@ func fcmp(v1, v2 float64) int {
 
 func f4cmp(v1, v2 float32) int {
 	dv := v1 - v2
-	if math.Abs(f(dv)) < math.Abs(f(v1+v2)/1e7) {
+	if math.Abs(f8(dv)) < math.Abs(f8(v1+v2)/1e7) {
 		return 0
 	} else if dv < 0 {
 		return -1
@@ -2487,7 +7269,7 @@ func f4cmpn(v1, v2 float32, n int) int {
 		n = 7
 	}
 	dv := v1 - v2
-	if math.Abs(f(dv)) < math.Abs(f(v1+v2)/math.Pow10(n)) {
+	if math.Abs(f8(dv)) < math.Abs(f8(v1+v2)/math.Pow10(n)) {
 		return 0
 	} else if dv < 0 {
 		return -1
@@ -2496,31 +7278,31 @@ func f4cmpn(v1, v2 float32, n int) int {
 	}
 }
 
-func fzcmp(v1, v2 z) int {
+func fzcmp(v1, v2 U1) int {
 	return fcmp(zf(v1), zf(v2))
 }
 
-func f4zcmp(v1, v2 z) int {
+func f4zcmp(v1, v2 U1) int {
 	return f4cmp(zf4(v1), zf4(v2))
 }
 
 type keyvaler interface {
-	Get(z) (z, bool)
-	Ceiling(z) keyvaliter
-	Floor(z) keyvaliter
+	Get(U1) (U1, bool)
+	Ceiling(U1) keyvaliter
+	Floor(U1) keyvaliter
 }
 type keyvaliter interface {
 	Next() bool
 	Prev() bool
-	Key() z
-	Val() z
+	Key() U1
+	Val() U1
 }
 
 // float get range from keyvaler;
-func kvgr(kv keyvaler, prestr, vmin, vmax s) (keys, vals []z) {
+func kvgr(kv keyvaler, prestr, vmin, vmax s) (keys, vals []U1) {
 	//返回是最小在前面
 	if fcmp(sf(vmin), sf(vmax)) == 0 {
-		key := z(prestr + s(sfz(vmin)))
+		key := U1(prestr + s(sfz(vmin)))
 		val, bok := kv.Get(key)
 		if bok {
 			keys = append(keys, key)
@@ -2530,7 +7312,7 @@ func kvgr(kv keyvaler, prestr, vmin, vmax s) (keys, vals []z) {
 	} else if vmax != "" {
 		//浮点字节升序排序：正数小于负数；正数部份小正数小于大正数；负数部份大负数小于小负数；0最小在最前面；
 		if sf(vmax) < 0 {
-			it := kv.Ceiling(z(prestr + s(sfz(vmax))))
+			it := kv.Ceiling(U1(prestr + s(sfz(vmax))))
 			for it.Next() { //大的负数到小
 				keyf := zf(it.Key()[len(prestr):])
 				if vmin != "" && keyf < sf(vmin) {
@@ -2550,7 +7332,7 @@ func kvgr(kv keyvaler, prestr, vmin, vmax s) (keys, vals []z) {
 				}
 			}
 		} else {
-			it := kv.Ceiling(z(prestr + s(fz(math.MaxFloat64))))
+			it := kv.Ceiling(U1(prestr + s(fz(math.MaxFloat64))))
 			for it != nil && it.Next() { //大负数到小
 				keyf := zf(it.Key()[len(prestr):])
 				if vmin != "" && keyf < sf(vmin) {
@@ -2560,7 +7342,7 @@ func kvgr(kv keyvaler, prestr, vmin, vmax s) (keys, vals []z) {
 				keys = append(keys, it.Key())
 				vals = append(vals, it.Val())
 			}
-			it = kv.Floor(z(prestr + s(sfz(vmax))))
+			it = kv.Floor(U1(prestr + s(sfz(vmax))))
 			for it != nil && it.Prev() { //大正数到小
 				keyf := zf(it.Key()[len(prestr):])
 				if vmin != "" && keyf < sf(vmin) {
@@ -2582,7 +7364,7 @@ func kvgr(kv keyvaler, prestr, vmin, vmax s) (keys, vals []z) {
 		}
 	} else if vmin != "" {
 		if sf(vmin) < 0 {
-			it := kv.Floor(z(prestr + s(sfz(vmin))))
+			it := kv.Floor(U1(prestr + s(sfz(vmin))))
 			for it.Prev() { //小的负数到大的
 				keyf := zf(it.Key()[len(prestr):])
 				if vmax != "" && keyf > sf(vmax) || keyf > 0 {
@@ -2603,7 +7385,7 @@ func kvgr(kv keyvaler, prestr, vmin, vmax s) (keys, vals []z) {
 				vals = append(vals, it.Val())
 			}
 		} else {
-			it := kv.Floor(z(prestr + s(sfz(vmin))))
+			it := kv.Floor(U1(prestr + s(sfz(vmin))))
 			for it.Next() { //小正数到大
 				keyf := zf(it.Key()[len(prestr):])
 				if vmax != "" && keyf > sf(vmax) || keyf < 0 {
@@ -2662,29 +7444,29 @@ func af4(a any) float32 {
 func af(a any) float64 {
 	switch v := a.(type) {
 	case int8:
-		return f(a.(int8))
+		return f8(a.(int8))
 	case int16:
-		return f(a.(int16))
+		return f8(a.(int16))
 	case int32:
-		return f(a.(int32))
+		return f8(a.(int32))
 	case int64:
-		return f(a.(int64))
+		return f8(a.(int64))
 	case uint8:
-		return f(a.(uint8))
+		return f8(a.(uint8))
 	case uint16:
-		return f(a.(uint16))
+		return f8(a.(uint16))
 	case uint32:
-		return f(a.(uint32))
+		return f8(a.(uint32))
 	case uint64:
-		return f(a.(uint64))
+		return f8(a.(uint64))
 	case int:
-		return f(a.(int))
+		return f8(a.(int))
 	case uint:
-		return f(a.(uint))
+		return f8(a.(uint))
 	case float32:
-		return f(a.(float32))
+		return f8(a.(float32))
 	case float64:
-		return f(a.(float64))
+		return f8(a.(float64))
 	case bool:
 		if v {
 			return 1
@@ -2801,17 +7583,17 @@ func zscmp(v1, v2 any) int {
 		switch v2.(type) {
 		case s:
 			return strings.Compare(v1.(s), v2.(s))
-		case z:
-			return strings.Compare(v1.(s), s(v2.(z)))
+		case U1:
+			return strings.Compare(v1.(s), s(v2.(U1)))
 		default:
 			E("type error", tn(v2))
 		}
-	case z:
+	case U1:
 		switch v2.(type) {
 		case s:
-			return bytes.Compare(v1.(z), z(v2.(s)))
-		case z:
-			return bytes.Compare(v1.(z), v2.(z))
+			return bytes.Compare(v1.(U1), U1(v2.(s)))
+		case U1:
+			return bytes.Compare(v1.(U1), v2.(U1))
 		default:
 			E("type error", tn(v2))
 		}
@@ -2825,7 +7607,7 @@ func scmp(v1, v2 s) int {
 	return strings.Compare(v1, v2)
 }
 
-func zcmp(v1, v2 z) int {
+func zcmp(v1, v2 U1) int {
 	return bytes.Compare(v1, v2)
 }
 
@@ -2833,7 +7615,7 @@ func zcmp(v1, v2 z) int {
 func sihu(siz any) string {
 	var size = af(siz)
 	if size < 1024 {
-		return fars(f(u(size)), 3, 2) + "BS"
+		return fars(f8(u8(size)), 3, 2) + "BS"
 	} else if size < 1024*1024 {
 		return fars(float64(size)/1024, 3, 2) + "KB"
 	} else if size < 1024*1024*1024 {
@@ -2861,7 +7643,7 @@ func rss(regexstr s, source any) []s {
 		switch srcv := source.(type) {
 		case s:
 			return re.Split(srcv, -1)
-		case z:
+		case U1:
 			return re.Split(s(srcv), -1)
 		default:
 			E("type error", tn(source), source)
@@ -2889,7 +7671,7 @@ func rsz(regexstr s, source any) (out [][]byte) {
 				out = append(out, val[beg:len(val)])
 			}
 			return out
-		case z:
+		case U1:
 			val := srcv
 			mas := re.FindAllSubmatchIndex(val, -1)
 			beg := 0
@@ -2937,7 +7719,7 @@ func rma(regexstr s, source any) (out bool) {
 func rra(regexstr s, source any, with s) s {
 	switch srcv := source.(type) {
 	case []byte:
-		return s(regexp.MustCompile(regexstr).ReplaceAll(srcv, z(with)))
+		return s(regexp.MustCompile(regexstr).ReplaceAll(srcv, U1(with)))
 	case string:
 		return regexp.MustCompile(regexstr).ReplaceAllString(srcv, with)
 	default:
@@ -3143,19 +7925,19 @@ func Ubin(size U) U {
 }
 
 // int64 value occupy bits;
-func dbin(size d) d {
+func dbin(size i8) i8 {
 	if size == 0 {
 		return 0
 	}
-	return d(math.Ceil(math.Log2(float64(size))))
+	return i8(math.Ceil(math.Log2(float64(size))))
 }
 
 // uint64 value occupy bits;
-func ubin(size u) u {
+func ubin(size u8) u8 {
 	if size == 0 {
 		return 0
 	}
-	return u(math.Ceil(math.Log2(float64(size))))
+	return u8(math.Ceil(math.Log2(float64(size))))
 }
 
 // 数值最大bit位数
@@ -3168,22 +7950,22 @@ func nbin[T Number](size T) T {
 
 // int value occupy bits;
 func Istep(size, maxstep int) int {
-	return int(ustep(u(size), u(maxstep)))
+	return int(ustep(u8(size), u8(maxstep)))
 }
 
 // uint value occupy bits;
 func Ustep(size, maxstep uint) uint {
-	return uint(ustep(u(size), u(maxstep)))
+	return uint(ustep(u8(size), u8(maxstep)))
 }
 
 // int64 value occupy bits;
 func dstep(size, maxstep int64) int64 {
-	return int64(ustep(u(size), u(maxstep)))
+	return int64(ustep(u8(size), u8(maxstep)))
 }
 
 // number ste0 value by template;
 func numstep[T Number](size, maxstep T) T {
-	return T(ustep(u(size), u(maxstep)))
+	return T(ustep(u8(size), u8(maxstep)))
 }
 
 // value numstep ceilling value;maxstep best 4096;
@@ -3337,12 +8119,12 @@ func zzero(b []byte, bitpos int64) []byte {
 
 // len int64
 func led(a any) int64 {
-	return d(reflect.ValueOf(a).Len())
+	return i8(reflect.ValueOf(a).Len())
 }
 
 // len float64
 func lef(a any) float64 {
-	return f(reflect.ValueOf(a).Len())
+	return f8(reflect.ValueOf(a).Len())
 }
 
 // len float32
@@ -3352,17 +8134,17 @@ func lef4(a any) float32 {
 
 // len int32
 func led4(a any) int32 {
-	return d4(reflect.ValueOf(a).Len())
+	return i4(reflect.ValueOf(a).Len())
 }
 
 // len int16
 func led2(a any) int16 {
-	return d2(reflect.ValueOf(a).Len())
+	return i2(reflect.ValueOf(a).Len())
 }
 
 // len uint64
 func leu(a any) uint64 {
-	return u(reflect.ValueOf(a).Len())
+	return u8(reflect.ValueOf(a).Len())
 }
 
 // len uint32
@@ -3394,92 +8176,92 @@ func Ubytes() int {
 }
 
 // integer divide ceiling;
-func idc(u, b int) int {
-	if u%b == 0 {
-		return u / b
+func idc(dv, bv int) int {
+	if dv%bv == 0 {
+		return dv / bv
 	} else {
-		return u/b + 1
+		return dv/bv + 1
 	}
 }
 
 // integer divisor ceiling;
-func IDivisorCeil(u, b int) int {
-	if u%b == 0 {
-		return u
+func IDivisorCeil(dv, bv int) int {
+	if dv%bv == 0 {
+		return dv
 	} else {
-		return (u/b + 1) * b
+		return (dv/bv + 1) * bv
 	}
 }
 
 // integer divisor ceiling;
-func UDivisorCeil(u, b uint) uint {
-	if u%b == 0 {
-		return u
+func UDivisorCeil(dv, bv uint) uint {
+	if dv%bv == 0 {
+		return dv
 	} else {
-		return (u/b + 1) * b
+		return (dv/bv + 1) * bv
 	}
 }
 
 // integer divisor ceiling;
-func dDivisorCeil(u, b int64) int64 {
-	if u%b == 0 {
-		return u
+func dDivisorCeil(dv, bv int64) int64 {
+	if dv%bv == 0 {
+		return dv
 	} else {
-		return (u/b + 1) * b
+		return (dv/bv + 1) * bv
 	}
 }
 
 // integer divisor ceiling;
-func uDivisorCeil(u, b uint64) uint64 {
-	if u%b == 0 {
-		return u
+func uDivisorCeil(dv, bv uint64) uint64 {
+	if dv%bv == 0 {
+		return dv
 	} else {
-		return (u/b + 1) * b
+		return (dv/bv + 1) * bv
 	}
 }
 
 // integer divide ceiling;
-func IDivCeil(u, b int) int {
-	if u%b == 0 {
-		return u / b
+func IDivCeil(dv, bv int) int {
+	if dv%bv == 0 {
+		return dv / bv
 	} else {
-		return u/b + 1
+		return dv/bv + 1
 	}
 }
 
 // integer divide ceiling;
-func UDivCeil(u, b uint) uint {
-	if u%b == 0 {
-		return u / b
+func UDivCeil(dv, bv uint) uint {
+	if dv%bv == 0 {
+		return dv / bv
 	} else {
-		return u/b + 1
+		return dv/bv + 1
 	}
 }
 
 // integer divide ceiling;
-func dDivCeil(u, b int64) int64 {
-	if u%b == 0 {
-		return u / b
+func dDivCeil(dv, bv int64) int64 {
+	if dv%bv == 0 {
+		return dv / bv
 	} else {
-		return u/b + 1
+		return dv/bv + 1
 	}
 }
 
 // integer divide ceiling;
-func uDivCeil(u, b uint64) uint64 {
-	if u%b == 0 {
-		return u / b
+func uDivCeil(dv, bv uint64) uint64 {
+	if dv%bv == 0 {
+		return dv / bv
 	} else {
-		return u/b + 1
+		return dv/bv + 1
 	}
 }
 
 // integer divide ceiling;
-func udc(u, b uint64) uint64 {
-	if u%b == 0 {
-		return u / b
+func udc(dv, bv uint64) uint64 {
+	if dv%bv == 0 {
+		return dv / bv
 	} else {
-		return u/b + 1
+		return dv/bv + 1
 	}
 }
 
@@ -3489,12 +8271,12 @@ func isI(b any) bool {
 	case uint8, uint16, uint32, uint64, uint, int8, int16, int32, int64, int:
 		return true
 	case float32:
-		if v <= float32(Ima) && v >= float32(Imi) {
+		if v <= float32(Imax) && v >= float32(Imin) {
 			return true
 		}
 		return false
 	case float64:
-		if v <= float64(Ima) && v >= float64(Imi) {
+		if v <= float64(Imax) && v >= float64(Imin) {
 			return true
 		}
 		return false
@@ -3515,7 +8297,7 @@ func isI(b any) bool {
 			return true
 		}
 		return false
-	case z:
+	case U1:
 		if len(v) == 0 {
 			return false
 		}
@@ -3620,7 +8402,7 @@ func isinrgI(b any, beg, ed int) bool {
 			return false
 		}
 		return false
-	case z:
+	case U1:
 		if len(v) == 0 {
 			return false
 		}
@@ -3682,7 +8464,7 @@ func isuni(b any) bool {
 			}
 		}
 		return true
-	case z:
+	case U1:
 		if len(v) == 0 {
 			return false
 		}
@@ -3773,7 +8555,7 @@ func isinrgU(b any, beg, ed uint) bool {
 			return true
 		}
 		return false
-	case z:
+	case U1:
 		if len(v) == 0 {
 			return false
 		}
@@ -3808,7 +8590,7 @@ func isnum(b any) bool {
 		if n > 0 {
 			return true
 		}
-	case z:
+	case U1:
 		switch len(v) {
 		case 1:
 			return true
@@ -3878,13 +8660,13 @@ func isinrgf(b any, beg, ed float64) bool {
 			return true
 		}
 	case s:
-		va, _, bok := parseNum(z(v), 0)
+		va, _, bok := parseNum(U1(v), 0)
 		if float64(va) >= beg && float64(va) <= ed {
 			return true
 		}
 		return bok
-	case z:
-		va, _, bok := parseNum(z(v), 0)
+	case U1:
+		va, _, bok := parseNum(U1(v), 0)
 		if float64(va) >= beg && float64(va) <= ed {
 			return true
 		}
@@ -4035,7 +8817,7 @@ func isMonthDay(in any, year, month int) bool {
 			}
 		}
 	case s:
-		va, _, bok := parseNum(z(v), 0)
+		va, _, bok := parseNum(U1(v), 0)
 		if bok && int(va) >= 1 && int(va) <= 31 {
 			if monthdaymax != -1 {
 				if int(va) <= monthdaymax {
@@ -4045,8 +8827,8 @@ func isMonthDay(in any, year, month int) bool {
 				return true
 			}
 		}
-	case z:
-		va, _, bok := parseNum(z(v), 0)
+	case U1:
+		va, _, bok := parseNum(U1(v), 0)
 		if bok && int(va) >= 1 && int(va) <= 31 {
 			if monthdaymax != -1 {
 				if int(va) <= monthdaymax {
@@ -4064,7 +8846,7 @@ func isMonthDay(in any, year, month int) bool {
 
 // uint8 to sting;
 func uusz(v any) []byte {
-	return z(uus(v))
+	return U1(uus(v))
 }
 
 // uint64 to string;
@@ -4116,7 +8898,7 @@ func uuisd(b byte) bool {
 	return false
 }
 
-// byte=uu is alpha
+// byte=u1 is alpha
 func uuisa(b byte) bool {
 	if b >= 'a' && b <= 'z' || b >= 'A' && b <= 'Z' {
 		return true
@@ -4164,7 +8946,7 @@ func ruisd(b rune) bool {
 	return false
 }
 
-// byte=uu is alpha
+// byte=u1 is alpha
 func ruisa(b rune) bool {
 	if b >= 'a' && b <= 'z' || b >= 'A' && b <= 'Z' {
 		return true
@@ -4461,29 +9243,29 @@ func aU(a any) uint {
 func au(a any) uint64 {
 	switch v := a.(type) {
 	case int:
-		return u(v)
+		return u8(v)
 	case int8:
-		return u(v)
+		return u8(v)
 	case int16:
-		return u(v)
+		return u8(v)
 	case int32:
-		return u(v)
+		return u8(v)
 	case int64:
-		return u(v)
+		return u8(v)
 	case uint:
-		return u(v)
+		return u8(v)
 	case uint8:
-		return u(v)
+		return u8(v)
 	case uint16:
-		return u(v)
+		return u8(v)
 	case uint32:
-		return u(v)
+		return u8(v)
 	case uint64:
-		return u(v)
+		return u8(v)
 	case float32:
-		return u(v)
+		return u8(v)
 	case float64:
-		return u(v)
+		return u8(v)
 	case bool:
 		if v {
 			return 1
@@ -4503,29 +9285,29 @@ func au(a any) uint64 {
 func ad(a any) int64 {
 	switch v := a.(type) {
 	case int:
-		return d(v)
+		return i8(v)
 	case int8:
-		return d(v)
+		return i8(v)
 	case int16:
-		return d(v)
+		return i8(v)
 	case int32:
-		return d(v)
+		return i8(v)
 	case int64:
-		return d(v)
+		return i8(v)
 	case uint:
-		return d(v)
+		return i8(v)
 	case uint8:
-		return d(v)
+		return i8(v)
 	case uint16:
-		return d(v)
+		return i8(v)
 	case uint32:
-		return d(v)
+		return i8(v)
 	case uint64:
-		return d(v)
+		return i8(v)
 	case float32:
-		return d(v)
+		return i8(v)
 	case float64:
-		return d(v)
+		return i8(v)
 	case bool:
 		if v {
 			return 1
@@ -4587,29 +9369,29 @@ func au4(a any) uint32 {
 func ad4(a any) int32 {
 	switch v := a.(type) {
 	case int:
-		return d4(v)
+		return i4(v)
 	case int8:
-		return d4(v)
+		return i4(v)
 	case int16:
-		return d4(v)
+		return i4(v)
 	case int32:
-		return d4(v)
+		return i4(v)
 	case int64:
-		return d4(v)
+		return i4(v)
 	case uint:
-		return d4(v)
+		return i4(v)
 	case uint8:
-		return d4(v)
+		return i4(v)
 	case uint16:
-		return d4(v)
+		return i4(v)
 	case uint32:
-		return d4(v)
+		return i4(v)
 	case uint64:
-		return d4(v)
+		return i4(v)
 	case float32:
-		return d4(v)
+		return i4(v)
 	case float64:
-		return d4(v)
+		return i4(v)
 	case bool:
 		if v {
 			return 1
@@ -4671,29 +9453,29 @@ func au2(a any) uint16 {
 func ad2(a any) int16 {
 	switch v := a.(type) {
 	case int:
-		return d2(v)
+		return i2(v)
 	case int8:
-		return d2(v)
+		return i2(v)
 	case int16:
-		return d2(v)
+		return i2(v)
 	case int32:
-		return d2(v)
+		return i2(v)
 	case int64:
-		return d2(v)
+		return i2(v)
 	case uint:
-		return d2(v)
+		return i2(v)
 	case uint8:
-		return d2(v)
+		return i2(v)
 	case uint16:
-		return d2(v)
+		return i2(v)
 	case uint32:
-		return d2(v)
+		return i2(v)
 	case uint64:
-		return d2(v)
+		return i2(v)
 	case float32:
-		return d2(v)
+		return i2(v)
 	case float64:
-		return d2(v)
+		return i2(v)
 	case bool:
 		if v {
 			return 1
@@ -4713,29 +9495,29 @@ func ad2(a any) int16 {
 func auu(a any) uint8 {
 	switch v := a.(type) {
 	case int:
-		return uu(v)
+		return u1(v)
 	case int8:
-		return uu(v)
+		return u1(v)
 	case int16:
-		return uu(v)
+		return u1(v)
 	case int32:
-		return uu(v)
+		return u1(v)
 	case int64:
-		return uu(v)
+		return u1(v)
 	case uint:
-		return uu(v)
+		return u1(v)
 	case uint8:
-		return uu(v)
+		return u1(v)
 	case uint16:
-		return uu(v)
+		return u1(v)
 	case uint32:
-		return uu(v)
+		return u1(v)
 	case uint64:
-		return uu(v)
+		return u1(v)
 	case float32:
-		return uu(v)
+		return u1(v)
 	case float64:
-		return uu(v)
+		return u1(v)
 	case bool:
 		if v {
 			return 1
@@ -4755,29 +9537,29 @@ func auu(a any) uint8 {
 func add(a any) int8 {
 	switch v := a.(type) {
 	case int:
-		return dd(v)
+		return i1(v)
 	case int8:
-		return dd(v)
+		return i1(v)
 	case int16:
-		return dd(v)
+		return i1(v)
 	case int32:
-		return dd(v)
+		return i1(v)
 	case int64:
-		return dd(v)
+		return i1(v)
 	case uint:
-		return dd(v)
+		return i1(v)
 	case uint8:
-		return dd(v)
+		return i1(v)
 	case uint16:
-		return dd(v)
+		return i1(v)
 	case uint32:
-		return dd(v)
+		return i1(v)
 	case uint64:
-		return dd(v)
+		return i1(v)
 	case float32:
-		return dd(v)
+		return i1(v)
 	case float64:
-		return dd(v)
+		return i1(v)
 	case bool:
 		if v {
 			return 1
@@ -4793,14 +9575,14 @@ func add(a any) int8 {
 	return 0
 }
 
-func zf(k z) float64 {
+func zf(k U1) float64 {
 	switch len(k) {
 	case 1:
-		return f(k[0])
+		return f8(k[0])
 	case 2:
-		return f(binary.BigEndian.Uint16(k[:2]))
+		return f8(binary.BigEndian.Uint16(k[:2]))
 	case 4:
-		return f(math.Float32frombits(binary.BigEndian.Uint32(k[:4])))
+		return f8(math.Float32frombits(binary.BigEndian.Uint32(k[:4])))
 	case 8:
 		return math.Float64frombits(binary.BigEndian.Uint64(k[:8]))
 	default:
@@ -4809,135 +9591,135 @@ func zf(k z) float64 {
 	return 00
 }
 
-func zf4(k z) float32 {
+func zf4(k U1) float32 {
 	return f4(zf(k))
 }
 
-func fz(f float64, buf ...z) z {
+func fz(f8 float64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 8))
+		buf = append(buf, make(U1, 8))
 	}
-	fu := math.Float64bits(f)
+	fu := math.Float64bits(f8)
 	binary.BigEndian.PutUint64(buf[0][:8], fu)
 	return buf[0][:8]
 }
 
-func f4z(f float32, buf ...z) z {
+func f4z(f8 float32, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, 4))
+		buf = append(buf, make(U1, 4))
 	}
-	fu := math.Float32bits(f)
+	fu := math.Float32bits(f8)
 	binary.BigEndian.PutUint32(buf[0][:4], fu)
 	return buf[0][:4]
 }
 
 // bytes little endian uint64
-func zleu(k z) uint64 {
+func zleu(k U1) uint64 {
 	return binary.LittleEndian.Uint64(k[:8])
 }
 
 // bytes big endian uint64
-func zbeu(k z) uint64 {
+func zbeu(k U1) uint64 {
 	return binary.BigEndian.Uint64(k[:8])
 }
 
 // bytes little endian uint32
-func zleu4(k z) uint32 {
+func zleu4(k U1) uint32 {
 	return binary.LittleEndian.Uint32(k[:4])
 }
 
 // bytes big endian uint32
-func zbeu4(k z) uint32 {
+func zbeu4(k U1) uint32 {
 	return binary.BigEndian.Uint32(k[:4])
 }
 
 // bytes little endian uint16
-func zleu2(k z) uint16 {
+func zleu2(k U1) uint16 {
 	return binary.LittleEndian.Uint16(k[:2])
 }
 
 // bytes big endian uint16
-func zbeu2(k z) uint16 {
+func zbeu2(k U1) uint16 {
 	return binary.BigEndian.Uint16(k[:2])
 }
 
 // uint64 little endian bytes
-func ulez(d8 any, buf ...z) z {
+func ulez(d8 any, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 8))
+		buf = append(buf, make(U1, 8))
 	}
 	binary.LittleEndian.PutUint64(buf[0][:8], au(d8))
 	return buf[0][:8]
 }
 
 // uint64 big endian bytes
-func ubez(d8 any, buf ...z) z {
+func ubez(d8 any, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 8))
+		buf = append(buf, make(U1, 8))
 	}
 	binary.BigEndian.PutUint64(buf[0][:8], au(d8))
 	return buf[0][:8]
 }
 
 // uint32 little endian bytes
-func u4lez(d8 any, buf ...z) z {
+func u4lez(d8 any, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 4))
+		buf = append(buf, make(U1, 4))
 	}
 	binary.LittleEndian.PutUint32(buf[0][:4], au4(d8))
 	return buf[0][:4]
 }
 
 // uint32 big endian bytes
-func u4bez(d8 any, buf ...z) z {
+func u4bez(d8 any, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 4))
+		buf = append(buf, make(U1, 4))
 	}
 	binary.BigEndian.PutUint32(buf[0][:4], au4(d8))
 	return buf[0][:4]
 }
 
 // uint16 little endian bytes
-func u2lez(d8 any, buf ...z) z {
+func u2lez(d8 any, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 2))
+		buf = append(buf, make(U1, 2))
 	}
 	binary.LittleEndian.PutUint16(buf[0][:2], au2(d8))
 	return buf[0][:2]
 }
 
 // uint16 big endian bytes
-func u2bez(d8 any, buf ...z) z {
+func u2bez(d8 any, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 2))
+		buf = append(buf, make(U1, 2))
 	}
 	binary.BigEndian.PutUint16(buf[0][:2], au2(d8))
 	return buf[0][:2]
 }
 
 // int64 abs
-func dabs(v any) d {
+func dabs(v any) i8 {
 	out := ad(v)
 	if out < 0 {
 		return -out
 	}
 	return out
 }
-func d4abs(v any) d4 {
+func d4abs(v any) i4 {
 	out := ad4(v)
 	if out < 0 {
 		return -out
 	}
 	return out
 }
-func d2abs(v any) d2 {
+func d2abs(v any) i2 {
 	out := ad2(v)
 	if out < 0 {
 		return -out
 	}
 	return out
 }
-func ddabs(v any) dd {
+func ddabs(v any) i1 {
 	out := add(v)
 	if out < 0 {
 		return -out
@@ -4953,14 +9735,14 @@ func Iabs(v any) I {
 	return out
 }
 func f4abs(v f4) f4 {
-	return f4(math.Abs(f(v)))
+	return f4(math.Abs(f8(v)))
 }
-func fabs(v f) f {
+func fabs(v f8) f8 {
 	return math.Abs(v)
 }
 
 // bool to bytes
-func boz(b bool) z {
+func boz(b bool) U1 {
 	if b {
 		return []byte{1}
 	} else {
@@ -4969,25 +9751,25 @@ func boz(b bool) z {
 }
 
 // bool to string to bytes
-func bosz(b bool) z {
+func bosz(b bool) U1 {
 	if b {
-		return z("true")
+		return U1("true")
 	} else {
-		return z("false")
+		return U1("false")
 	}
 }
 
 // bytes big endian to uint64
-func zu(k z) uint64 {
+func zu(k U1) uint64 {
 	switch len(k) {
 	case 1:
-		return u(k[0])
+		return u8(k[0])
 	case 2:
-		return u(binary.BigEndian.Uint16(k))
+		return u8(binary.BigEndian.Uint16(k))
 	case 4:
-		return u(binary.BigEndian.Uint32(k))
+		return u8(binary.BigEndian.Uint32(k))
 	case 8:
-		return u(binary.BigEndian.Uint64(k))
+		return u8(binary.BigEndian.Uint64(k))
 	default:
 		E("unsupport bytes to uint64", k)
 	}
@@ -4995,7 +9777,7 @@ func zu(k z) uint64 {
 }
 
 // bytes big endian to uint32
-func zu4(k z) uint32 {
+func zu4(k U1) uint32 {
 	switch len(k) {
 	case 1:
 		return u4(k[0])
@@ -5012,7 +9794,7 @@ func zu4(k z) uint32 {
 }
 
 // bytes big endian to uint16
-func zu2(k z) uint16 {
+func zu2(k U1) uint16 {
 	switch len(k) {
 	case 1:
 		return u2(k[0])
@@ -5029,16 +9811,16 @@ func zu2(k z) uint16 {
 }
 
 // bytes big endian to uint8
-func zuu(k z) uint8 {
+func zuu(k U1) uint8 {
 	switch len(k) {
 	case 1:
-		return uu(k[0])
+		return u1(k[0])
 	case 2:
-		return uu(binary.BigEndian.Uint16(k))
+		return u1(binary.BigEndian.Uint16(k))
 	case 4:
-		return uu(binary.BigEndian.Uint32(k))
+		return u1(binary.BigEndian.Uint32(k))
 	case 8:
-		return uu(binary.BigEndian.Uint64(k))
+		return u1(binary.BigEndian.Uint64(k))
 	default:
 		E("unsupport bytes to uint64", k)
 	}
@@ -5046,16 +9828,16 @@ func zuu(k z) uint8 {
 }
 
 // bytes big endian to int64
-func zd(k z) int64 {
+func zd(k U1) int64 {
 	switch len(k) {
 	case 1:
-		return d(k[0])
+		return i8(k[0])
 	case 2:
-		return d(binary.BigEndian.Uint16(k))
+		return i8(binary.BigEndian.Uint16(k))
 	case 4:
-		return d(binary.BigEndian.Uint32(k))
+		return i8(binary.BigEndian.Uint32(k))
 	case 8:
-		return d(binary.BigEndian.Uint64(k))
+		return i8(binary.BigEndian.Uint64(k))
 	default:
 		E("unsupport bytes to uint64", k)
 	}
@@ -5063,16 +9845,16 @@ func zd(k z) int64 {
 }
 
 // bytes big endian to int32
-func zd4(k z) int32 {
+func zd4(k U1) int32 {
 	switch len(k) {
 	case 1:
-		return d4(k[0])
+		return i4(k[0])
 	case 2:
-		return d4(binary.BigEndian.Uint16(k))
+		return i4(binary.BigEndian.Uint16(k))
 	case 4:
-		return d4(binary.BigEndian.Uint32(k))
+		return i4(binary.BigEndian.Uint32(k))
 	case 8:
-		return d4(binary.BigEndian.Uint64(k))
+		return i4(binary.BigEndian.Uint64(k))
 	default:
 		E("unsupport bytes to uint64", k)
 	}
@@ -5080,16 +9862,16 @@ func zd4(k z) int32 {
 }
 
 // bytes big endian to int16
-func zd2(k z) int16 {
+func zd2(k U1) int16 {
 	switch len(k) {
 	case 1:
-		return d2(k[0])
+		return i2(k[0])
 	case 2:
-		return d2(binary.BigEndian.Uint16(k))
+		return i2(binary.BigEndian.Uint16(k))
 	case 4:
-		return d2(binary.BigEndian.Uint32(k))
+		return i2(binary.BigEndian.Uint32(k))
 	case 8:
-		return d2(binary.BigEndian.Uint64(k))
+		return i2(binary.BigEndian.Uint64(k))
 	default:
 		E("unsupport bytes to uint64", k)
 	}
@@ -5097,16 +9879,16 @@ func zd2(k z) int16 {
 }
 
 // bytes big endian to int8
-func zdd(k z) int8 {
+func zdd(k U1) int8 {
 	switch len(k) {
 	case 1:
-		return dd(k[0])
+		return i1(k[0])
 	case 2:
-		return dd(binary.BigEndian.Uint16(k))
+		return i1(binary.BigEndian.Uint16(k))
 	case 4:
-		return dd(binary.BigEndian.Uint32(k))
+		return i1(binary.BigEndian.Uint32(k))
 	case 8:
-		return dd(binary.BigEndian.Uint64(k))
+		return i1(binary.BigEndian.Uint64(k))
 	default:
 		E("unsupport bytes to uint64", k)
 	}
@@ -5114,7 +9896,7 @@ func zdd(k z) int8 {
 }
 
 // bytes big endian to int
-func zI(k z) int {
+func zI(k U1) int {
 	switch len(k) {
 	case 1:
 		return I(k[0])
@@ -5130,16 +9912,16 @@ func zI(k z) int {
 	return 0
 }
 
-func Iz(iv int, buf ...z) z {
+func Iz(iv int, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, unsafe.Sizeof([1]int{})))
+		buf = append(buf, make(U1, unsafe.Sizeof([1]int{})))
 	}
 	switch unsafe.Sizeof([1]int{}) {
 	case 4:
 		binary.BigEndian.PutUint32(buf[0][:8], u4(iv))
 		return buf[0][:4]
 	case 8:
-		binary.BigEndian.PutUint64(buf[0][:8], u(iv))
+		binary.BigEndian.PutUint64(buf[0][:8], u8(iv))
 		return buf[0][:8]
 	default:
 		E("unknown int size")
@@ -5148,7 +9930,7 @@ func Iz(iv int, buf ...z) z {
 }
 
 // bytes big endian to uint
-func zU(k z) uint {
+func zU(k U1) uint {
 	switch len(k) {
 	case 1:
 		return U(k[0])
@@ -5164,16 +9946,16 @@ func zU(k z) uint {
 	return 0
 }
 
-func Uz(iv uint, buf ...z) z {
+func Uz(iv uint, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, unsafe.Sizeof([1]uint{})))
+		buf = append(buf, make(U1, unsafe.Sizeof([1]uint{})))
 	}
 	switch unsafe.Sizeof([1]uint{}) {
 	case 4:
 		binary.BigEndian.PutUint32(buf[0][:8], u4(iv))
 		return buf[0][:4]
 	case 8:
-		binary.BigEndian.PutUint64(buf[0][:8], u(iv))
+		binary.BigEndian.PutUint64(buf[0][:8], u8(iv))
 		return buf[0][:8]
 	default:
 		E("unknown int size")
@@ -5181,42 +9963,42 @@ func Uz(iv uint, buf ...z) z {
 	return nil
 }
 
-func dz(a any, buf ...z) z {
+func dz(a any, buf ...U1) U1 {
 	return ubez(a, buf...)
 }
 
-func d4z(a any, buf ...z) z {
+func d4z(a any, buf ...U1) U1 {
 	return u4bez(a, buf...)
 }
 
-func d2z(a any, buf ...z) z {
+func d2z(a any, buf ...U1) U1 {
 	return u2bez(a, buf...)
 }
 
-func uz(a any, buf ...z) z {
+func uz(a any, buf ...U1) U1 {
 	return ubez(a, buf...)
 }
 
-func u4z(a any, buf ...z) z {
+func u4z(a any, buf ...U1) U1 {
 	return u4bez(a, buf...)
 }
 
-func u2z(a any, buf ...z) z {
+func u2z(a any, buf ...U1) U1 {
 	return u2bez(a, buf...)
 }
 
 // any to bytes;
-func az(v any, buf ...z) z {
+func az(v any, buf ...U1) U1 {
 	switch v.(type) {
 	case bool:
 		if v.(bool) {
-			return z("true")
+			return U1("true")
 		}
-		return z("false")
+		return U1("false")
 	case int:
 		return Iz(v.(int), buf...)
 	case int8:
-		return z{byte(v.(int8))}
+		return U1{byte(v.(int8))}
 	case int16:
 		return d2z(v.(int16), buf...)
 	case int32:
@@ -5226,7 +10008,7 @@ func az(v any, buf ...z) z {
 	case uint:
 		return Uz(v.(uint), buf...)
 	case uint8:
-		return z{byte(v.(uint8))}
+		return U1{byte(v.(uint8))}
 	case uint16:
 		return u2z(v.(uint16), buf...)
 	case uint32:
@@ -5238,9 +10020,9 @@ func az(v any, buf ...z) z {
 	case float64:
 		return fz(v.(float64), buf...)
 	case string:
-		return z(v.(s))
-	case z:
-		return z(v.(z))
+		return U1(v.(s))
+	case U1:
+		return U1(v.(U1))
 	default:
 		var bf *bytes.Buffer
 		if len(buf) > 0 {
@@ -5257,8 +10039,8 @@ func az(v any, buf ...z) z {
 	}
 	return nil
 }
-func asz(v any) (z0 z) {
-	return z(as(v))
+func asz(v any) (z0 U1) {
+	return U1(as(v))
 }
 
 // any to string;
@@ -5299,7 +10081,7 @@ func as(v any) (s0 s) {
 			if vi > 0 {
 				out = append(out, ',')
 			}
-			out = append(out, z(uus(v))...)
+			out = append(out, U1(uus(v))...)
 		}
 		out = append(out, '}')
 		return s(out)
@@ -5315,32 +10097,32 @@ func as(v any) (s0 s) {
 	return ""
 }
 
-// z to any template
+// U1 to any template
 func zat[T any](b []byte) (ov T) {
 	var v T
 	switch any(v).(type) {
 	case int:
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case uint:
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case int8:
@@ -5357,58 +10139,58 @@ func zat[T any](b []byte) (ov T) {
 		}
 	case int16:
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case uint16:
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case int32:
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case uint32:
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case int64:
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case uint64:
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case float32:
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetFloat(float64(math.Float32frombits(u)))
+			v.SetFloat(float64(math.Float32frombits(bv)))
 			return ov
 		}
 	case float64:
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetFloat(math.Float64frombits(u))
+			v.SetFloat(math.Float64frombits(bv))
 			return ov
 		}
 	case string:
@@ -5431,7 +10213,7 @@ func zat[T any](b []byte) (ov T) {
 	return ov
 }
 
-func z2I(k z) int {
+func z2I(k U1) int {
 	switch unsafe.Sizeof([1]int{}) {
 	case 4:
 		E("int size is 4 error")
@@ -5443,15 +10225,15 @@ func z2I(k z) int {
 	return 0
 }
 
-func Iz2(iv int, buf ...z) z {
+func Iz2(iv int, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, 2))
+		buf = append(buf, make(U1, 2))
 	}
 	switch unsafe.Sizeof([1]int{}) {
 	case 4:
 		E("int size is 4 error")
 	case 8:
-		zsu(buf[0], 0, 16, u(iv))
+		zsu(buf[0], 0, 16, u8(iv))
 		return buf[0][:2]
 	default:
 		E("unknown int size")
@@ -5460,7 +10242,7 @@ func Iz2(iv int, buf ...z) z {
 
 }
 
-func z3I(k z) int {
+func z3I(k U1) int {
 	switch unsafe.Sizeof([1]int{}) {
 	case 4:
 		E("int size is 4 error")
@@ -5472,15 +10254,15 @@ func z3I(k z) int {
 	return 0
 }
 
-func Iz3(iv int, buf ...z) z {
+func Iz3(iv int, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, 3))
+		buf = append(buf, make(U1, 3))
 	}
 	switch unsafe.Sizeof([1]int{}) {
 	case 4:
 		E("int size is 4 error")
 	case 8:
-		zsu(buf[0], 0, 24, u(iv))
+		zsu(buf[0], 0, 24, u8(iv))
 		return buf[0][:3]
 	default:
 		E("unknown int size")
@@ -5489,7 +10271,7 @@ func Iz3(iv int, buf ...z) z {
 
 }
 
-func z4I(k z) int {
+func z4I(k U1) int {
 	switch unsafe.Sizeof([1]int{}) {
 	case 4:
 		E("int size is 4 error")
@@ -5501,15 +10283,15 @@ func z4I(k z) int {
 	return 0
 }
 
-func Iz4(iv int, buf ...z) z {
+func Iz4(iv int, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, 4))
+		buf = append(buf, make(U1, 4))
 	}
 	switch unsafe.Sizeof([1]int{}) {
 	case 4:
 		E("int size is 4 error")
 	case 8:
-		zsu(buf[0], 0, 32, u(iv))
+		zsu(buf[0], 0, 32, u8(iv))
 		return buf[0][:4]
 	default:
 		E("unknown int size")
@@ -5517,7 +10299,7 @@ func Iz4(iv int, buf ...z) z {
 	return nil
 }
 
-func z5I(k z) int {
+func z5I(k U1) int {
 	switch unsafe.Sizeof([1]int{}) {
 	case 4:
 		E("int size is 4 error")
@@ -5529,15 +10311,15 @@ func z5I(k z) int {
 	return 0
 }
 
-func Iz5(iv int, buf ...z) z {
+func Iz5(iv int, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, 5))
+		buf = append(buf, make(U1, 5))
 	}
 	switch unsafe.Sizeof([1]int{}) {
 	case 4:
 		E("int size is 4 error")
 	case 8:
-		zsu(buf[0], 0, 40, u(iv))
+		zsu(buf[0], 0, 40, u8(iv))
 		return buf[0][:5]
 	default:
 		E("unknown int size")
@@ -5546,7 +10328,7 @@ func Iz5(iv int, buf ...z) z {
 
 }
 
-func z6I(k z) int {
+func z6I(k U1) int {
 	switch unsafe.Sizeof([1]int{}) {
 	case 4:
 		E("int size is 4 error")
@@ -5558,15 +10340,15 @@ func z6I(k z) int {
 	return 0
 }
 
-func Iz6(iv int, buf ...z) z {
+func Iz6(iv int, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, 6))
+		buf = append(buf, make(U1, 6))
 	}
 	switch unsafe.Sizeof([1]int{}) {
 	case 4:
 		E("int size is 4 error")
 	case 8:
-		zsu(buf[0], 0, 48, u(iv))
+		zsu(buf[0], 0, 48, u8(iv))
 		return buf[0][:6]
 	default:
 		E("unknown int size")
@@ -5575,7 +10357,7 @@ func Iz6(iv int, buf ...z) z {
 
 }
 
-func z7I(k z) int {
+func z7I(k U1) int {
 	switch unsafe.Sizeof([1]int{}) {
 	case 4:
 		E("int size is 4 error")
@@ -5587,15 +10369,15 @@ func z7I(k z) int {
 	return 0
 }
 
-func Iz7(iv int, buf ...z) z {
+func Iz7(iv int, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, 7))
+		buf = append(buf, make(U1, 7))
 	}
 	switch unsafe.Sizeof([1]int{}) {
 	case 4:
 		E("int size is 4 error")
 	case 8:
-		zsu(buf[0], 0, 56, u(iv))
+		zsu(buf[0], 0, 56, u8(iv))
 		return buf[0][:7]
 	default:
 		E("unknown int size")
@@ -5604,7 +10386,7 @@ func Iz7(iv int, buf ...z) z {
 
 }
 
-func z2U(k z) uint {
+func z2U(k U1) uint {
 	switch unsafe.Sizeof([1]uint{}) {
 	case 4:
 		E("int size is 4 error")
@@ -5616,15 +10398,15 @@ func z2U(k z) uint {
 	return 0
 }
 
-func Uz2(iv uint, buf ...z) z {
+func Uz2(iv uint, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, 2))
+		buf = append(buf, make(U1, 2))
 	}
 	switch unsafe.Sizeof([1]uint{}) {
 	case 4:
 		E("int size is 4 error")
 	case 8:
-		zsu(buf[0], 0, 16, u(iv))
+		zsu(buf[0], 0, 16, u8(iv))
 		return buf[0][:2]
 	default:
 		E("unknown uint size")
@@ -5633,7 +10415,7 @@ func Uz2(iv uint, buf ...z) z {
 
 }
 
-func z3U(k z) uint {
+func z3U(k U1) uint {
 	switch unsafe.Sizeof([1]uint{}) {
 	case 4:
 		E("int size is 4 error")
@@ -5645,15 +10427,15 @@ func z3U(k z) uint {
 	return 0
 }
 
-func Uz3(iv uint, buf ...z) z {
+func Uz3(iv uint, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, 3))
+		buf = append(buf, make(U1, 3))
 	}
 	switch unsafe.Sizeof([1]uint{}) {
 	case 4:
 		E("int size is 4 error")
 	case 8:
-		zsu(buf[0], 0, 24, u(iv))
+		zsu(buf[0], 0, 24, u8(iv))
 		return buf[0][:3]
 	default:
 		E("unknown uint size")
@@ -5662,7 +10444,7 @@ func Uz3(iv uint, buf ...z) z {
 
 }
 
-func z4U(k z) uint {
+func z4U(k U1) uint {
 	switch unsafe.Sizeof([1]uint{}) {
 	case 4:
 		E("int size is 4 error")
@@ -5674,15 +10456,15 @@ func z4U(k z) uint {
 	return 0
 }
 
-func Uz4(iv uint, buf ...z) z {
+func Uz4(iv uint, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, 4))
+		buf = append(buf, make(U1, 4))
 	}
 	switch unsafe.Sizeof([1]uint{}) {
 	case 4:
 		E("int size is 4 error")
 	case 8:
-		zsu(buf[0], 0, 32, u(iv))
+		zsu(buf[0], 0, 32, u8(iv))
 		return buf[0][:4]
 	default:
 		E("unknown uint size")
@@ -5691,7 +10473,7 @@ func Uz4(iv uint, buf ...z) z {
 
 }
 
-func z5U(k z) uint {
+func z5U(k U1) uint {
 	switch unsafe.Sizeof([1]uint{}) {
 	case 4:
 		E("int size is 4 error")
@@ -5703,15 +10485,15 @@ func z5U(k z) uint {
 	return 0
 }
 
-func Uz5(iv uint, buf ...z) z {
+func Uz5(iv uint, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, 5))
+		buf = append(buf, make(U1, 5))
 	}
 	switch unsafe.Sizeof([1]uint{}) {
 	case 4:
 		E("int size is 4 error")
 	case 8:
-		zsu(buf[0], 0, 40, u(iv))
+		zsu(buf[0], 0, 40, u8(iv))
 		return buf[0][:5]
 	default:
 		E("unknown uint size")
@@ -5720,7 +10502,7 @@ func Uz5(iv uint, buf ...z) z {
 
 }
 
-func z6U(k z) int {
+func z6U(k U1) int {
 	switch unsafe.Sizeof([1]uint{}) {
 	case 4:
 		E("int size is 4 error")
@@ -5732,15 +10514,15 @@ func z6U(k z) int {
 	return 0
 }
 
-func Uz6(iv uint, buf ...z) z {
+func Uz6(iv uint, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, 6))
+		buf = append(buf, make(U1, 6))
 	}
 	switch unsafe.Sizeof([1]uint{}) {
 	case 4:
 		E("int size is 4 error")
 	case 8:
-		zsu(buf[0], 0, 48, u(iv))
+		zsu(buf[0], 0, 48, u8(iv))
 		return buf[0][:6]
 	default:
 		E("unknown uint size")
@@ -5749,7 +10531,7 @@ func Uz6(iv uint, buf ...z) z {
 
 }
 
-func z7U(k z) uint {
+func z7U(k U1) uint {
 	switch unsafe.Sizeof([1]uint{}) {
 	case 4:
 		E("int size is 4 error")
@@ -5761,15 +10543,15 @@ func z7U(k z) uint {
 	return 0
 }
 
-func Uz7(iv uint, buf ...z) z {
+func Uz7(iv uint, buf ...U1) U1 {
 	if buf == nil {
-		buf = append(buf, make(z, 7))
+		buf = append(buf, make(U1, 7))
 	}
 	switch unsafe.Sizeof([1]uint{}) {
 	case 4:
 		E("int size is 4 error")
 	case 8:
-		zsu(buf[0], 0, 56, u(iv))
+		zsu(buf[0], 0, 56, u8(iv))
 		return buf[0][:7]
 	default:
 		E("unknown uint size")
@@ -5777,177 +10559,177 @@ func Uz7(iv uint, buf ...z) z {
 	return nil
 }
 
-func z2d(k z) int64 {
-	return d(zgu(k, 0, 16))
+func z2d(k U1) int64 {
+	return i8(zgu(k, 0, 16))
 }
 
-func dz2(dv int64, buf ...z) z {
+func dz2(dv int64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 2))
+		buf = append(buf, make(U1, 2))
 	}
-	zsu(buf[0], 0, 16, u(dv))
+	zsu(buf[0], 0, 16, u8(dv))
 	return buf[0][:2]
 }
 
-func z3d(k z) int64 {
-	return d(zgu(k, 0, 24))
+func z3d(k U1) int64 {
+	return i8(zgu(k, 0, 24))
 }
 
-func dz3(dv int64, buf ...z) z {
+func dz3(dv int64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 3))
+		buf = append(buf, make(U1, 3))
 	}
-	zsu(buf[0], 0, 24, u(dv))
+	zsu(buf[0], 0, 24, u8(dv))
 	return buf[0][:3]
 }
 
-func z4d(k z) int64 {
-	return d(zgu(k, 0, 32))
+func z4d(k U1) int64 {
+	return i8(zgu(k, 0, 32))
 }
 
-func dz4(dv int64, buf ...z) z {
+func dz4(dv int64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 4))
+		buf = append(buf, make(U1, 4))
 	}
-	zsu(buf[0], 0, 32, u(dv))
+	zsu(buf[0], 0, 32, u8(dv))
 	return buf[0][:4]
 }
 
-func z5d(k z) int64 {
-	return d(zgu(k, 0, 40))
+func z5d(k U1) int64 {
+	return i8(zgu(k, 0, 40))
 }
 
-func dz5(dv int64, buf ...z) z {
+func dz5(dv int64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 5))
+		buf = append(buf, make(U1, 5))
 	}
-	zsu(buf[0], 0, 40, u(dv))
+	zsu(buf[0], 0, 40, u8(dv))
 	return buf[0][:5]
 }
 
-func z6d(k z) int64 {
-	return d(zgu(k, 0, 48))
+func z6d(k U1) int64 {
+	return i8(zgu(k, 0, 48))
 }
 
-func dz6(dv int64, buf ...z) z {
+func dz6(dv int64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 6))
+		buf = append(buf, make(U1, 6))
 	}
-	zsu(buf[0], 0, 48, u(dv))
+	zsu(buf[0], 0, 48, u8(dv))
 	return buf[0][:6]
 }
 
-func z7d(k z) int64 {
-	return d(zgu(k, 0, 56))
+func z7d(k U1) int64 {
+	return i8(zgu(k, 0, 56))
 }
 
-func dz7(dv int64, buf ...z) z {
+func dz7(dv int64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 7))
+		buf = append(buf, make(U1, 7))
 	}
-	zsu(buf[0], 0, 56, u(dv))
+	zsu(buf[0], 0, 56, u8(dv))
 	return buf[0][:7]
 }
 
-func z5u(k z) uint64 {
-	return u(zgu(k, 0, 40))
+func z5u(k U1) uint64 {
+	return u8(zgu(k, 0, 40))
 }
 
-func uz2(dv uint64, buf ...z) z {
+func uz2(dv uint64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 2))
+		buf = append(buf, make(U1, 2))
 	}
-	zsu(buf[0], 0, 16, u(dv))
+	zsu(buf[0], 0, 16, u8(dv))
 	return buf[0][:2]
 }
 
-func z2u(k z) uint64 {
-	return u(zgu(k, 0, 16))
+func z2u(k U1) uint64 {
+	return u8(zgu(k, 0, 16))
 }
 
-func uz3(dv uint64, buf ...z) z {
+func uz3(dv uint64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 3))
+		buf = append(buf, make(U1, 3))
 	}
-	zsu(buf[0], 0, 24, u(dv))
+	zsu(buf[0], 0, 24, u8(dv))
 	return buf[0][:3]
 }
 
-func z3u(k z) uint64 {
-	return u(zgu(k, 0, 24))
+func z3u(k U1) uint64 {
+	return u8(zgu(k, 0, 24))
 }
 
-func uz4(dv uint64, buf ...z) z {
+func uz4(dv uint64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 4))
+		buf = append(buf, make(U1, 4))
 	}
-	zsu(buf[0], 0, 32, u(dv))
+	zsu(buf[0], 0, 32, u8(dv))
 	return buf[0][:4]
 }
 
-func z4u(k z) uint64 {
-	return u(zgu(k, 0, 32))
+func z4u(k U1) uint64 {
+	return u8(zgu(k, 0, 32))
 }
 
-func uz5(dv uint64, buf ...z) z {
+func uz5(dv uint64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 5))
+		buf = append(buf, make(U1, 5))
 	}
-	zsu(buf[0], 0, 40, u(dv))
+	zsu(buf[0], 0, 40, u8(dv))
 	return buf[0][:5]
 }
 
-func z6u(k z) uint64 {
-	return u(zgu(k, 0, 48))
+func z6u(k U1) uint64 {
+	return u8(zgu(k, 0, 48))
 }
 
-func uz6(dv uint64, buf ...z) z {
+func uz6(dv uint64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 6))
+		buf = append(buf, make(U1, 6))
 	}
-	zsu(buf[0], 0, 48, u(dv))
+	zsu(buf[0], 0, 48, u8(dv))
 	return buf[0][:6]
 }
 
-func z7u(k z) uint64 {
-	return u(zgu(k, 0, 56))
+func z7u(k U1) uint64 {
+	return u8(zgu(k, 0, 56))
 }
 
-func uz7(dv uint64, buf ...z) z {
+func uz7(dv uint64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 7))
+		buf = append(buf, make(U1, 7))
 	}
-	zsu(buf[0], 0, 56, u(dv))
+	zsu(buf[0], 0, 56, u8(dv))
 	return buf[0][:7]
 }
 
-func znu(k z, n int) uint64 {
-	return u(zgu(k, 0, u(n)*8))
+func znu(k U1, n int) uint64 {
+	return u8(zgu(k, 0, u8(n)*8))
 }
 
-func uzn(dv, n uint64, buf ...z) z {
+func uzn(dv, n uint64, buf ...U1) U1 {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, n))
+		buf = append(buf, make(U1, n))
 	}
-	zsu(buf[0], 0, n*8, u(dv))
+	zsu(buf[0], 0, n*8, u8(dv))
 	return buf[0][:n]
 }
 
 // n bit int in uint to int;
 func udn(v, n uint64) int64 {
 	if v&(1<<(n-1)) != 0 {
-		return -d((v << (64 - n + 1)) >> (64 - n + 1))
+		return -i8((v << (64 - n + 1)) >> (64 - n + 1))
 	} else {
-		return d((v << (64 - n)) >> (64 - n))
+		return i8((v << (64 - n)) >> (64 - n))
 	}
 }
 
 // n bit int in uint to uint;
-func dun(v d, n uint64) uint64 {
+func dun(v i8, n uint64) uint64 {
 	if v < 0 {
-		return u((v<<(64-n+1))>>(64-n+1)) | 1<<(n-1)
+		return u8((v<<(64-n+1))>>(64-n+1)) | 1<<(n-1)
 	} else {
-		return u((v << (64 - n + 1)) >> (64 - n + 1))
+		return u8((v << (64 - n + 1)) >> (64 - n + 1))
 	}
 }
 
@@ -6013,7 +10795,7 @@ func abs[T Number](a T) T {
 }
 
 // uint64 lefdt set value;
-func uls(ob uint64, vbn int, lb u) uint64 {
+func uls(ob uint64, vbn int, lb u8) uint64 {
 	return ob&((1<<(64-vbn))-1) | lb<<(64-vbn)
 }
 
@@ -6033,22 +10815,22 @@ func ugv(ob uint64, pos ...int) (ret uint64) {
 }
 
 // uint64 right set value;
-func urs(ob uint64, vbn int, v u) u {
+func urs(ob uint64, vbn int, v u8) u8 {
 	return ob&(((1<<(64-vbn))-1)<<vbn) | v
 }
 
 // uint64 right get value;
-func urg(ob uint64, vbn int) u {
+func urg(ob uint64, vbn int) u8 {
 	return ob << (64 - vbn) >> (64 - vbn)
 }
 
 // uint64 middle set value;
-func ums(ob u, st, vbn int, v u) u {
+func ums(ob u8, st, vbn int, v u8) u8 {
 	return ob&^(((1<<vbn)-1)<<(64-st-vbn)) | v<<(64-st-vbn)
 }
 
 // uint64 middle get value;
-func umg(ob u, st, vbn int) u {
+func umg(ob u8, st, vbn int) u8 {
 	return ob & (((1 << vbn) - 1) << (64 - st - vbn))
 }
 
@@ -6058,7 +10840,7 @@ func itg[T Integer](ob T, st, vbn int) T {
 }
 
 type FileLineIter struct {
-	f  *os.File
+	fh *os.File
 	bl *bufio.Reader
 	li []byte
 	er error
@@ -6071,7 +10853,7 @@ func NewFileLineIter(path string) (fli *FileLineIter) {
 		ppr(ofe)
 	}
 	bl := bufio.NewReader(of)
-	return &FileLineIter{f: of, bl: bl}
+	return &FileLineIter{fh: of, bl: bl}
 }
 
 func (fli *FileLineIter) Next() (bo bool) {
@@ -6082,12 +10864,12 @@ func (fli *FileLineIter) Next() (bo bool) {
 	return true
 }
 
-func (fli *FileLineIter) Line() (z, error) {
+func (fli *FileLineIter) Line() (U1, error) {
 	return fli.li, fli.er
 }
 
 func (fli *FileLineIter) Close() error {
-	return fli.f.Close()
+	return fli.fh.Close()
 }
 
 // path funcs
@@ -6119,7 +10901,7 @@ func paefn(name string) (fullpath s) {
 
 // dir size
 func disize(dir string) int64 {
-	totalsize := d0
+	totalsize := i8(0)
 	filepath.Walk(dicur(), func(path string, info fs.FileInfo, err error) error {
 		totalsize += info.Size()
 		return nil
@@ -6266,7 +11048,7 @@ func pasi(pa s) int64 {
 	st, ste := os.Stat(pa)
 	if ste == nil {
 		if st.IsDir() {
-			totalsize := d0
+			totalsize := i8(0)
 			filepath.Walk(pa, func(path string, info fs.FileInfo, err error) error {
 				totalsize += info.Size()
 				return nil
@@ -6662,10 +11444,10 @@ func sscmp(s1, s2 []s) int {
 	}
 }
 
-//split any char in sep
+// split any char in sep
 func ssa(src, sep string) (out []string) {
-	r:=rsr("["+srs(sep)+"]")
-	return r.Split(src,-1)
+	r := rsr("[" + srs(sep) + "]")
+	return r.Split(src, -1)
 }
 
 func srr(v, regex, with string) string {
@@ -6805,8 +11587,8 @@ func sitm(v s) (b bool) {
 // string split by seporater;
 func ssp(s0 any, sep s) []s {
 	switch s0.(type) {
-	case z:
-		return strings.Split(s(s0.(z)), s(sep))
+	case U1:
+		return strings.Split(s(s0.(U1)), s(sep))
 	case s:
 		return strings.Split(s(s0.(s)), s(sep))
 	default:
@@ -6821,12 +11603,12 @@ func sspn(s0 s, sep s, n int) []s {
 }
 
 // bytes split by seporater;
-func zsp(s0 z, sep any) []z {
+func zsp(s0 U1, sep any) []U1 {
 	switch sep.(type) {
 	case s:
-		return bytes.Split(s0, z(sep.(s)))
-	case z:
-		return bytes.Split(s0, z(sep.(z)))
+		return bytes.Split(s0, U1(sep.(s)))
+	case U1:
+		return bytes.Split(s0, U1(sep.(U1)))
 	default:
 		return bytes.Split(s0, az(sep))
 	}
@@ -6851,16 +11633,16 @@ func ss0(s0, sep s) s {
 }
 
 // bytes first split bytes;
-func zfs(s0, sep z) z {
+func zfs(s0, sep U1) U1 {
 	i := zi(s0, sep)
 	return s0[:i]
 }
 
-func ddz(v dd) z {
+func ddz(v i1) U1 {
 	return []byte{byte(v)}
 }
 
-func uuz(v uu) z {
+func uuz(v u1) U1 {
 	return []byte{byte(v)}
 }
 
@@ -6874,92 +11656,92 @@ func scos(sep s, as ...any) (o s) {
 	for ai, a := range as {
 		switch a.(type) {
 		case s:
-			ob = append(ob, z(a.(s))...)
+			ob = append(ob, U1(a.(s))...)
 		case []byte:
-			ob = append(ob, z(a.(z))...)
+			ob = append(ob, U1(a.(U1))...)
 		case I:
-			ob = append(ob, z(Iz(a.(I)))...)
+			ob = append(ob, U1(Iz(a.(I)))...)
 		case U:
-			ob = append(ob, z(Uz(a.(U)))...)
-		case d:
-			ob = append(ob, z(dz(a.(d)))...)
-		case u:
-			ob = append(ob, z(uz(a.(u)))...)
-		case d4:
-			ob = append(ob, z(d4z(a.(d4)))...)
+			ob = append(ob, U1(Uz(a.(U)))...)
+		case i8:
+			ob = append(ob, U1(dz(a.(i8)))...)
+		case u8:
+			ob = append(ob, U1(uz(a.(u8)))...)
+		case i4:
+			ob = append(ob, U1(d4z(a.(i4)))...)
 		case u4:
-			ob = append(ob, z(u4z(a.(u4)))...)
-		case d2:
-			ob = append(ob, z(d2z(a.(d2)))...)
+			ob = append(ob, U1(u4z(a.(u4)))...)
+		case i2:
+			ob = append(ob, U1(d2z(a.(i2)))...)
 		case u2:
-			ob = append(ob, z(u2z(a.(u2)))...)
-		case dd:
-			ob = append(ob, z(ddz(a.(dd)))...)
-		case uu:
-			ob = append(ob, z(uuz(a.(uu)))...)
-		case f:
-			ob = append(ob, z(fz(a.(f)))...)
+			ob = append(ob, U1(u2z(a.(u2)))...)
+		case i1:
+			ob = append(ob, U1(ddz(a.(i1)))...)
+		case u1:
+			ob = append(ob, U1(uuz(a.(u1)))...)
+		case f8:
+			ob = append(ob, U1(fz(a.(f8)))...)
 		case f4:
-			ob = append(ob, z(f4z(a.(f4)))...)
+			ob = append(ob, U1(f4z(a.(f4)))...)
 		case []s:
 			for _, v := range a.([]s) {
-				ob = append(ob, z(v)...)
+				ob = append(ob, U1(v)...)
 			}
 		case [][]byte:
-			for _, v := range a.([]z) {
-				ob = append(ob, z(v)...)
+			for _, v := range a.([]U1) {
+				ob = append(ob, U1(v)...)
 			}
 		case []I:
 			for _, v := range a.([]I) {
-				ob = append(ob, z(Iz(v))...)
+				ob = append(ob, U1(Iz(v))...)
 			}
 		case []U:
 			for _, v := range a.([]U) {
-				ob = append(ob, z(Uz(v))...)
+				ob = append(ob, U1(Uz(v))...)
 			}
-		case []d:
-			for _, v := range a.([]d) {
-				ob = append(ob, z(dz(v))...)
+		case []i8:
+			for _, v := range a.([]i8) {
+				ob = append(ob, U1(dz(v))...)
 			}
-		case []u:
-			for _, v := range a.([]u) {
-				ob = append(ob, z(uz(v))...)
+		case []u8:
+			for _, v := range a.([]u8) {
+				ob = append(ob, U1(uz(v))...)
 			}
-		case []d4:
-			for _, v := range a.([]d4) {
-				ob = append(ob, z(d4z(v))...)
+		case []i4:
+			for _, v := range a.([]i4) {
+				ob = append(ob, U1(d4z(v))...)
 			}
 		case []u4:
 			for _, v := range a.([]u4) {
-				ob = append(ob, z(u4z(v))...)
+				ob = append(ob, U1(u4z(v))...)
 			}
-		case []d2:
-			for _, v := range a.([]d2) {
-				ob = append(ob, z(d2z(v))...)
+		case []i2:
+			for _, v := range a.([]i2) {
+				ob = append(ob, U1(d2z(v))...)
 			}
 		case []u2:
 			for _, v := range a.([]u2) {
-				ob = append(ob, z(u2z(v))...)
+				ob = append(ob, U1(u2z(v))...)
 			}
-		case []dd:
-			for _, v := range a.([]dd) {
-				ob = append(ob, z(ddz(v))...)
+		case []i1:
+			for _, v := range a.([]i1) {
+				ob = append(ob, U1(ddz(v))...)
 			}
-		// case []uu:
-		// 	ob = append(ob, z(uuz(a.(uu)))...)
-		case []f:
-			for _, v := range a.([]f) {
-				ob = append(ob, z(fz(v))...)
+		// case []u1:
+		// 	ob = append(ob, U1(uuz(a.(u1)))...)
+		case []f8:
+			for _, v := range a.([]f8) {
+				ob = append(ob, U1(fz(v))...)
 			}
 		case []f4:
 			for _, v := range a.([]f4) {
-				ob = append(ob, z(f4z(v))...)
+				ob = append(ob, U1(f4z(v))...)
 			}
 		default:
 			E("type error", tn(a), a)
 		}
 		if ai != len(as)-1 {
-			ob = append(ob, z(sep)...)
+			ob = append(ob, U1(sep)...)
 		}
 	}
 	return s(ob)
@@ -6970,7 +11752,7 @@ func sra(src any, find, with s) s {
 	switch v := src.(type) {
 	case s:
 		return strings.Replace(v, find, with, -1)
-	case z:
+	case U1:
 		return strings.Replace(s(v), find, with, -1)
 	default:
 		return strings.Replace(fm("%v", src), find, with, -1)
@@ -6982,7 +11764,7 @@ func srn(src any, find, with s, n int) s {
 	switch v := src.(type) {
 	case s:
 		return strings.Replace(v, find, with, n)
-	case z:
+	case U1:
 		return strings.Replace(s(v), find, with, n)
 	default:
 		return strings.Replace(fm("%v", src), find, with, n)
@@ -7108,12 +11890,12 @@ func ssufs(s0 s, sfs []s) string {
 }
 
 // string prefix with;
-func zpref(s0 z, sf any) bool {
+func zpref(s0 U1, sf any) bool {
 	switch v := sf.(type) {
 	case []byte:
 		return bytes.HasPrefix(s0, v)
 	case string:
-		return bytes.HasPrefix(s0, z(v))
+		return bytes.HasPrefix(s0, U1(v))
 	default:
 		E("type error", tn(v), v)
 	}
@@ -7121,12 +11903,12 @@ func zpref(s0 z, sf any) bool {
 }
 
 // string suffix with;
-func zsufa(s0 z, sf any) bool {
+func zsufa(s0 U1, sf any) bool {
 	switch v := sf.(type) {
 	case []byte:
 		return bytes.HasSuffix(s0, v)
 	case string:
-		return bytes.HasSuffix(s0, z(v))
+		return bytes.HasSuffix(s0, U1(v))
 	default:
 		E("type error", tn(v), v)
 	}
@@ -7134,9 +11916,9 @@ func zsufa(s0 z, sf any) bool {
 }
 
 // string suffix with;
-func zsufss(s0 z, sfs []s) string {
+func zsufss(s0 U1, sfs []s) string {
 	for _, sf := range sfs {
-		if bytes.HasSuffix(s0, z(sf)) {
+		if bytes.HasSuffix(s0, U1(sf)) {
 			return sf
 		}
 	}
@@ -7154,20 +11936,20 @@ func sup(s0 s) s {
 }
 
 // bytes last index any;
-func zla(s0 z, sf any) I {
-	switch f := sf.(type) {
+func zla(s0 U1, sf any) I {
+	switch f8 := sf.(type) {
 	case []byte:
-		return bytes.LastIndexAny(s0, s(f))
+		return bytes.LastIndexAny(s0, s(f8))
 	case string:
-		return bytes.LastIndexAny(s0, s(f))
+		return bytes.LastIndexAny(s0, s(f8))
 	default:
-		E("bytes find value type error", tn(f), f)
+		E("bytes find value type error", tn(f8), f8)
 	}
 	return -1
 }
 
 // bytes find replace;
-func zr(s0, sf, sr z) z {
+func zr(s0, sf, sr U1) U1 {
 	return bytes.Replace(s0, sf, sr, -1)
 }
 
@@ -7186,7 +11968,7 @@ func Ibn(i int) (b bool) {
 }
 
 // bytes is all zero
-func ziszero(v z) bool {
+func ziszero(v U1) bool {
 	for _, a := range v {
 		if a != 0 {
 			return false
@@ -7195,7 +11977,7 @@ func ziszero(v z) bool {
 	return true
 }
 
-func zbo(v z) bool {
+func zbo(v U1) bool {
 	switch len(v) {
 	case 1:
 		if v[0] != 0 {
@@ -7301,7 +12083,7 @@ func Bas(b any) string {
 			return "true"
 		}
 	case []byte:
-		if s(b.(z)) == "false" || s(b.(z)) == "0" || s(b.(z)) == "" {
+		if s(b.(U1)) == "false" || s(b.(U1)) == "0" || s(b.(U1)) == "" {
 			return "false"
 		} else {
 			return "true"
@@ -7310,15 +12092,6 @@ func Bas(b any) string {
 		E("type error", tn(b), b)
 	}
 	return "false"
-}
-
-// string to bool;
-func sB(s0 s) bool {
-	if s0 == "false" || s0 == "0" || s0 == "" {
-		return false
-	} else {
-		return true
-	}
 }
 
 // string to bool
@@ -7331,7 +12104,7 @@ func sbo(v s) bool {
 }
 
 // string to bool
-func szbo(v z) bool {
+func szbo(v U1) bool {
 	if s(v) == "true" {
 		return true
 	} else {
@@ -7524,7 +12297,7 @@ func zrndbuf(min int, max int, buf []byte) (outbt []byte) {
 }
 
 // [0,1)
-func frnd() f {
+func frnd() f8 {
 	return rand.Float64()
 }
 
@@ -7539,7 +12312,7 @@ func Irnd() I {
 }
 
 // full int64 rand;
-func drnd() (out d) {
+func drnd() (out i8) {
 	return rand.Int63n(2)<<63 | rand.Int63()
 }
 
@@ -7549,7 +12322,7 @@ func Irndn(n I) I {
 }
 
 // full int64 rand;
-func drndn(n int64) (out d) {
+func drndn(n int64) (out i8) {
 	return rand.Int63n(n)
 }
 
@@ -7559,11 +12332,11 @@ func Irndr(min, max int) (out I) {
 }
 
 // int64 rand by range;
-func drndr(min, max int64) (out d) {
+func drndr(min, max int64) (out i8) {
 	return min + rand.Int63n(max-min)
 }
 
-func urnd() (out u) {
+func urnd() (out u8) {
 	return rand.Uint64()
 }
 
@@ -7571,7 +12344,7 @@ func u4rnd() (out u4) {
 	return rand.Uint32()
 }
 
-func Imax(vs ...I) I {
+func Ilmax(vs ...I) I {
 	ma := math.MinInt
 	for _, v := range vs {
 		if v > ma {
@@ -7581,8 +12354,8 @@ func Imax(vs ...I) I {
 	return ma
 }
 
-func Umax(vs ...U) U {
-	ma := U0
+func Ulmax(vs ...U) U {
+	ma := U(0)
 	for _, v := range vs {
 		if v > ma {
 			ma = v
@@ -7591,8 +12364,8 @@ func Umax(vs ...U) U {
 	return ma
 }
 
-func dmax(vs ...d) d {
-	ma := dma
+func I8max(vs ...i8) i8 {
+	ma := i8min
 	for _, v := range vs {
 		if v > ma {
 			ma = v
@@ -7601,8 +12374,8 @@ func dmax(vs ...d) d {
 	return ma
 }
 
-func umax(vs ...u) u {
-	ma := uma
+func I4max(vs ...i4) i4 {
+	ma := i4min
 	for _, v := range vs {
 		if v > ma {
 			ma = v
@@ -7611,8 +12384,8 @@ func umax(vs ...u) u {
 	return ma
 }
 
-func d4max(vs ...d4) d4 {
-	ma := d4ma
+func I2max(vs ...i2) i2 {
+	ma := i2min
 	for _, v := range vs {
 		if v > ma {
 			ma = v
@@ -7621,8 +12394,8 @@ func d4max(vs ...d4) d4 {
 	return ma
 }
 
-func u4max(vs ...u4) u4 {
-	ma := u4ma
+func I1max(vs ...i1) i1 {
+	ma := i1min
 	for _, v := range vs {
 		if v > ma {
 			ma = v
@@ -7631,8 +12404,26 @@ func u4max(vs ...u4) u4 {
 	return ma
 }
 
-func d2max(vs ...d2) d2 {
-	ma := d2ma
+func U8max(vs ...u8) u8 {
+	ma := u8min
+	for _, v := range vs {
+		if v > ma {
+			ma = v
+		}
+	}
+	return ma
+}
+func U4max(vs ...u4) u4 {
+	ma := u4min
+	for _, v := range vs {
+		if v > ma {
+			ma = v
+		}
+	}
+	return ma
+}
+func U2max(vs ...u2) u2 {
+	ma := u2min
 	for _, v := range vs {
 		if v > ma {
 			ma = v
@@ -7641,28 +12432,8 @@ func d2max(vs ...d2) d2 {
 	return ma
 }
 
-func u2max(vs ...u2) u2 {
-	ma := u2ma
-	for _, v := range vs {
-		if v > ma {
-			ma = v
-		}
-	}
-	return ma
-}
-
-func ddmax(vs ...dd) dd {
-	ma := ddma
-	for _, v := range vs {
-		if v > ma {
-			ma = v
-		}
-	}
-	return ma
-}
-
-func uumax(vs ...uu) uu {
-	ma := uuma
+func U1max(vs ...u1) u1 {
+	ma := u1min
 	for _, v := range vs {
 		if v > ma {
 			ma = v
@@ -7788,7 +12559,7 @@ func ucmp(a, b uint64) int {
 }
 
 // any number to float64 bytes
-func afz(v any, buf ...z) (fz []byte) {
+func afz(v any, buf ...U1) (fz []byte) {
 	if len(buf) > 0 {
 		fz = buf[0]
 	} else {
@@ -7838,7 +12609,7 @@ func afz(v any, buf ...z) (fz []byte) {
 }
 
 // any number to float32 bytes
-func af4z(v any, buf ...z) (fz []byte) {
+func af4z(v any, buf ...U1) (fz []byte) {
 	if len(buf) > 0 {
 		fz = buf[0]
 	} else {
@@ -7888,9 +12659,9 @@ func af4z(v any, buf ...z) (fz []byte) {
 }
 
 // string float to float64 bytes
-func sfz(s0 s, buf ...z) (z0 z) {
+func sfz(s0 s, buf ...U1) (z0 U1) {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 8))
+		buf = append(buf, make(U1, 8))
 	}
 	ff := sf(s0)
 	binary.BigEndian.PutUint64(buf[0], math.Float64bits(ff))
@@ -7898,9 +12669,9 @@ func sfz(s0 s, buf ...z) (z0 z) {
 }
 
 // string float to float64 bytes
-func sf4z(s0 s, buf ...z) (z0 z) {
+func sf4z(s0 s, buf ...U1) (z0 U1) {
 	if len(buf) == 0 {
-		buf = append(buf, make(z, 4))
+		buf = append(buf, make(U1, 4))
 	}
 	ff := f4(sf(s0))
 	binary.BigEndian.PutUint32(buf[0], math.Float32bits(ff))
@@ -8309,11 +13080,11 @@ func quickindex[T any](cmpf func(a, b T) int, v0 []T, in T) (index int) {
 }
 
 // string or bytes md5 16 bytes
-func amd5(data any, buf ...byte) (out z) {
+func amd5(data any, buf ...byte) (out U1) {
 	m5 := md5.New()
 	switch a := data.(type) {
 	case string:
-		m5.Write(z(a))
+		m5.Write(U1(a))
 	case []byte:
 		m5.Write(a)
 	}
@@ -8330,7 +13101,7 @@ func asha1(data any, buf ...byte) (bs []byte) {
 	ha := sha1.New()
 	switch a := data.(type) {
 	case string:
-		ha.Write(z(a))
+		ha.Write(U1(a))
 	case []byte:
 		ha.Write(a)
 	}
@@ -8347,7 +13118,7 @@ func asha256(data any, buf ...byte) (bs []byte) {
 	ha := sha256.New()
 	switch a := data.(type) {
 	case string:
-		ha.Write(z(a))
+		ha.Write(U1(a))
 	case []byte:
 		ha.Write(a)
 	}
@@ -8364,7 +13135,7 @@ func asha512(data any, buf ...byte) (bs []byte) {
 	ha := sha512.New()
 	switch a := data.(type) {
 	case string:
-		ha.Write(z(a))
+		ha.Write(U1(a))
 	case []byte:
 		ha.Write(a)
 	}
@@ -8376,11 +13147,11 @@ func asha512h(data any) s {
 	return zh(asha512(data))
 }
 
-func hashd(v []byte) (ha d) {
-	return d(hashu(v))
+func hashd(v []byte) (ha i8) {
+	return i8(hashu(v))
 }
 
-func hashu(v []byte) (ha u) {
+func hashu(v []byte) (ha u8) {
 	var hash, seed uint64 = leu(v), 2505240915
 	for i := 0; i < len(v); i++ {
 		hash = (hash * seed) + uint64(v[i])
@@ -8388,7 +13159,7 @@ func hashu(v []byte) (ha u) {
 	return hash
 }
 
-func hashu7(v []byte) (ha u) {
+func hashu7(v []byte) (ha u8) {
 	var hash, seed uint64 = leu(v), 2505240915
 	for i := 0; i < len(v); i++ {
 		hash = (hash * seed) + uint64(v[i])
@@ -8396,7 +13167,7 @@ func hashu7(v []byte) (ha u) {
 	return (hash << 8) >> 8
 }
 
-func hashu6(v []byte) (ha u) {
+func hashu6(v []byte) (ha u8) {
 	var hash, seed uint64 = leu(v), 2505240915
 	for i := 0; i < len(v); i++ {
 		hash = (hash * seed) + uint64(v[i])
@@ -8404,7 +13175,7 @@ func hashu6(v []byte) (ha u) {
 	return (hash << 16) >> 16
 }
 
-func hashu5(v []byte) (ha u) {
+func hashu5(v []byte) (ha u8) {
 	var hash, seed uint64 = leu(v), 2505240915
 	for i := 0; i < len(v); i++ {
 		hash = (hash * seed) + uint64(v[i])
@@ -8478,12 +13249,12 @@ func hashz3(v []byte) (ha []byte) {
 
 // calc bkdr hash uint64;
 func ahashu(key any) (hash uint64) {
-	var k z
+	var k U1
 	switch key.(type) {
-	case z:
-		k = key.(z)
+	case U1:
+		k = key.(U1)
 	case s:
-		k = z(key.(s))
+		k = U1(key.(s))
 	default:
 		E("error type", tn(key))
 	}
@@ -8496,17 +13267,17 @@ func ahashu(key any) (hash uint64) {
 
 // calc bkdr hash 8 bytes;
 func ahashz8(key any, buf []byte) (hashz []byte) {
-	var k z
+	var k U1
 	switch key.(type) {
-	case z:
-		k = key.(z)
+	case U1:
+		k = key.(U1)
 	case s:
-		k = z(key.(s))
+		k = U1(key.(s))
 	default:
 		E("error type", tn(key))
 	}
 	seed := uint64(2036606656180541346)
-	hash := u0
+	hash := u8(0)
 	for i := 0; i < len(k); i++ {
 		hash = (hash * seed) + uint64(k[i])
 	}
@@ -8524,17 +13295,17 @@ func zhashh16(key any, buf []byte) (hashhex s) {
 
 // calc bkdr hash 16 bytes string;
 func zhashus(key any) (hasret s) {
-	var k z
+	var k U1
 	switch key.(type) {
-	case z:
-		k = key.(z)
+	case U1:
+		k = key.(U1)
 	case s:
-		k = z(key.(s))
+		k = U1(key.(s))
 	default:
 		E("error type", tn(key))
 	}
 	seed := uint64(2036606656180541346)
-	hash := u0
+	hash := u8(0)
 	for i := 0; i < len(k); i++ {
 		hash = (hash * seed) + uint64(k[i])
 	}
@@ -8834,7 +13605,7 @@ func cookiess(cks []*http.Cookie) (cookiestr string) {
 	return cookiestr
 }
 
-func urlctt(url s) (ctt z) {
+func urlctt(url s) (ctt U1) {
 	post(url, nil, []string{"User-Agent", useragent,
 		"Accept", "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
 		"Accept-Encoding", "gzip, deflate, br, zstd", //, br, zstd",
@@ -8903,7 +13674,7 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 	w := multipart.NewWriter(buf)
 	postdatai := 0
 	zbuf := make([]byte, 256*1024)
-	stepcnt := f0
+	stepcnt := f8(0)
 	for postdatai < len(postdata) {
 		if strings.HasPrefix(postdata[postdatai], "file://") && fie(postdata[postdatai][len("file://"):]) {
 			stepcnt += 1
@@ -8911,7 +13682,7 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 		postdatai += 1
 	}
 	stepcnt += 1
-	stepcur := f0
+	stepcur := f8(0)
 	postdatai = 0
 	for postdatai < len(postdata) {
 		if strings.HasPrefix(postdata[postdatai+1], "file://") && fie(postdata[postdatai+1][len("file://"):]) {
@@ -8930,10 +13701,10 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 			defer fd.Close()
 			fdi, fdie := fd.Stat()
 			if fdie == nil {
-				prems := d0
-				prebs := d0
-				for i := d0; i < fdi.Size(); i += 256 * 1024 {
-					rdl := d(256 * 1024)
+				prems := i8(0)
+				prebs := i8(0)
+				for i := i8(0); i < fdi.Size(); i += 256 * 1024 {
+					rdl := i8(256 * 1024)
 					if i+rdl > fdi.Size() {
 						rdl = fdi.Size() - i
 					}
@@ -8945,7 +13716,7 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 							return http.Header{}, nil, 13, redilocation
 						}
 						if nowmsec()-prems >= 3000 && speedf != nil {
-							if speedf(f(i-prebs)/3, 100/stepcnt*stepcur+100/stepcnt*f(i)/f(fdi.Size())) != nil {
+							if speedf(f8(i-prebs)/3, 100/stepcnt*stepcur+100/stepcnt*f8(i)/f8(fdi.Size())) != nil {
 								return http.Header{}, nil, 14, redilocation
 							}
 							prems = nowmsec()
@@ -9031,9 +13802,9 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 		if response.Header.Get("Content-Encoding") == "" {
 			lengthstr := response.Header.Get("Content-Length")
 			if lengthstr == "" {
-				prems := d0
-				prebs := d0
-				i := d0
+				prems := i8(0)
+				prebs := i8(0)
+				i := i8(0)
 				for true {
 					n, nerr := response.Body.Read(zbuf)
 					if outbuf != nil {
@@ -9044,7 +13815,7 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 							return response.Header, response.Cookies(), 18, redilocation
 						}
 					}
-					i += d(n)
+					i += i8(n)
 					if n <= 0 {
 						if nerr != nil && nerr.Error() != "EOF" {
 							dpr("nerr", n, nerr)
@@ -9055,7 +13826,7 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 						break
 					}
 					if nowmsec()-prems >= 3000 && speedf != nil {
-						if speedf(f(i-prebs)/3, 100/stepcnt*stepcur) != nil {
+						if speedf(f8(i-prebs)/3, 100/stepcnt*stepcur) != nil {
 							return response.Header, response.Cookies(), 19, redilocation
 						}
 						prems = nowmsec()
@@ -9066,9 +13837,9 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 			} else {
 				length := sd(lengthstr)
 				if length != 0 {
-					prems := d0
-					prebs := d0
-					for i := d0; i < length; {
+					prems := i8(0)
+					prebs := i8(0)
+					for i := i8(0); i < length; {
 						n, nerr := response.Body.Read(zbuf)
 						if outbuf != nil {
 							outbuf.Write(zbuf[:n])
@@ -9078,7 +13849,7 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 								return response.Header, response.Cookies(), 20, redilocation
 							}
 						}
-						i += d(n)
+						i += i8(n)
 						if n <= 0 {
 							if nerr != nil && nerr.Error() != "EOF" {
 								dpr("nerr", n, nerr)
@@ -9089,7 +13860,7 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 							break
 						}
 						if nowmsec()-prems >= 3000 && speedf != nil {
-							if speedf(f(i-prebs)/3, 100/stepcnt*stepcur+100/stepcnt*f(i)/f(length)) != nil {
+							if speedf(f8(i-prebs)/3, 100/stepcnt*stepcur+100/stepcnt*f8(i)/f8(length)) != nil {
 								return response.Header, response.Cookies(), 21, redilocation
 							}
 							prems = nowmsec()
@@ -9098,9 +13869,9 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 					}
 					return response.Header, response.Cookies(), response.StatusCode, redilocation
 				} else {
-					prems := d0
-					prebs := d0
-					i := d0
+					prems := i8(0)
+					prebs := i8(0)
+					i := i8(0)
 					for true {
 						n, nerr := response.Body.Read(zbuf)
 						if outbuf != nil {
@@ -9111,7 +13882,7 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 								return response.Header, response.Cookies(), 22, redilocation
 							}
 						}
-						i += d(n)
+						i += i8(n)
 						if n <= 0 {
 							if nerr != nil && nerr.Error() != "EOF" {
 								dpr("nerr", n, nerr)
@@ -9123,7 +13894,7 @@ func post(httpurl string, postdata []string, httpsendhead []string, cookie []*ht
 							break
 						}
 						if nowmsec()-prems >= 3000 && speedf != nil {
-							speedf(f(i-prebs)/3, 100/stepcnt*stepcur)
+							speedf(f8(i-prebs)/3, 100/stepcnt*stepcur)
 							prems = nowmsec()
 							prebs = i
 						}
@@ -9302,7 +14073,7 @@ func HtmlScriptUntilEnd(src []CodeChar, p int, et string) (np int, err error) {
 		if err != nil {
 			return np, err
 		}
-		if bytes.HasPrefix(src[np:], z(et)) {
+		if bytes.HasPrefix(src[np:], U1(et)) {
 			return np + len(et), nil
 		}
 	}
@@ -9461,7 +14232,7 @@ func HtmlUntilTagEnd(src []CodeChar, p int, et string) (np int, err error) {
 		if err != nil {
 			return np, err
 		}
-		if bytes.HasPrefix(src[np:], z(et)) {
+		if bytes.HasPrefix(src[np:], U1(et)) {
 			return np + len(et), nil
 		}
 	}
@@ -9606,7 +14377,7 @@ func htmlFindAttr(pageurl string, htmlctt_no_script []byte, tag_attr_regex *rege
 					urllocal := urltolocal(url)
 					dpr(url, urllocal)
 					ed := zclo(htmlctt_no_script[maes[i][7]:])
-					htmlctt_no_script = append(htmlctt_no_script[0:maes[i][6]], z(urlstr[:1]+urllocal+urlstr[ued:])...)
+					htmlctt_no_script = append(htmlctt_no_script[0:maes[i][6]], U1(urlstr[:1]+urllocal+urlstr[ued:])...)
 					htmlctt_no_script = append(htmlctt_no_script, ed...)
 				}
 
@@ -9620,7 +14391,7 @@ var htmllinksres = []*regexp.Regexp{regexp.MustCompile("(?ism)<\\s*(a)\\s+[^>]*?
 
 // html get all links;
 // return group name order:url_no_anchor, tagname, attrname
-func htmllinks(pageurl string, htmlctt_no_script []byte, urltolocal func(s) s) (totalnewurl [][]string, htmlcttnew z) {
+func htmllinks(pageurl string, htmlctt_no_script []byte, urltolocal func(s) s) (totalnewurl [][]string, htmlcttnew U1) {
 	var scriptfindurlre *regexp.Regexp = regexp.MustCompile(`(?ism)document\.location\.href\s*=\s*(['"][^<>\\\\ '"\(\)\n\r\t]+['"])`)
 	maes := scriptfindurlre.FindAllSubmatchIndex(htmlctt_no_script, -1)
 	for i := len(maes) - 1; i >= 0; i -= 1 {
@@ -9738,7 +14509,7 @@ func naen(nameraw string) string {
 
 // url string encode
 func urlenc(name string) string {
-	newnbs := z{}
+	newnbs := U1{}
 	i := 0
 	if len(name) > 0 && name[len(name)-1] == '.' {
 		name = name[:len(name)-1] + fmt.Sprintf("%%%02x", '.')
@@ -9881,10 +14652,10 @@ func httpSpider(linksm map[s]byte, down_url_regex s, savepath s, stop *bool, exi
 					return parel(v, up)
 				})
 				dpr("links count", len(links))
-				for _, u := range links {
-					if linksm[u[0]] == 0 {
-						if down_url_regexre.MatchString(u[0]) {
-							linksm[u[0]] = 0
+				for _, lk := range links {
+					if linksm[lk[0]] == 0 {
+						if down_url_regexre.MatchString(lk[0]) {
+							linksm[lk[0]] = 0
 						}
 					}
 				}
@@ -9917,28 +14688,28 @@ func absI(i I) I {
 	return i
 }
 
-func absd(i d) d {
+func absd(i i8) i8 {
 	if i < 0 {
 		return -i
 	}
 	return i
 }
 
-func absd4(i d4) d4 {
+func absd4(i i4) i4 {
 	if i < 0 {
 		return -i
 	}
 	return i
 }
 
-func absd2(i d2) d2 {
+func absd2(i i2) i2 {
 	if i < 0 {
 		return -i
 	}
 	return i
 }
 
-func absdd(i dd) dd {
+func absdd(i i1) i1 {
 	if i < 0 {
 		return -i
 	}
@@ -9954,15 +14725,15 @@ func btlo(bt byte) (out byte) {
 }
 
 // string index insnsitive
-func sii(v, f s) int {
+func sii(v, f8 s) int {
 	fi := 0
-	if len(f) > 0 {
+	if len(f8) > 0 {
 		for i := 0; i < len(v); i += 1 {
-			switch btlo(v[i]) - btlo(f[fi]) {
+			switch btlo(v[i]) - btlo(f8[fi]) {
 			case 0:
 				fi += 1
-				if fi == len(f) {
-					return i + 1 - len(f)
+				if fi == len(f8) {
+					return i + 1 - len(f8)
 				}
 			default:
 				fi = 0
@@ -9973,15 +14744,15 @@ func sii(v, f s) int {
 }
 
 // bytes index insesitive
-func zii(v, f z) int {
+func zii(v, f8 U1) int {
 	fi := 0
-	if len(f) > 0 {
+	if len(f8) > 0 {
 		for i := 0; i < len(v); i += 1 {
-			switch btlo(v[i]) - btlo(f[fi]) {
+			switch btlo(v[i]) - btlo(f8[fi]) {
 			case 0:
 				fi += 1
-				if fi == len(f) {
-					return i + 1 - len(f)
+				if fi == len(f8) {
+					return i + 1 - len(f8)
 				}
 			default:
 				fi = 0
@@ -9992,8 +14763,8 @@ func zii(v, f z) int {
 }
 
 // string index insesitive -1 return 0
-func sii0(v, f s) int {
-	fi := sii(v, f)
+func sii0(src, fd s) int {
+	fi := sii(src, fd)
 	if fi == -1 {
 		return 0
 	}
@@ -10001,10 +14772,10 @@ func sii0(v, f s) int {
 }
 
 // string index insesitive -1 return find max length
-func siim(v, f s) int {
-	fi := sii(v, f)
+func siim(src, fd s) int {
+	fi := sii(src, fd)
 	if fi == -1 {
-		return len(f)
+		return len(fd)
 	}
 	return fi
 }
@@ -10035,45 +14806,45 @@ func udde(name string) string {
 // url encode;
 func urlen(url string) string {
 	ls := strings.Split(url, "/")
-	ns := []z{}
+	ns := []U1{}
 	for _, ud := range ls {
-		udn := z{}
+		udn := U1{}
 		udst := 0
 		for {
 			pc := strings.IndexAny(ud[udst:], "?&=;#/")
 			if pc == -1 {
-				udn = append(udn, z(uden(ud[udst:]))...)
+				udn = append(udn, U1(uden(ud[udst:]))...)
 				break
 			}
-			udn = append(udn, z(uden(ud[udst:udst+pc]))...)
+			udn = append(udn, U1(uden(ud[udst:udst+pc]))...)
 			udn = append(udn, ud[udst+pc])
 			udst = udst + pc + 1
 		}
 		ns = append(ns, udn)
 	}
-	return string(bytes.Join(ns, z("/")))
+	return string(bytes.Join(ns, U1("/")))
 }
 
 // url decode
 func urlde(url string) string {
 	ls := strings.Split(url, "/")
-	ns := []z{}
+	ns := []U1{}
 	for _, ud := range ls {
-		udn := z{}
+		udn := U1{}
 		udst := 0
 		for {
 			pc := strings.IndexAny(ud[udst:], "?&=;#/")
 			if pc == -1 {
-				udn = append(udn, z(udde(ud[udst:]))...)
+				udn = append(udn, U1(udde(ud[udst:]))...)
 				break
 			}
-			udn = append(udn, z(udde(ud[udst:udst+pc]))...)
+			udn = append(udn, U1(udde(ud[udst:udst+pc]))...)
 			udn = append(udn, ud[udst+pc])
 			udst = udst + pc + 1
 		}
 		ns = append(ns, udn)
 	}
-	return string(bytes.Join(ns, z("/")))
+	return string(bytes.Join(ns, U1("/")))
 }
 
 // url std;
@@ -10208,7 +14979,7 @@ func UrlHome(url string) string {
 // url home;
 func UrlHost(url []byte) (host []byte) {
 	ssi := zi(url, []byte("://"))
-	si := zi(url[8:], z("/"))
+	si := zi(url[8:], U1("/"))
 	if ssi != -1 && si != -1 {
 		return url[ssi+3 : 8+si]
 	} else if ssi != -1 {
@@ -10267,8 +15038,8 @@ func ip(a any) s {
 	switch a.(type) {
 	case s:
 		return regexp.MustCompile("[0-9]{1,3}.[0-9]{1,3}.[0-9]{1,3}.[0-9]{1,3}").FindString(a.(s))
-	case z:
-		return regexp.MustCompile("[0-9]{1,3}.[0-9]{1,3}.[0-9]{1,3}.[0-9]{1,3}").FindString(s(a.(z)))
+	case U1:
+		return regexp.MustCompile("[0-9]{1,3}.[0-9]{1,3}.[0-9]{1,3}.[0-9]{1,3}").FindString(s(a.(U1)))
 	case u4:
 		return fmt.Sprintf("%d.%d.%d.%d", itg[u4](a.(u4), 0, 8), itg[u4](a.(u4), 8, 8), itg[u4](a.(u4), 16, 8), itg[u4](a.(u4), 24, 8))
 	default:
@@ -10282,8 +15053,8 @@ func b64(a any) s {
 	switch a.(type) {
 	case s:
 		base64.StdEncoding.EncodeToString([]byte(a.(s)))
-	case z:
-		base64.StdEncoding.EncodeToString([]byte(a.(z)))
+	case U1:
+		base64.StdEncoding.EncodeToString([]byte(a.(U1)))
 	default:
 		E("type error", tn(a), a)
 	}
@@ -10295,8 +15066,8 @@ func deb64(a any) s {
 	switch a.(type) {
 	case s:
 		base64.StdEncoding.DecodeString(a.(s))
-	case z:
-		base64.StdEncoding.DecodeString(s(a.(z)))
+	case U1:
+		base64.StdEncoding.DecodeString(s(a.(U1)))
 	default:
 		E("type error", tn(a), a)
 	}
@@ -10305,34 +15076,34 @@ func deb64(a any) s {
 
 var z64enmap = []byte{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '_', '.'}
 
-func zenb64(v z) (out z) { //bytes encode to base64;
+func zenb64(v U1) (out U1) { //bytes encode to base64;
 	n := idc(len(v)*8, 6)
-	tail := d(len(v)*8) % 6
-	out = make(z, 0, n)
+	tail := i8(len(v)*8) % 6
+	out = make(U1, 0, n)
 	if tail != 0 {
 		v1 := zgetd(v, 0, tail)
 		out = append(out, byte(z64enmap[v1]))
 	}
 	//wpr("encode base64 bytes", v, out)
-	for i := tail; i < d(len(v)*8); i += 6 {
+	for i := tail; i < i8(len(v)*8); i += 6 {
 		v1 := zgetd(v, i, i+6)
 		//wpr("i, i+6", len(v), i, i+6, "v1", v1, "out", out)
 		out = append(out, byte(z64enmap[v1]))
 	}
 	return out
 }
-func zdeb64(v z) (out z) { //bytes base64 decode;
-	diff := d(8 - ((len(v)-1)*6)%8)
+func zdeb64(v U1) (out U1) { //bytes base64 decode;
+	diff := i8(8 - ((len(v)-1)*6)%8)
 	//wpr("base64 decode diff",diff,"len(v)",len(v), v, string(v))
 	if diff > 6 {
 		ppr("base64 value error")
 		return nil
 	}
 	n := ((led(v)-1)*6 + diff) / 8
-	out = make(z, n)
+	out = make(U1, n)
 	var outst, outed int64
 	vi := 0
-	for i := d0; i < led(out)*8; {
+	for i := i8(0); i < led(out)*8; {
 		outst = i
 		outed = i + 6
 		if i == 0 {
@@ -10344,14 +15115,14 @@ func zdeb64(v z) (out z) { //bytes base64 decode;
 		//wpr("decode base64","n",n,"i",i,"vi",vi,"outst",outst,"outed",outed,"diff",diff,"v[vi]", v[vi])
 		switch v[vi] {
 		case '0', '1', '2', '3', '4', '5', '6', '7', '8', '9':
-			//wpr("decode base64 val",d(v[vi])-'0')
-			zputd(out, outst, outed, d(v[vi])-'0')
+			//wpr("decode base64 val",i8(v[vi])-'0')
+			zputd(out, outst, outed, i8(v[vi])-'0')
 		case 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z':
-			//wpr("decode base64 val",10+d(v[vi])-'a')
-			zputd(out, outst, outed, 10+d(v[vi])-'a')
+			//wpr("decode base64 val",10+i8(v[vi])-'a')
+			zputd(out, outst, outed, 10+i8(v[vi])-'a')
 		case 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z':
-			//wpr("decode base64 val",36+d(v[vi])-'A')
-			zputd(out, outst, outed, 36+d(v[vi])-'A')
+			//wpr("decode base64 val",36+i8(v[vi])-'A')
+			zputd(out, outst, outed, 36+i8(v[vi])-'A')
 		case '_':
 			//wpr("decode base64 val",62)
 			zputd(out, outst, outed, 62)
@@ -10368,64 +15139,64 @@ func zdeb64(v z) (out z) { //bytes base64 decode;
 	return out
 }
 
-func Ib64(i I) z {
+func Ib64(i I) U1 {
 	return zenb64(Iz(i))
 }
-func b64I(v z) I {
+func b64I(v U1) I {
 	return zI(zdeb64(v))
 }
-func Ub64(i U) z {
+func Ub64(i U) U1 {
 	return zenb64(Uz(i))
 }
-func b64U(v z) U {
+func b64U(v U1) U {
 	return zU(zdeb64(v))
 }
-func db64(i d) z {
+func db64(i i8) U1 {
 	return zenb64(dz(i))
 }
-func b64d(v z) d {
-	return d(binary.BigEndian.Uint64(zdeb64(v)))
+func b64d(v U1) i8 {
+	return i8(binary.BigEndian.Uint64(zdeb64(v)))
 }
-func d4b64(i d4) z {
+func d4b64(i i4) U1 {
 	return zenb64(d4z(i))
 }
-func b64d4(v z) d4 {
-	return d4(binary.BigEndian.Uint32(zdeb64(v)))
+func b64d4(v U1) i4 {
+	return i4(binary.BigEndian.Uint32(zdeb64(v)))
 }
-func d2b64(i d2) z {
+func d2b64(i i2) U1 {
 	return zenb64(d2z(i))
 }
-func b64d2(v z) d2 {
-	return d2(binary.BigEndian.Uint16(zdeb64(v)))
+func b64d2(v U1) i2 {
+	return i2(binary.BigEndian.Uint16(zdeb64(v)))
 }
-func ddb64(i dd) z {
+func ddb64(i i1) U1 {
 	return zenb64(ddz(i))
 }
-func b64dd(v z) dd {
-	return dd(zdeb64(v)[0])
+func b64dd(v U1) i1 {
+	return i1(zdeb64(v)[0])
 }
-func ub64(i u) z {
+func ub64(i u8) U1 {
 	return zenb64(uz(i))
 }
-func b64u(v z) u {
+func b64u(v U1) u8 {
 	return binary.BigEndian.Uint64(zdeb64(v))
 }
-func u4b64(i u4) z {
+func u4b64(i u4) U1 {
 	return zenb64(u4z(i))
 }
-func b64u4(v z) u4 {
+func b64u4(v U1) u4 {
 	return binary.BigEndian.Uint32(zdeb64(v))
 }
-func u2b64(i u2) z {
+func u2b64(i u2) U1 {
 	return zenb64(u2z(i))
 }
-func b64u2(v z) u2 {
+func b64u2(v U1) u2 {
 	return binary.BigEndian.Uint16(zdeb64(v))
 }
-func uub64(i uu) z {
+func uub64(i u1) U1 {
 	return zenb64(uuz(i))
 }
-func b64uu(v z) uu {
+func b64uu(v U1) u1 {
 	return zdeb64(v)[0]
 }
 
@@ -10482,10 +15253,10 @@ func zam(v []byte, as ...any) (ret []byte) {
 		case []byte:
 			v = append(v, a.([]byte)...)
 		case string:
-			v = zam(v, z(a.(string)))
+			v = zam(v, U1(a.(string)))
 		case rune:
 			rn := s([]rune{a.(rune)})
-			v = zam(v, z(rn))
+			v = zam(v, U1(rn))
 		case int8:
 			v = zam(v, byte(a.(int8)))
 		case int16:
@@ -11327,26 +16098,26 @@ func (w *amap[K, V]) KeyFromBytes(b []byte) (k K) {
 	switch tpn {
 	case "int":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&k).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return k
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&k).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return k
 		}
 	case "uint":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&k).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return k
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&k).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return k
 		}
 	case "int8":
@@ -11363,58 +16134,58 @@ func (w *amap[K, V]) KeyFromBytes(b []byte) (k K) {
 		}
 	case "int16":
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&k).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return k
 		}
 	case "uint16":
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&k).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return k
 		}
 	case "int32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&k).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return k
 		}
 	case "uint32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&k).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return k
 		}
 	case "int64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&k).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return k
 		}
 	case "uint64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&k).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return k
 		}
 	case "float32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&k).Elem()
-			v.SetFloat(float64(math.Float32frombits(u)))
+			v.SetFloat(float64(math.Float32frombits(bv)))
 			return k
 		}
 	case "float64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&k).Elem()
-			v.SetFloat(math.Float64frombits(u))
+			v.SetFloat(math.Float64frombits(bv))
 			return k
 		}
 	case "string":
@@ -11526,26 +16297,26 @@ func (w *amap[K, V]) ValFromBytes(b []byte) (ov V) {
 	switch tpn {
 	case "int":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int8":
@@ -11562,58 +16333,58 @@ func (w *amap[K, V]) ValFromBytes(b []byte) (ov V) {
 		}
 	case "int16":
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint16":
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "float32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetFloat(float64(math.Float32frombits(u)))
+			v.SetFloat(float64(math.Float32frombits(bv)))
 			return ov
 		}
 	case "float64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetFloat(math.Float64frombits(u))
+			v.SetFloat(math.Float64frombits(bv))
 			return ov
 		}
 	case "string":
@@ -12640,26 +17411,26 @@ func (w *umap[V]) ValFromBytes(b []byte) (ov V) {
 	switch tpn {
 	case "int":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int8":
@@ -12676,58 +17447,58 @@ func (w *umap[V]) ValFromBytes(b []byte) (ov V) {
 		}
 	case "int16":
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint16":
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "float32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetFloat(float64(math.Float32frombits(u)))
+			v.SetFloat(float64(math.Float32frombits(bv)))
 			return ov
 		}
 	case "float64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetFloat(math.Float64frombits(u))
+			v.SetFloat(math.Float64frombits(bv))
 			return ov
 		}
 	case "string":
@@ -12794,7 +17565,7 @@ func (w *umap[V]) dirIter(dir *sequence[*umitem[V]], b *[]byte, val2bsf func(v V
 	*b = append(*b, byte(len(dir.It)-1))
 	for i := 0; i < len(dir.It); i += 1 {
 		*b = append(*b, byte(len(dir.It[i].ek)))
-		*b = append(*b, z(s(dir.It[i].ek))...)
+		*b = append(*b, U1(s(dir.It[i].ek))...)
 		var bv byte
 		if dir.It[i].bv {
 			bv = 1
@@ -12918,7 +17689,7 @@ func (w *umap[V]) dirIter2(dir *sequence[*umitem[V]], b *[]byte, val2bsf func(v 
 	*b = append(*b, byte(len(dir.It)-1))
 	for i := 0; i < len(dir.It); i += 1 {
 		*b = append(*b, byte(len(dir.It[i].ek)))
-		*b = append(*b, z(s(dir.It[i].ek))...)
+		*b = append(*b, U1(s(dir.It[i].ek))...)
 		var bv byte
 		if dir.It[i].bv {
 			bv = 1
@@ -13769,26 +18540,26 @@ func (w *u16map[V]) ValFromBytes(b []byte) (ov V) {
 	switch tpn {
 	case "int":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int8":
@@ -13805,58 +18576,58 @@ func (w *u16map[V]) ValFromBytes(b []byte) (ov V) {
 		}
 	case "int16":
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint16":
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "float32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetFloat(float64(math.Float32frombits(u)))
+			v.SetFloat(float64(math.Float32frombits(bv)))
 			return ov
 		}
 	case "float64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetFloat(math.Float64frombits(u))
+			v.SetFloat(math.Float64frombits(bv))
 			return ov
 		}
 	case "string":
@@ -13923,7 +18694,7 @@ func (w *u16map[V]) dirIter(dir *sequence[*u16mitem[V]], b *[]byte, val2bsf func
 	*b = append(*b, byte(len(dir.It)-1))
 	for i := 0; i < len(dir.It); i += 1 {
 		*b = append(*b, byte(len(dir.It[i].ek)))
-		*b = append(*b, z(s(utf16.Decode(dir.It[i].ek)))...)
+		*b = append(*b, U1(s(utf16.Decode(dir.It[i].ek)))...)
 		var bv byte
 		if dir.It[i].bv {
 			bv = 1
@@ -14047,7 +18818,7 @@ func (w *u16map[V]) dirIter2(dir *sequence[*u16mitem[V]], b *[]byte, val2bsf fun
 	*b = append(*b, byte(len(dir.It)-1))
 	for i := 0; i < len(dir.It); i += 1 {
 		*b = append(*b, byte(len(dir.It[i].ek)))
-		*b = append(*b, z(s(utf16.Decode(dir.It[i].ek)))...)
+		*b = append(*b, U1(s(utf16.Decode(dir.It[i].ek)))...)
 		var bv byte
 		if dir.It[i].bv {
 			bv = 1
@@ -14898,26 +19669,26 @@ func (w *bytemap[V]) ValFromBytes(b []byte) (ov V) {
 	switch tpn {
 	case "int":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int8":
@@ -14934,58 +19705,58 @@ func (w *bytemap[V]) ValFromBytes(b []byte) (ov V) {
 		}
 	case "int16":
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "byte":
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "float32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetFloat(float64(math.Float32frombits(u)))
+			v.SetFloat(float64(math.Float32frombits(bv)))
 			return ov
 		}
 	case "float64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetFloat(math.Float64frombits(u))
+			v.SetFloat(math.Float64frombits(bv))
 			return ov
 		}
 	case "string":
@@ -16029,26 +20800,26 @@ func (w *smap[V]) ValFromBytes(b []byte) (ov V) {
 	switch tpn {
 	case "int":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		} else if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int8":
@@ -16065,58 +20836,58 @@ func (w *smap[V]) ValFromBytes(b []byte) (ov V) {
 		}
 	case "int16":
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint16":
 		if len(b) == 2 {
-			u := binary.BigEndian.Uint16(b)
+			bv := binary.BigEndian.Uint16(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "int64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetInt(int64(u))
+			v.SetInt(int64(bv))
 			return ov
 		}
 	case "uint64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetUint(uint64(u))
+			v.SetUint(uint64(bv))
 			return ov
 		}
 	case "float32":
 		if len(b) == 4 {
-			u := binary.BigEndian.Uint32(b)
+			bv := binary.BigEndian.Uint32(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetFloat(float64(math.Float32frombits(u)))
+			v.SetFloat(float64(math.Float32frombits(bv)))
 			return ov
 		}
 	case "float64":
 		if len(b) == 8 {
-			u := binary.BigEndian.Uint64(b)
+			bv := binary.BigEndian.Uint64(b)
 			v := reflect.ValueOf(&ov).Elem()
-			v.SetFloat(math.Float64frombits(u))
+			v.SetFloat(math.Float64frombits(bv))
 			return ov
 		}
 	case "string":
@@ -16183,7 +20954,7 @@ func (w *smap[V]) dirIter(dir *sequence[*smitem[V]], b *[]byte, val2bsf func(v V
 	*b = append(*b, byte(len(dir.It)-1))
 	for i := 0; i < len(dir.It); i += 1 {
 		*b = append(*b, byte(len(dir.It[i].ek)))
-		*b = append(*b, z(sjoin(dir.It[i].ek, "\t"))...)
+		*b = append(*b, U1(sjoin(dir.It[i].ek, "\t"))...)
 		var bv byte
 		if dir.It[i].bv {
 			bv = 1
@@ -16307,7 +21078,7 @@ func (w *smap[V]) dirIter2(dir *sequence[*smitem[V]], b *[]byte, val2bsf func(v 
 	*b = append(*b, byte(len(dir.It)-1))
 	for i := 0; i < len(dir.It); i += 1 {
 		*b = append(*b, byte(len(dir.It[i].ek)))
-		*b = append(*b, z(sjoin(dir.It[i].ek, "\t"))...)
+		*b = append(*b, U1(sjoin(dir.It[i].ek, "\t"))...)
 		var bv byte
 		if dir.It[i].bv {
 			bv = 1
@@ -16756,32 +21527,32 @@ func StdinReadLine() (line string) {
 	return line
 }
 
-func cnt(v any, f any) (cnt int) {
-	var v0 z
-	var f0 z
-	switch v.(type) {
-	case z:
-		v0 = v.(z)
+func cnt(lv any, fc any) (cnt int) {
+	var v0 U1
+	var f0 U1
+	switch lv.(type) {
+	case U1:
+		v0 = lv.(U1)
 	case s:
-		v0 = z(v.(s))
+		v0 = U1(lv.(s))
 	case rune:
-		v0 = z(s([]rune{v.(rune)}))
+		v0 = U1(s([]rune{lv.(rune)}))
 	case byte:
-		v0 = []byte{v.(byte)}
+		v0 = []byte{lv.(byte)}
 	default:
-		E("type error", tn(v), v)
+		E("type error", tn(lv), lv)
 	}
-	switch f.(type) {
-	case z:
-		f0 = f.(z)
+	switch fc.(type) {
+	case U1:
+		f0 = fc.(U1)
 	case s:
-		f0 = z(f.(s))
+		f0 = U1(fc.(s))
 	case rune:
-		f0 = z(s([]rune{f.(rune)}))
+		f0 = U1(s([]rune{fc.(rune)}))
 	case byte:
-		f0 = []byte{f.(byte)}
+		f0 = []byte{fc.(byte)}
 	default:
-		E("type error", tn(f), f)
+		E("type error", tn(fc), fc)
 	}
 
 	fi := 0
@@ -16800,32 +21571,32 @@ func cnt(v any, f any) (cnt int) {
 }
 
 // string has sub string
-func has(v any, f any) (cnt bool) {
-	var v0 z
-	var f0 z
-	switch v.(type) {
-	case z:
-		v0 = v.(z)
+func has(lv any, fc any) (cnt bool) {
+	var v0 U1
+	var f0 U1
+	switch lv.(type) {
+	case U1:
+		v0 = lv.(U1)
 	case s:
-		v0 = z(v.(s))
+		v0 = U1(lv.(s))
 	case rune:
-		v0 = z(s([]rune{v.(rune)}))
+		v0 = U1(s([]rune{lv.(rune)}))
 	case byte:
-		v0 = []byte{v.(byte)}
+		v0 = []byte{lv.(byte)}
 	default:
-		E("type error", tn(v), v)
+		E("type error", tn(lv), lv)
 	}
-	switch f.(type) {
-	case z:
-		f0 = f.(z)
+	switch fc.(type) {
+	case U1:
+		f0 = fc.(U1)
 	case s:
-		f0 = z(f.(s))
+		f0 = U1(fc.(s))
 	case rune:
-		f0 = z(s([]rune{f.(rune)}))
+		f0 = U1(s([]rune{fc.(rune)}))
 	case byte:
-		f0 = []byte{f.(byte)}
+		f0 = []byte{fc.(byte)}
 	default:
-		E("type error", tn(f), f)
+		E("type error", tn(fc), fc)
 	}
 
 	fi := 0
@@ -16846,32 +21617,32 @@ func has(v any, f any) (cnt bool) {
 }
 
 // string or bytes prefix char or bytes or string count;
-func pc(v any, f any) (cnt int) {
-	var v0 z
-	var f0 z
-	switch v.(type) {
-	case z:
-		v0 = v.(z)
+func pc(lv any, fc any) (cnt int) {
+	var v0 U1
+	var f0 U1
+	switch lv.(type) {
+	case U1:
+		v0 = lv.(U1)
 	case s:
-		v0 = z(v.(s))
+		v0 = U1(lv.(s))
 	case rune:
-		v0 = z(s([]rune{v.(rune)}))
+		v0 = U1(s([]rune{lv.(rune)}))
 	case byte:
-		v0 = []byte{v.(byte)}
+		v0 = []byte{lv.(byte)}
 	default:
-		E("type error", tn(v), v)
+		E("type error", tn(lv), lv)
 	}
-	switch f.(type) {
-	case z:
-		f0 = f.(z)
+	switch fc.(type) {
+	case U1:
+		f0 = fc.(U1)
 	case s:
-		f0 = z(f.(s))
+		f0 = U1(fc.(s))
 	case rune:
-		f0 = z(s([]rune{f.(rune)}))
+		f0 = U1(s([]rune{fc.(rune)}))
 	case byte:
-		f0 = []byte{f.(byte)}
+		f0 = []byte{fc.(byte)}
 	default:
-		E("type error", tn(f), f)
+		E("type error", tn(fc), fc)
 	}
 
 	fi := 0
@@ -16893,11 +21664,11 @@ func pc(v any, f any) (cnt int) {
 }
 
 // ternary
-func ty[T any](b bool, t, f T) T {
+func ter[T any](b bool, v1, v2 T) T {
 	if b {
-		return t
+		return v1
 	} else {
-		return f
+		return v2
 	}
 }
 
@@ -16986,7 +21757,7 @@ func reruz(b rune, cnt int) (out []byte) {
 	for i := 0; i < cnt; i += 1 {
 		rus = append(rus, b)
 	}
-	return z(s(rus))
+	return U1(s(rus))
 }
 
 func rerus(b rune, cnt int) (out s) {
@@ -17002,9 +21773,9 @@ func renl(n int) s {
 	return s(repeat('\t', n))
 }
 
-// repeat any return z
-func reaz(v any, n int) z {
-	return z(repeat(v, n))
+// repeat any return U1
+func reaz(v any, n int) U1 {
+	return U1(repeat(v, n))
 }
 
 /*
@@ -17825,11 +22596,6 @@ func (t *Tree) ChildrenLength() int {
 }
 */
 
-// time funcs
-func tzero() time.Time {
-	return time.Unix(0, 0)
-}
-
 // now
 func now() time.Time {
 	return time.Now()
@@ -18112,11 +22878,11 @@ func tnano(t time.Time) int64 {
 }
 
 func tMsec(t time.Time) int64 {
-	return t.Unix()*1000000 + d(t.Nanosecond())/1000
+	return t.Unix()*1000000 + i8(t.Nanosecond())/1000
 }
 
 func tmsec(t time.Time) int64 {
-	return t.Unix()*1000 + d(t.Nanosecond())/1000000
+	return t.Unix()*1000 + i8(t.Nanosecond())/1000000
 }
 
 func tsec(t time.Time) int64 {
@@ -18124,8 +22890,8 @@ func tsec(t time.Time) int64 {
 }
 
 // path mod time
-func pamt(f s) (modtm time.Time) {
-	st, ste := os.Stat(f)
+func pamt(path s) (modtm time.Time) {
+	st, ste := os.Stat(path)
 	if ste == nil {
 		return st.ModTime()
 	}
@@ -18133,8 +22899,8 @@ func pamt(f s) (modtm time.Time) {
 }
 
 // file path mod time
-func fimt(f s) (modtm time.Time) {
-	st, ste := os.Stat(f)
+func fimt(path s) (modtm time.Time) {
+	st, ste := os.Stat(path)
 	if ste == nil {
 		return st.ModTime()
 	}
@@ -18142,8 +22908,8 @@ func fimt(f s) (modtm time.Time) {
 }
 
 // dir mod time
-func dimt(f s) (modtm time.Time) {
-	st, ste := os.Stat(f)
+func dimt(path s) (modtm time.Time) {
+	st, ste := os.Stat(path)
 	if ste == nil {
 		return st.ModTime()
 	}
@@ -18270,8 +23036,13 @@ func tadd(t time.Time, a any) int64 {
 	}
 }
 
+// time zero
+func tmzero() time.Time {
+	return time.Unix(0, 0)
+}
+
 // time max;
-func tmax() time.Time {
+func tmmax() time.Time {
 	return time.Unix(math.MaxInt64/2, 0)
 }
 
@@ -18433,21 +23204,21 @@ func s1clo(s1 []s) (r []s) {
 	return r
 }
 
-func si(v, f s) int {
-	return strings.Index(v, f)
+func si(sv, fv s) int {
+	return strings.Index(sv, fv)
 }
 
 // string last index any;
-func sli(v, f s) int {
-	return strings.LastIndex(v, f)
+func sli(sv, fv s) int {
+	return strings.LastIndex(sv, fv)
 }
 
-func sia(v, f s) int {
-	return strings.IndexAny(v, f)
+func sia(sv, fv s) int {
+	return strings.IndexAny(sv, fv)
 }
 
-func slia(v, f s) int {
-	return strings.LastIndexAny(v, f)
+func slia(sv, fv s) int {
+	return strings.LastIndexAny(sv, fv)
 }
 
 // string enquote
@@ -18457,10 +23228,10 @@ func senq(src string) (str string) {
 	for p < len(src) {
 		switch src[p] {
 		case '\\':
-			zv = append(zv, z{'\\', '\\'}...)
+			zv = append(zv, U1{'\\', '\\'}...)
 			p += 1
 		case '"':
-			zv = append(zv, z{'\\', '"'}...)
+			zv = append(zv, U1{'\\', '"'}...)
 			p += 1
 		default:
 			zv = append(zv, src[p])
@@ -18486,7 +23257,7 @@ func sdeq(src string) (str string) {
 					zv = append(zv, byte(hI(src[p+1:p+3])))
 					p += 3
 				case 'u':
-					zv = append(zv, z(s([]rune{rune(hI(src[p+1 : p+9]))}))...)
+					zv = append(zv, U1(s([]rune{rune(hI(src[p+1 : p+9]))}))...)
 					p += 9
 				case 't':
 					zv = append(zv, '\t')
@@ -18524,26 +23295,26 @@ func sdeq(src string) (str string) {
 }
 
 // string take front;
-func stf(v, f s) s {
-	i := strings.Index(v, f)
+func stf(sv, fv s) s {
+	i := strings.Index(sv, fv)
 	if i != -1 {
-		return v[:i]
+		return sv[:i]
 	}
-	return v
+	return sv
 }
 
 // string take from back;
-func stb(v, f s) s {
-	i := strings.LastIndex(v, f)
+func stb(sv, fv s) s {
+	i := strings.LastIndex(sv, fv)
 	if i != -1 {
-		return v[i+len(f):]
+		return sv[i+len(fv):]
 	}
-	return v
+	return sv
 }
 
 // string take from n;
-func stn(v, f s, n int) s {
-	lis := ssp(v, f)
+func stn(sv, fv s, n int) s {
+	lis := ssp(sv, fv)
 	if n >= 0 && n < len(lis) {
 		return lis[n]
 	}
@@ -18595,7 +23366,7 @@ func RangeStrGen(t string) string {
 func str(in any, t s) s {
 	tz := RangeStrGen(t)
 	switch v := in.(type) {
-	case z:
+	case U1:
 		return strings.Trim(s(v), s(tz))
 	case s:
 		return strings.Trim(v, s(tz))
@@ -18613,8 +23384,8 @@ func strr(v, t s) s {
 	return strings.TrimRight(v, t)
 }
 
-// func ssp(v, f s) []s {
-// 	return strings.Split(v, f)
+// func ssp(sv, fv s) []s {
+// 	return strings.Split(sv, fv)
 // }
 
 // string split=sp regex
@@ -18629,22 +23400,22 @@ func ssprx(v, rss s) []s {
 
 // string replace by regexp expression;#1 is match 1
 func srex(v s, rss, rep s, n int) s {
-	return s(zrex(z(v), rss, rep, n))
+	return s(zrex(U1(v), rss, rep, n))
 }
 
 // string regexp replace find all and replace
 func srexi(v s, rss *regexp.Regexp, rep s, n int) s {
-	return s(zrexi(z(v), rss, rep, n))
+	return s(zrexi(U1(v), rss, rep, n))
 }
 
 // string regex full match replace
 func srexf(v s, regex, rep s) s {
-	return s(zrexf(z(v), regex, rep))
+	return s(zrexf(U1(v), regex, rep))
 }
 
 // string regex full match replace
 func srexfi(v s, regex *regexp.Regexp, rep s) s {
-	return s(zrexfi(z(v), regex, rep))
+	return s(zrexfi(U1(v), regex, rep))
 }
 
 func srm(v, rss s) bool {
@@ -18665,22 +23436,22 @@ func shs(v, pre s) bool {
 	return strings.HasSuffix(v, pre)
 }
 
-func scnt(v, f s) int {
-	return scnt(v, f)
+func scnt(sv, fv s) int {
+	return scnt(sv, fv)
 }
 
 func sjoin(v []s, sep s) (r s) {
 	return strings.Join(v, sep)
 }
 
-func sz(src any) z {
+func sz(src any) U1 {
 	switch srcv := src.(type) {
 	case []byte:
 		return srcv
 	case []rune:
-		return z(s(srcv))
+		return U1(s(srcv))
 	case string:
-		return z(srcv)
+		return U1(srcv)
 	default:
 		E("不支持类型:", tn(src), src)
 	}
@@ -18691,32 +23462,32 @@ func ssor(ss []s) {
 	sort.Strings(ss)
 }
 
-func zi(v z, f any) int {
-	switch fv := f.(type) {
+func zi(sv U1, fv any) int {
+	switch av := fv.(type) {
 	case string:
-		return bytes.Index(v, z(fv))
+		return bytes.Index(sv, U1(av))
 	case []byte:
-		return bytes.Index(v, fv)
+		return bytes.Index(sv, av)
 	case byte:
-		return bytes.Index(v, []byte{fv})
+		return bytes.Index(sv, []byte{av})
 	case rune:
-		return bytes.Index(v, z(s([]rune{fv})))
+		return bytes.Index(sv, U1(s([]rune{av})))
 	default:
-		E("bytes index type error", tn(fv), fv)
+		E("bytes index type error", tn(av), av)
 	}
 	return -1
 }
 
-func zli(v z, f any) int {
-	switch fv := f.(type) {
+func zli(zv U1, fv any) int {
+	switch av := fv.(type) {
 	case string:
-		return bytes.LastIndex(v, z(fv))
+		return bytes.LastIndex(zv, U1(av))
 	case []byte:
-		return bytes.LastIndex(v, fv)
+		return bytes.LastIndex(zv, av)
 	case byte:
-		return bytes.LastIndex(v, []byte{fv})
+		return bytes.LastIndex(zv, []byte{av})
 	case rune:
-		return bytes.LastIndex(v, z(s([]rune{fv})))
+		return bytes.LastIndex(zv, U1(s([]rune{av})))
 	default:
 		E("bytes index type error", tn(fv), fv)
 	}
@@ -18724,7 +23495,7 @@ func zli(v z, f any) int {
 }
 
 // bytes to lower
-func zlo(va []byte) (out z) {
+func zlo(va []byte) (out U1) {
 	for i := 0; i < len(va); i += 1 {
 		if va[i] >= 'A' && va[i] <= 'Z' {
 			va[i] = va[i] + 32
@@ -18734,7 +23505,7 @@ func zlo(va []byte) (out z) {
 }
 
 // bytes to upper
-func zup(va []byte) (out z) {
+func zup(va []byte) (out U1) {
 	for i := 0; i < len(va); i += 1 {
 		if va[i] >= 'a' && va[i] <= 'z' {
 			va[i] = va[i] - 32
@@ -18754,14 +23525,14 @@ func zsuf(va, pre []byte) bool {
 }
 
 // bytes has prefix string
-func zpres(va z, pre s) bool {
+func zpres(va U1, pre s) bool {
 	return bytes.HasPrefix(va, []byte(pre))
 }
 
 // string prefix within []string;
-func zpress(s0 z, sfs []s) string {
+func zpress(s0 U1, sfs []s) string {
 	for _, sf := range sfs {
-		if bytes.HasPrefix(s0, z(sf)) {
+		if bytes.HasPrefix(s0, U1(sf)) {
 			return sf
 		}
 	}
@@ -18769,16 +23540,16 @@ func zpress(s0 z, sfs []s) string {
 }
 
 // bytes has suffix string
-func zsufs(va z, pre s) bool {
-	return bytes.HasSuffix(va, z(pre))
+func zsufs(va U1, pre s) bool {
+	return bytes.HasSuffix(va, U1(pre))
 }
 
 // bytes has prefix insensitive
 func zprei(va, pre []byte) bool {
 	for i := 0; i < len(pre); i += 1 {
 		if i < len(va) {
-			d := int16(va[i]) - int16(pre[i])
-			if !(d == 0 || d == 32 || d == -32) {
+			rl := int16(va[i]) - int16(pre[i])
+			if !(rl == 0 || rl == 32 || rl == -32) {
 				return false
 			}
 		} else {
@@ -18792,8 +23563,8 @@ func zprei(va, pre []byte) bool {
 func zsufi(va, pre []byte) bool {
 	for i := 0; i < len(pre); i += 1 {
 		if i < len(va) {
-			d := int16(va[len(va)-len(pre)+i]) - int16(pre[i])
-			if !(d == 0 || d == 32 || d == -32) {
+			rl := int16(va[len(va)-len(pre)+i]) - int16(pre[i])
+			if !(rl == 0 || rl == 32 || rl == -32) {
 				return false
 			}
 		} else {
@@ -18819,8 +23590,8 @@ func zcmpi(a, b []byte) bool {
 func zpresi(va []byte, pre string) bool {
 	for i := 0; i < len(pre); i += 1 {
 		if i < len(va) {
-			d := int16(va[i]) - int16(pre[i])
-			if !(d == 0 || d == 32 || d == -32) {
+			rl := int16(va[i]) - int16(pre[i])
+			if !(rl == 0 || rl == 32 || rl == -32) {
 				return false
 			}
 		} else {
@@ -18834,8 +23605,8 @@ func zpresi(va []byte, pre string) bool {
 func zsufsi(va []byte, pre s) bool {
 	for i := 0; i < len(pre); i += 1 {
 		if i < len(va) {
-			d := int16(va[len(va)-len(pre)+i]) - int16(pre[i])
-			if !(d == 0 || d == 32 || d == -32) {
+			rl := int16(va[len(va)-len(pre)+i]) - int16(pre[i])
+			if !(rl == 0 || rl == 32 || rl == -32) {
 				return false
 			}
 		} else {
@@ -18845,8 +23616,8 @@ func zsufsi(va []byte, pre s) bool {
 	return true
 }
 
-func zia(v z, f any) int {
-	switch fv := f.(type) {
+func zia(v U1, fc any) int {
+	switch fv := fc.(type) {
 	case string:
 		return bytes.IndexAny(v, fv)
 	case []byte:
@@ -18861,8 +23632,8 @@ func zia(v z, f any) int {
 	return -1
 }
 
-func zlia(v z, f any) int {
-	switch fv := f.(type) {
+func zlia(v U1, fc any) int {
+	switch fv := fc.(type) {
 	case string:
 		return bytes.LastIndexAny(v, fv)
 	case []byte:
@@ -18877,35 +23648,35 @@ func zlia(v z, f any) int {
 	return -1
 }
 
-func ztrs(v z) z {
+func ztrs(v U1) U1 {
 	return bytes.Trim(v, " \r\n\t")
 }
 
-func ztr(v z, t s) z {
+func ztr(v U1, t s) U1 {
 	return bytes.Trim(v, t)
 }
 
-func ztrl(v z, t s) z {
+func ztrl(v U1, t s) U1 {
 	return bytes.TrimLeft(v, t)
 }
 
-func ztrr(v z, t s) z {
+func ztrr(v U1, t s) U1 {
 	return bytes.TrimRight(v, t)
 }
 
-//	func zsp(v z, f z) []z {
-//		return bytes.Split(v, f)
+//	func zsp(v U1, fc U1) []U1 {
+//		return bytes.Split(v, fc)
 //	}
-func ZSP(s0 z, sep s) []z {
-	return bytes.Split(s0, z(sep))
+func ZSP(s0 U1, sep s) []U1 {
+	return bytes.Split(s0, U1(sep))
 }
 
-func zspn(s0 z, sep s, n int) []z {
-	return bytes.SplitN(s0, z(sep), n)
+func zspn(s0 U1, sep s, n int) []U1 {
+	return bytes.SplitN(s0, U1(sep), n)
 }
 
 // bytes regex split all;
-func zsprx(v z, rss s) []s {
+func zsprx(v U1, rss s) []s {
 	re, e := regexp.Compile(s(rss))
 	if e == nil {
 		return re.Split(s(v), -1)
@@ -18914,7 +23685,7 @@ func zsprx(v z, rss s) []s {
 }
 
 // bytes regex split n;
-func zsprxn(v z, rss s, n int) []s {
+func zsprxn(v U1, rss s, n int) []s {
 	re, e := regexp.Compile(s(rss))
 	if e == nil {
 		return re.Split(s(v), n)
@@ -18923,7 +23694,7 @@ func zsprxn(v z, rss s, n int) []s {
 }
 
 // bytes find regex all;
-func zfdrxa(v z, rss s) []z {
+func zfdrxa(v U1, rss s) []U1 {
 	re, e := regexp.Compile(s(rss))
 	if e == nil {
 		return re.FindAll(v, -1)
@@ -18932,10 +23703,10 @@ func zfdrxa(v z, rss s) []z {
 }
 
 // bytes replace regex all;
-func zrxrpa(v z, rss s, rep s) z {
+func zrxrpa(v U1, rss s, rep s) U1 {
 	re, e := regexp.Compile(s(rss))
 	if e == nil {
-		return re.ReplaceAll(v, z(rep))
+		return re.ReplaceAll(v, U1(rep))
 	}
 	return nil
 }
@@ -19486,7 +24257,7 @@ func stestrx(v s, rss s) bool {
 }
 
 // bytes test regex match;
-func ztestrx(v z, rss s) bool {
+func ztestrx(v U1, rss s) bool {
 	re, e := regexp.Compile(s(rss))
 	if e == nil {
 		return re.Match(v)
@@ -19495,22 +24266,22 @@ func ztestrx(v z, rss s) bool {
 }
 
 // bytes has prefix;
-func zhp(v z, pre s) bool {
-	return bytes.HasPrefix(v, z(pre))
+func zhp(v U1, pre s) bool {
+	return bytes.HasPrefix(v, U1(pre))
 }
 
 // bytes has suffix;
-func zhs(v z, suf s) bool {
-	return bytes.HasSuffix(v, z(suf))
+func zhs(v U1, suf s) bool {
+	return bytes.HasSuffix(v, U1(suf))
 }
 
 // bytes count bytes;
-func zcnt(v, f z) int {
-	return cnt(v, f)
+func zcnt(v, fc U1) int {
+	return cnt(v, fc)
 }
 
 // repeat bytes ;
-func rez(v z, n int) z {
+func rez(v U1, n int) U1 {
 	return repeat(v, n)
 }
 
@@ -19527,19 +24298,19 @@ func res(a any, n int) s {
 	}
 	sv := []byte{}
 	for i := 0; i < n; i += 1 {
-		sv = append(sv, z(v)...)
+		sv = append(sv, U1(v)...)
 	}
 	return s(sv)
 }
 
 // [][]byte quick sort
-func zqs(ss []z) {
+func zqs(ss []U1) {
 	qs[[]byte](zcmp, ss)
 }
 
 // type bit number
-func tybn(a any) d {
-	return d(reflect.TypeOf(a).Bits())
+func tybn(a any) i8 {
+	return i8(reflect.TypeOf(a).Bits())
 }
 
 // integer and unsigned bit get
@@ -19554,7 +24325,7 @@ func BitPut[T Integer](val T, start, end int64, svin T) T {
 }
 
 func zgn[A Number](b []byte, start, end A) (val A) {
-	return A(zgu(b, u(start), u(end)))
+	return A(zgu(b, u8(start), u8(end)))
 }
 
 // bytes get uint64; 0 from b left to right;if b length 0 return 0;
@@ -19597,7 +24368,7 @@ func zgu(b []byte, start, end uint64) (val uint64) {
 
 // bytes set uint64;
 func zsn[A Number](b []byte, start, end, val A) error {
-	return zsu(b, u(start), u(end), u(val))
+	return zsu(b, u8(start), u8(end), u8(val))
 }
 func zsu(b []byte, start, end, val uint64) error {
 	if start == end {
@@ -19619,7 +24390,7 @@ func zsu(b []byte, start, end, val uint64) error {
 			n += 1
 		}
 		n2 := (valn - lcnt) / 8
-		for i := u0; i < n2; i += 1 {
+		for i := u8(0); i < n2; i += 1 {
 			b[n+i] = byte(val >> (valn - (lcnt + (i+1)*8)))
 		}
 		if (valn-lcnt)%8 != 0 {
@@ -19630,35 +24401,35 @@ func zsu(b []byte, start, end, val uint64) error {
 	}
 }
 
-func zputdle(v z, start, cnt, val int64) (er error) {
-	for i := d0; i < cnt; i += 1 {
+func zputdle(v U1, start, cnt, val int64) (er error) {
+	for i := i8(0); i < cnt; i += 1 {
 		v[start+i] = byte(val >> i)
 	}
 	return er
 }
 
-func zputdbe(v z, start, cnt, val int64) (er error) {
-	for i := d0; i < cnt; i += 1 {
+func zputdbe(v U1, start, cnt, val int64) (er error) {
+	for i := i8(0); i < cnt; i += 1 {
 		v[start+i] = byte(val >> (cnt - i - 1))
 	}
 	return er
 }
 
-func zgetdle(v z, start, cnt int64) (val int64) {
-	for i := d0; i < cnt; i += 1 {
+func zgetdle(v U1, start, cnt int64) (val int64) {
+	for i := i8(0); i < cnt; i += 1 {
 		val |= int64(v[start+i]) << i
 	}
 	return val
 }
 
-func zgetdbe(v z, start, cnt int64) (val int64) {
-	for i := d0; i < cnt; i += 1 {
+func zgetdbe(v U1, start, cnt int64) (val int64) {
+	for i := i8(0); i < cnt; i += 1 {
 		val |= int64(v[start+i]) << (cnt - i - 1)
 	}
 	return val
 }
 
-func zputd(b z, start, end, val int64) error {
+func zputd(b U1, start, end, val int64) error {
 	return zsn[int64](b, start, end, val)
 	// n := start / 8
 	// if start%8 != 0 {
@@ -19672,7 +24443,7 @@ func zputd(b z, start, end, val int64) error {
 	// 	}
 	// 	b[n] = uurs(b[n], int(scnt), byte(val>>(end-start-scnt)))
 	// 	n2 := (end - start - (8 - start%8)) / 8
-	// 	for i := d0; i < n2; i += 1 {
+	// 	for i := i8(0); i < n2; i += 1 {
 	// 		b[n+i+1] = byte(val >> ((end - start) - (scnt + i*8) - 8))
 	// 	}
 	// 	if (end-start-scnt)%8 != 0 {
@@ -19684,7 +24455,7 @@ func zputd(b z, start, end, val int64) error {
 	// 	return nil
 	// } else {
 	// 	n2 := (end - start) / 8
-	// 	for i := d0; i < n2; i += 1 {
+	// 	for i := i8(0); i < n2; i += 1 {
 	// 		b[n+i] = byte(val >> ((end - start) - i*8 - 8))
 	// 	}
 	// 	if end%8 != 0 {
@@ -19700,7 +24471,7 @@ func zputd(b z, start, end, val int64) error {
 }
 
 // bytes get int64
-func zgetd(b z, start, end int64) (val int64) {
+func zgetd(b U1, start, end int64) (val int64) {
 	return zgn[int64](b, start, end)
 	// if len(b) == 0 {
 	// 	return 0
@@ -19719,7 +24490,7 @@ func zgetd(b z, start, end int64) (val int64) {
 	// 	lsiz := 8 - start%8
 	// 	if end-start < lsiz {
 	// 		lsiz = end - start
-	// 		return d(b[n]<<start%8) >> (8 - (start%8 + lsiz))
+	// 		return i8(b[n]<<start%8) >> (8 - (start%8 + lsiz))
 	// 	} else {
 	// 		val = int64((b[n] << (8 - lsiz)) >> lsiz)
 	// 	}
@@ -19763,8 +24534,8 @@ func getls[T Integer](val, start, end T) T {
 }
 
 // bytes cloe
-func zclo(a z) z {
-	v := make(z, len(a))
+func zclo(a U1) U1 {
+	v := make(U1, len(a))
 	copy(v, a)
 	return v
 }
@@ -19778,8 +24549,8 @@ func zstepclo(bs []byte) []byte {
 }
 
 // bytes cap all clone
-func zcapclo(a z) z {
-	v := make(z, cap(a))
+func zcapclo(a U1) U1 {
+	v := make(U1, cap(a))
 	copy(v[:cap(v)], a[:cap(a)])
 	return v[:len(a)]
 }
@@ -19910,7 +24681,7 @@ func isid(v any) bool {
 			}
 		}
 		return true
-	case z:
+	case U1:
 		rss := []rune(s(q))
 		if len(rss) == 0 {
 			return false
@@ -19951,7 +24722,7 @@ func isecd(v any) bool {
 			}
 		}
 		return true
-	case z:
+	case U1:
 		rss := []rune(s(q))
 		if len(rss) == 0 {
 			return false
@@ -19995,7 +24766,7 @@ func isec(v any) bool {
 			}
 		}
 		return true
-	case z:
+	case U1:
 		rss := []rune(s(q))
 		if len(rss) == 0 {
 			return false
@@ -20039,7 +24810,7 @@ func iscn(v any) bool {
 			}
 		}
 		return true
-	case z:
+	case U1:
 		rss := []rune(s(q))
 		if len(rss) == 0 {
 			return false
@@ -20085,7 +24856,7 @@ func istb(v any) bool {
 			}
 		}
 		return true
-	case z:
+	case U1:
 		if len(q) == 0 {
 			return false
 		}
@@ -20124,7 +24895,7 @@ func isws(v any) bool {
 			}
 		}
 		return true
-	case z:
+	case U1:
 		if len(q) == 0 {
 			return false
 		}
@@ -20172,7 +24943,7 @@ func isns(v any) bool {
 			return true
 		}
 		return false
-	case z:
+	case U1:
 		if len(q) == 0 {
 			return false
 		}
@@ -20240,44 +25011,44 @@ func uuup(c byte) byte {
 }
 
 // string print
-func sp(f s, vals ...any) s {
-	return fmt.Sprintf(f, vals...)
+func sp(fts s, vals ...any) s {
+	return fmt.Sprintf(fts, vals...)
 }
 
 func shex(a s) s {
-	v := z{}
-	sz := z(a)
+	v := U1{}
+	sz := U1(a)
 	for i := 0; i < len(sz); i += 1 {
-		v = append(v, z(sp("%02X", sz[i]))...)
+		v = append(v, U1(sp("%02X", sz[i]))...)
 	}
 	return s(v)
 }
 
-func zhex(sz z) s {
-	v := z{}
+func zhex(sz U1) s {
+	v := U1{}
 	for i := 0; i < len(sz); i += 1 {
-		v = append(v, z(sp("%02X", sz[i]))...)
+		v = append(v, U1(sp("%02X", sz[i]))...)
 	}
 	return s(v)
 }
 
-func fhex(fv f) s {
+func fhex(fv f8) s {
 	a8 := math.Float64bits(fv)
-	sz := make(z, 8)
-	binary.BigEndian.PutUint64(sz, u(a8))
-	v := z{}
+	sz := make(U1, 8)
+	binary.BigEndian.PutUint64(sz, u8(a8))
+	v := U1{}
 	for i := 0; i < len(sz); i += 1 {
-		v = append(v, z(sp("%02X", sz[i]))...)
+		v = append(v, U1(sp("%02X", sz[i]))...)
 	}
 	return s(v)
 }
 
 func Ihex(iv int) s {
-	sz := make(z, 8)
-	binary.BigEndian.PutUint64(sz, u(iv))
-	v := z{}
+	sz := make(U1, 8)
+	binary.BigEndian.PutUint64(sz, u8(iv))
+	v := U1{}
 	for i := 0; i < len(sz); i += 1 {
-		v = append(v, z(sp("%02X", sz[i]))...)
+		v = append(v, U1(sp("%02X", sz[i]))...)
 	}
 	return s(v)
 }
@@ -20401,7 +25172,7 @@ func fidefn(fp string) string {
 
 // encode file name=fn
 func enfn(name string) string {
-	var newnbs z
+	var newnbs U1
 	i := 0
 	if len(name) > 0 && name[len(name)-1] == '.' {
 		name = name[:len(name)-1] + fmt.Sprintf("%%%02x", '.')
@@ -20467,11 +25238,11 @@ func defn(name string) string {
 }
 
 // base64
-func b64en(v z) (r s) {
+func b64en(v U1) (r s) {
 	return base64.StdEncoding.EncodeToString(v)
 }
 
-func b64de(v s) (r z) {
+func b64de(v s) (r U1) {
 	r, _ = base64.StdEncoding.DecodeString(v)
 	return r
 }
@@ -20546,7 +25317,7 @@ func intersect[T any](cmpf func(a, b T) int, sortedvss ...[]T) (c []T) {
 	return c
 }
 
-func zsortn(v z, n int) z {
+func zsortn(v U1, n int) U1 {
 	left := 0
 	right := len(v)/n - 1
 	if right <= left {
@@ -20582,7 +25353,7 @@ func zsortn(v z, n int) z {
 }
 
 // sort [][]bytes
-func zzsort(v []z) []z {
+func zzsort(v []U1) []U1 {
 	left := 0
 	right := len(v) - 1
 	if right <= left {
@@ -20726,13 +25497,13 @@ func fisha1(fp string) s {
 		ed, _ := ff.Seek(0, os.SEEK_END)
 		ff.Seek(0, os.SEEK_SET)
 		s1 := sha1.New()
-		for i := d0; i < ed; i += 1024 * 1024 {
-			rdn := d(1024 * 1024)
+		for i := i8(0); i < ed; i += 1024 * 1024 {
+			rdn := i8(1024 * 1024)
 			if ed-i < 1024*1024 {
 				rdn = ed - i
 			}
 			n, ne := ff.Read(buf[:rdn])
-			if ne != nil || d(n) != rdn {
+			if ne != nil || i8(n) != rdn {
 				break
 			}
 			s1.Write(buf[:rdn])
@@ -20751,13 +25522,13 @@ func fisha256(fp string) s {
 		ed, _ := ff.Seek(0, os.SEEK_END)
 		ff.Seek(0, os.SEEK_SET)
 		s256 := sha256.New()
-		for i := d0; i < ed; i += 1024 * 1024 {
-			rdn := d(1024 * 1024)
+		for i := i8(0); i < ed; i += 1024 * 1024 {
+			rdn := i8(1024 * 1024)
 			if ed-i < 1024*1024 {
 				rdn = ed - i
 			}
 			n, ne := ff.Read(buf[:rdn])
-			if ne != nil || d(n) != rdn {
+			if ne != nil || i8(n) != rdn {
 				break
 			}
 			s256.Write(buf[:rdn])
@@ -20846,26 +25617,26 @@ func fiw(pa s, w any) error {
 	}
 	switch rv := w.(type) {
 	case nil:
-		f, fe := os.OpenFile(pa, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
+		fh, fe := os.OpenFile(pa, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
 		if fe == nil {
-			f.Close()
+			fh.Close()
 			return nil
 		}
 		return fe
 	case string:
-		return ioutil.WriteFile(pa, z(w.(s)), 0666)
+		return ioutil.WriteFile(pa, U1(w.(s)), 0666)
 	case []string:
-		return ioutil.WriteFile(pa, z(sjoin(w.([]s), "\n")), 0666)
+		return ioutil.WriteFile(pa, U1(sjoin(w.([]s), "\n")), 0666)
 	case []byte:
-		return ioutil.WriteFile(pa, w.(z), 0666)
+		return ioutil.WriteFile(pa, w.(U1), 0666)
 	case byte:
 		return ioutil.WriteFile(pa, []byte{w.(byte)}, 0666)
 	case rune:
 		rn := s([]rune{w.(rune)})
-		return ioutil.WriteFile(pa, z(rn), 0666)
+		return ioutil.WriteFile(pa, U1(rn), 0666)
 	case []rune:
 		rn := s(w.([]rune))
-		return ioutil.WriteFile(pa, z(rn), 0666)
+		return ioutil.WriteFile(pa, U1(rn), 0666)
 	case int8:
 		return ioutil.WriteFile(pa, []byte{byte(w.(int8))}, 0666)
 	case int16:
@@ -20898,15 +25669,15 @@ func fiw(pa s, w any) error {
 		v := []byte{byte(u8 >> 56), byte(u8 >> 48), byte(u8 >> 40), byte(u8 >> 32), byte(u8 >> 24), byte(u8 >> 16), byte(u8 >> 8), byte(u8 >> 0)}
 		return ioutil.WriteFile(pa, v, 0666)
 	case map[string]bool:
-		f, fe := os.OpenFile(pa, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
+		fh, fe := os.OpenFile(pa, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
 		if fe == nil {
 			for k, kb := range rv {
-				f.Write(z(k))
-				f.Write(z("\t"))
-				f.Write(z(bos(kb)))
-				f.Write(z("\n"))
+				fh.Write(U1(k))
+				fh.Write(U1("\t"))
+				fh.Write(U1(bos(kb)))
+				fh.Write(U1("\n"))
 			}
-			f.Close()
+			fh.Close()
 			return nil
 		}
 		return fe
@@ -20955,11 +25726,11 @@ func fiwmap[A Sortable, B any](pa s, m map[A]B) error {
 	if dir != "" && mke != nil {
 		E(mke)
 	}
-	w := z{}
-	buf := make(z, 0)
+	w := U1{}
+	buf := make(U1, 0)
 	for k, v := range m {
 		var ka, va any = k, v
-		kvz := z{}
+		kvz := U1{}
 		switch ka.(type) {
 		case byte:
 			kvz = append(kvz, ka.(byte))
@@ -20968,15 +25739,15 @@ func fiwmap[A Sortable, B any](pa s, m map[A]B) error {
 		case uint32:
 			kvz = append(kvz, u4z(ka.(u4), buf)...)
 		case uint64:
-			kvz = append(kvz, uz(ka.(u), buf)...)
+			kvz = append(kvz, uz(ka.(u8), buf)...)
 		case int8:
 			kvz = append(kvz, byte(ka.(int8)))
 		case int16:
-			kvz = append(kvz, d2z(ka.(d2), buf)...)
+			kvz = append(kvz, d2z(ka.(i2), buf)...)
 		case int32:
-			kvz = append(kvz, d4z(ka.(d4), buf)...)
+			kvz = append(kvz, d4z(ka.(i4), buf)...)
 		case int64:
-			kvz = append(kvz, dz(ka.(d), buf)...)
+			kvz = append(kvz, dz(ka.(i8), buf)...)
 		case int:
 			kvz = append(kvz, Iz(ka.(I), buf)...)
 		case uint:
@@ -20993,10 +25764,10 @@ func fiwmap[A Sortable, B any](pa s, m map[A]B) error {
 			}
 		case s:
 			kvz = append(kvz, u4z(leu4(ka.(s)), buf)...)
-			kvz = append(kvz, z(ka.(s))...)
-		case z:
-			kvz = append(kvz, u4z(leu4(ka.(z)), buf)...)
-			kvz = append(kvz, z(ka.(z))...)
+			kvz = append(kvz, U1(ka.(s))...)
+		case U1:
+			kvz = append(kvz, u4z(leu4(ka.(U1)), buf)...)
+			kvz = append(kvz, U1(ka.(U1))...)
 		default:
 			E("type error", tn(ka), ka)
 		}
@@ -21009,15 +25780,15 @@ func fiwmap[A Sortable, B any](pa s, m map[A]B) error {
 		case uint32:
 			kvz = append(kvz, u4z(va.(u4), buf)...)
 		case uint64:
-			kvz = append(kvz, uz(va.(u), buf)...)
+			kvz = append(kvz, uz(va.(u8), buf)...)
 		case int8:
 			kvz = append(kvz, byte(va.(int8)))
 		case int16:
-			kvz = append(kvz, d2z(va.(d2), buf)...)
+			kvz = append(kvz, d2z(va.(i2), buf)...)
 		case int32:
-			kvz = append(kvz, d4z(va.(d4), buf)...)
+			kvz = append(kvz, d4z(va.(i4), buf)...)
 		case int64:
-			kvz = append(kvz, dz(va.(d), buf)...)
+			kvz = append(kvz, dz(va.(i8), buf)...)
 		case int:
 			kvz = append(kvz, Iz(va.(I), buf)...)
 		case uint:
@@ -21034,10 +25805,10 @@ func fiwmap[A Sortable, B any](pa s, m map[A]B) error {
 			}
 		case s:
 			kvz = append(kvz, u4z(leu4(va.(s)), buf)...)
-			kvz = append(kvz, z(va.(s))...)
-		case z:
-			kvz = append(kvz, u4z(leu4(va.(z)), buf)...)
-			kvz = append(kvz, z(va.(z))...)
+			kvz = append(kvz, U1(va.(s))...)
+		case U1:
+			kvz = append(kvz, u4z(leu4(va.(U1)), buf)...)
+			kvz = append(kvz, U1(va.(U1))...)
 		default:
 			E("type error", tn(va), va)
 		}
@@ -21059,40 +25830,40 @@ func firmap[A Sortable, B any](pa s) (m map[A]B) {
 		v := reflect.ValueOf(&ky).Elem()
 		switch a.(type) {
 		case byte:
-			v.SetUint(u(ctt[i]))
+			v.SetUint(u8(ctt[i]))
 			i += 1
 		case uint16:
-			v.SetUint(u(binary.BigEndian.Uint16(ctt[i : i+2])))
+			v.SetUint(u8(binary.BigEndian.Uint16(ctt[i : i+2])))
 			i += 2
 		case uint32:
-			v.SetUint(u(binary.BigEndian.Uint32(ctt[i : i+4])))
+			v.SetUint(u8(binary.BigEndian.Uint32(ctt[i : i+4])))
 			i += 4
 		case uint64:
-			v.SetUint(u(binary.BigEndian.Uint64(ctt[i : i+8])))
+			v.SetUint(u8(binary.BigEndian.Uint64(ctt[i : i+8])))
 			i += 8
 		case int8:
-			v.SetInt(d(ctt[i]))
+			v.SetInt(i8(ctt[i]))
 			i += 1
 		case int16:
-			v.SetInt(d(binary.BigEndian.Uint16(ctt[i : i+2])))
+			v.SetInt(i8(binary.BigEndian.Uint16(ctt[i : i+2])))
 			i += 2
 		case int32:
-			v.SetInt(d(binary.BigEndian.Uint32(ctt[i : i+2])))
+			v.SetInt(i8(binary.BigEndian.Uint32(ctt[i : i+2])))
 			i += 4
 		case int64:
-			v.SetInt(d(binary.BigEndian.Uint64(ctt[i : i+8])))
+			v.SetInt(i8(binary.BigEndian.Uint64(ctt[i : i+8])))
 			i += 8
 		case int:
-			v.SetInt(d(binary.BigEndian.Uint64(ctt[i : i+8])))
+			v.SetInt(i8(binary.BigEndian.Uint64(ctt[i : i+8])))
 			i += 8
 		case uint:
-			v.SetUint(u(binary.BigEndian.Uint64(ctt[i : i+8])))
+			v.SetUint(u8(binary.BigEndian.Uint64(ctt[i : i+8])))
 			i += 8
 		case float64:
-			v.SetFloat(f(math.Float64frombits(binary.BigEndian.Uint64(ctt[i : i+8]))))
+			v.SetFloat(f8(math.Float64frombits(binary.BigEndian.Uint64(ctt[i : i+8]))))
 			i += 8
 		case float32:
-			v.SetFloat(f(math.Float32frombits(binary.BigEndian.Uint32(ctt[i : i+4]))))
+			v.SetFloat(f8(math.Float32frombits(binary.BigEndian.Uint32(ctt[i : i+4]))))
 			i += 8
 		case bool:
 			if ctt[i] == 0 {
@@ -21105,7 +25876,7 @@ func firmap[A Sortable, B any](pa s) (m map[A]B) {
 			vl := binary.BigEndian.Uint32(ctt[i : i+4])
 			v.SetString(s(ctt[i+4 : i+4+I(vl)]))
 			i += I(vl)
-		case z:
+		case U1:
 			vl := binary.BigEndian.Uint32(ctt[i : i+4])
 			v.SetBytes(zclo(ctt[i+4 : i+4+I(vl)]))
 			i += I(vl)
@@ -21118,40 +25889,40 @@ func firmap[A Sortable, B any](pa s) (m map[A]B) {
 		i += 1 + I(ctt[0])
 		switch b.(type) {
 		case byte:
-			vv.SetUint(u(ctt[i]))
+			vv.SetUint(u8(ctt[i]))
 			i += 1
 		case uint16:
-			vv.SetUint(u(binary.BigEndian.Uint16(ctt[i : i+2])))
+			vv.SetUint(u8(binary.BigEndian.Uint16(ctt[i : i+2])))
 			i += 2
 		case uint32:
-			vv.SetUint(u(binary.BigEndian.Uint32(ctt[i : i+4])))
+			vv.SetUint(u8(binary.BigEndian.Uint32(ctt[i : i+4])))
 			i += 4
 		case uint64:
-			vv.SetUint(u(binary.BigEndian.Uint64(ctt[i : i+8])))
+			vv.SetUint(u8(binary.BigEndian.Uint64(ctt[i : i+8])))
 			i += 8
 		case int8:
-			vv.SetInt(d(ctt[i]))
+			vv.SetInt(i8(ctt[i]))
 			i += 1
 		case int16:
-			vv.SetInt(d(binary.BigEndian.Uint16(ctt[i : i+2])))
+			vv.SetInt(i8(binary.BigEndian.Uint16(ctt[i : i+2])))
 			i += 2
 		case int32:
-			vv.SetInt(d(binary.BigEndian.Uint32(ctt[i : i+2])))
+			vv.SetInt(i8(binary.BigEndian.Uint32(ctt[i : i+2])))
 			i += 4
 		case int64:
-			vv.SetInt(d(binary.BigEndian.Uint64(ctt[i : i+8])))
+			vv.SetInt(i8(binary.BigEndian.Uint64(ctt[i : i+8])))
 			i += 8
 		case int:
-			vv.SetInt(d(binary.BigEndian.Uint64(ctt[i : i+8])))
+			vv.SetInt(i8(binary.BigEndian.Uint64(ctt[i : i+8])))
 			i += 8
 		case uint:
-			vv.SetUint(u(binary.BigEndian.Uint64(ctt[i : i+8])))
+			vv.SetUint(u8(binary.BigEndian.Uint64(ctt[i : i+8])))
 			i += 8
 		case float64:
-			vv.SetFloat(f(math.Float64frombits(binary.BigEndian.Uint64(ctt[i : i+8]))))
+			vv.SetFloat(f8(math.Float64frombits(binary.BigEndian.Uint64(ctt[i : i+8]))))
 			i += 8
 		case float32:
-			vv.SetFloat(f(math.Float32frombits(binary.BigEndian.Uint32(ctt[i : i+4]))))
+			vv.SetFloat(f8(math.Float32frombits(binary.BigEndian.Uint32(ctt[i : i+4]))))
 			i += 8
 		case bool:
 			if ctt[i] == 0 {
@@ -21164,7 +25935,7 @@ func firmap[A Sortable, B any](pa s) (m map[A]B) {
 			vl := binary.BigEndian.Uint32(ctt[i : i+4])
 			vv.SetString(s(ctt[i+4 : i+4+I(vl)]))
 			i += I(vl)
-		case z:
+		case U1:
 			vl := binary.BigEndian.Uint32(ctt[i : i+4])
 			vv.SetBytes(zclo(ctt[i+4 : i+4+I(vl)]))
 			i += I(vl)
@@ -21177,7 +25948,7 @@ func firmap[A Sortable, B any](pa s) (m map[A]B) {
 }
 
 // file append
-func fia(pa s, w z) (er error) {
+func fia(pa s, w U1) (er error) {
 	dir := padi(pa)
 	mke := os.MkdirAll(dir, 0666)
 	if dir != "" && mke != nil {
@@ -21294,11 +26065,11 @@ func openfe(path string) (of *os.File, er error) {
 	return os.OpenFile(path, os.O_CREATE|os.O_RDWR, 0666)
 }
 
-func fsize(f *os.File) int64 {
-	cur, seeke := f.Seek(0, os.SEEK_CUR)
+func fsize(fh *os.File) int64 {
+	cur, seeke := fh.Seek(0, os.SEEK_CUR)
 	if seeke == nil {
-		ed, seeke := f.Seek(0, os.SEEK_END)
-		f.Seek(cur, os.SEEK_SET)
+		ed, seeke := fh.Seek(0, os.SEEK_END)
+		fh.Seek(cur, os.SEEK_SET)
 		if seeke == nil {
 			return ed
 		}
@@ -21317,10 +26088,10 @@ func fistat(fpa s) fs.FileInfo {
 
 // file read at;
 func firdat(path string, pos, rdn int64) (da []byte) {
-	f := openf(path)
+	fh := openf(path)
 	bf := make([]byte, rdn)
-	rn, rde := f.ReadAt(bf, pos)
-	f.Close()
+	rn, rde := fh.ReadAt(bf, pos)
+	fh.Close()
 	if rde == nil {
 		return bf[:rn]
 	}
@@ -21329,17 +26100,17 @@ func firdat(path string, pos, rdn int64) (da []byte) {
 
 // file write at:
 func fiwrat(path string, pos int64, da []byte) (er error) {
-	f := openf(path)
-	_, er = f.WriteAt(da, pos)
-	f.Close()
+	fh := openf(path)
+	_, er = fh.WriteAt(da, pos)
+	fh.Close()
 	return er
 }
 
 // file truncate to size
 func fitrunc(path string, newsize int64) (er error) {
-	f := openf(path)
-	er = f.Truncate(newsize)
-	f.Close()
+	fh := openf(path)
+	er = fh.Truncate(newsize)
+	fh.Close()
 	return er
 }
 
@@ -21555,8 +26326,8 @@ func diflsmgetsimt(root, dir s, sme s, filepaths *[]string, fsizes, fmodsecs *[]
 
 // dir standardnise
 func distd(path string) string {
-	if path == "" {
-		return ""
+	if path == "." || path == "" {
+		return curdir()
 	}
 	if path == "." || path == "./" || path == ".\\" {
 		path, _ = os.Getwd()
@@ -21592,6 +26363,16 @@ func dird(path string) []fs.DirEntry {
 
 // current work dir
 func dicur() string {
+	appdir, _ := os.Getwd()
+	appdir = strings.Replace(appdir, "\\", "/", -1)
+	if appdir[len(appdir)-1] != '/' {
+		appdir += "/"
+	}
+	return appdir
+}
+
+// current work dir
+func curdir() string {
 	appdir, _ := os.Getwd()
 	appdir = strings.Replace(appdir, "\\", "/", -1)
 	if appdir[len(appdir)-1] != '/' {
@@ -22178,7 +26959,7 @@ func loadwordm() *bytemap[string] {
 }
 
 // text split to word chain;nil have error;
-func txt2wdls(text []byte) (wds []z) {
+func txt2wdls(text []byte) (wds []U1) {
 	i := 0
 	for i < len(text) {
 		pit := wordm.Prematch(text[i:])
@@ -22189,12 +26970,12 @@ func txt2wdls(text []byte) (wds []z) {
 		}
 		if len(curks) > 0 {
 			curk := curks[rand.Intn(len(curks))]
-			wds = append(wds, z(curk))
+			wds = append(wds, U1(curk))
 			i += len(curk)
 		} else {
 			uc, ucl := zfu(text[i:])
 			if ucl > 0 {
-				wds = append(wds, z(s([]rune{uc})))
+				wds = append(wds, U1(s([]rune{uc})))
 				i += ucl
 			} else {
 				return nil
@@ -22217,11 +26998,11 @@ func txt2wordm(text string) (oa map[s]bool) {
 		tseg := []rune{}
 		preid := -1
 		for ti := 0; ti < len(txtu); ti += 1 {
-			u := txtu[ti]
-			if u == '\x00' {
+			tv := txtu[ti]
+			if tv == '\x00' {
 				continue
 			}
-			if u == '-' {
+			if tv == '-' {
 				if len(tseg) > 0 {
 					dealcombiwords(preid, tseg, rl, bEnLeterLowUpperSep)
 					tseg = tseg[:0]
@@ -22231,13 +27012,13 @@ func txt2wordm(text string) (oa map[s]bool) {
 
 					} else {
 						preid = 1
-						tseg = append(tseg, u)
+						tseg = append(tseg, tv)
 					}
 				}
-			} else if u == '.' {
+			} else if tv == '.' {
 				if preid == 1 {
 					if ti+1 < len(txtu) && unicode.IsNumber(txtu[ti+1]) {
-						tseg = append(tseg, u)
+						tseg = append(tseg, tv)
 					} else {
 						if len(tseg) > 0 {
 							dealcombiwords(preid, tseg, rl, bEnLeterLowUpperSep)
@@ -22250,7 +27031,7 @@ func txt2wordm(text string) (oa map[s]bool) {
 						tseg = tseg[:0]
 					}
 				}
-			} else if unicode.IsNumber(u) {
+			} else if unicode.IsNumber(tv) {
 				if preid != 1 {
 					if len(tseg) > 0 {
 						dealcombiwords(preid, tseg, rl, bEnLeterLowUpperSep)
@@ -22258,8 +27039,8 @@ func txt2wordm(text string) (oa map[s]bool) {
 					}
 				}
 				preid = 1
-				tseg = append(tseg, u)
-			} else if unicode.IsLower(u) || unicode.IsUpper(u) {
+				tseg = append(tseg, tv)
+			} else if unicode.IsLower(tv) || unicode.IsUpper(tv) {
 				if preid != 2 {
 					if len(tseg) > 0 {
 						dealcombiwords(preid, tseg, rl, bEnLeterLowUpperSep)
@@ -22267,9 +27048,9 @@ func txt2wordm(text string) (oa map[s]bool) {
 					}
 				}
 				preid = 2
-				tseg = append(tseg, u)
+				tseg = append(tseg, tv)
 				if len(tseg) == 1 {
-					if unicode.IsUpper(u) {
+					if unicode.IsUpper(tv) {
 						hasnum := false
 						var ti2 int
 						for ti2 = ti + 1; ti2 < len(txtu); {
@@ -22300,7 +27081,7 @@ func txt2wordm(text string) (oa map[s]bool) {
 					}
 				}
 				preid = 3
-				tseg = append(tseg, u)
+				tseg = append(tseg, tv)
 			}
 		}
 		if len(tseg) > 0 {
@@ -22425,7 +27206,7 @@ func dealcombiwords(tid int, tseg []rune, rl map[string]bool, bEnLeterLowUpperSe
 // indexer algorthm
 type Indexer[T any] interface {
 	Get(key s) Idser                                //Get key Idser
-	Getc(key s, val f) Idser                        //Get key value combine key Idser
+	Getc(key s, val f8) Idser                       //Get key value combine key Idser
 	GetRng(key s, min float64, max float64) []Idser //Get key value range combine key Idser
 	GetOr(key ...s) Idser                           //Get keys or Idser
 	NewIter() Iter[T]
@@ -22644,9 +27425,9 @@ func he(a any) string {
 	case float32:
 		return fmt.Sprintf("%x", math.Float32bits(v))
 	case s:
-		return hex.EncodeToString(z(v))
-	case z:
-		return hex.EncodeToString(z(v))
+		return hex.EncodeToString(U1(v))
+	case U1:
+		return hex.EncodeToString(U1(v))
 	default:
 		E("uknown type:", tn(v))
 	}
@@ -23282,24 +28063,24 @@ func g5s(as ...any) (r s) {
 	return as[5].(s)
 }
 
-func g0z(as ...any) (r z) {
-	return as[0].(z)
+func g0z(as ...any) (r U1) {
+	return as[0].(U1)
 }
-func g1z(as ...any) (r z) {
-	return as[1].(z)
+func g1z(as ...any) (r U1) {
+	return as[1].(U1)
 }
-func g2z(as ...any) (r z) {
-	return as[2].(z)
+func g2z(as ...any) (r U1) {
+	return as[2].(U1)
 }
-func g3z(as ...any) (r z) {
-	return as[3].(z)
+func g3z(as ...any) (r U1) {
+	return as[3].(U1)
 }
 
-func g4z(as ...any) (r z) {
-	return as[4].(z)
+func g4z(as ...any) (r U1) {
+	return as[4].(U1)
 }
-func g5z(as ...any) (r z) {
-	return as[5].(z)
+func g5z(as ...any) (r U1) {
+	return as[5].(U1)
 }
 
 func g0I(as ...any) (r I) {
@@ -23343,99 +28124,99 @@ func g5U(as ...any) (r U) {
 	return as[5].(U)
 }
 
-func g0d(as ...any) (r d) {
-	return as[0].(d)
+func g0d(as ...any) (r i8) {
+	return as[0].(i8)
 }
-func g1d(as ...any) (r d) {
-	return as[1].(d)
+func g1d(as ...any) (r i8) {
+	return as[1].(i8)
 }
-func g2d(as ...any) (r d) {
-	return as[2].(d)
+func g2d(as ...any) (r i8) {
+	return as[2].(i8)
 }
-func g3d(as ...any) (r d) {
-	return as[3].(d)
+func g3d(as ...any) (r i8) {
+	return as[3].(i8)
 }
-func g4d(as ...any) (r d) {
-	return as[4].(d)
+func g4d(as ...any) (r i8) {
+	return as[4].(i8)
 }
-func g5d(as ...any) (r d) {
-	return as[5].(d)
-}
-
-func g0d4(as ...any) (r d4) {
-	return as[0].(d4)
-}
-func g1d4(as ...any) (r d4) {
-	return as[1].(d4)
-}
-func g2d4(as ...any) (r d4) {
-	return as[2].(d4)
-}
-func g3d4(as ...any) (r d4) {
-	return as[3].(d4)
-}
-func g4d4(as ...any) (r d4) {
-	return as[4].(d4)
-}
-func g5d4(as ...any) (r d4) {
-	return as[5].(d4)
+func g5d(as ...any) (r i8) {
+	return as[5].(i8)
 }
 
-func g0d2(as ...any) (r d2) {
-	return as[0].(d2)
+func g0d4(as ...any) (r i4) {
+	return as[0].(i4)
 }
-func g1d2(as ...any) (r d2) {
-	return as[1].(d2)
+func g1d4(as ...any) (r i4) {
+	return as[1].(i4)
 }
-func g2d2(as ...any) (r d2) {
-	return as[2].(d2)
+func g2d4(as ...any) (r i4) {
+	return as[2].(i4)
 }
-func g3d2(as ...any) (r d2) {
-	return as[3].(d2)
+func g3d4(as ...any) (r i4) {
+	return as[3].(i4)
 }
-func g4d2(as ...any) (r d2) {
-	return as[4].(d2)
+func g4d4(as ...any) (r i4) {
+	return as[4].(i4)
 }
-func g5d2(as ...any) (r d2) {
-	return as[5].(d2)
-}
-
-func g0dd(as ...any) (r dd) {
-	return as[0].(dd)
-}
-func g1dd(as ...any) (r dd) {
-	return as[1].(dd)
-}
-func g2dd(as ...any) (r dd) {
-	return as[2].(dd)
-}
-func g3dd(as ...any) (r dd) {
-	return as[3].(dd)
-}
-func g4dd(as ...any) (r dd) {
-	return as[4].(dd)
-}
-func g5dd(as ...any) (r dd) {
-	return as[5].(dd)
+func g5d4(as ...any) (r i4) {
+	return as[5].(i4)
 }
 
-func g0u(as ...any) (r u) {
-	return as[0].(u)
+func g0d2(as ...any) (r i2) {
+	return as[0].(i2)
 }
-func g1u(as ...any) (r u) {
-	return as[1].(u)
+func g1d2(as ...any) (r i2) {
+	return as[1].(i2)
 }
-func g2u(as ...any) (r u) {
-	return as[2].(u)
+func g2d2(as ...any) (r i2) {
+	return as[2].(i2)
 }
-func g3u(as ...any) (r u) {
-	return as[3].(u)
+func g3d2(as ...any) (r i2) {
+	return as[3].(i2)
 }
-func g4u(as ...any) (r u) {
-	return as[4].(u)
+func g4d2(as ...any) (r i2) {
+	return as[4].(i2)
 }
-func g5u(as ...any) (r u) {
-	return as[5].(u)
+func g5d2(as ...any) (r i2) {
+	return as[5].(i2)
+}
+
+func g0dd(as ...any) (r i1) {
+	return as[0].(i1)
+}
+func g1dd(as ...any) (r i1) {
+	return as[1].(i1)
+}
+func g2dd(as ...any) (r i1) {
+	return as[2].(i1)
+}
+func g3dd(as ...any) (r i1) {
+	return as[3].(i1)
+}
+func g4dd(as ...any) (r i1) {
+	return as[4].(i1)
+}
+func g5dd(as ...any) (r i1) {
+	return as[5].(i1)
+}
+
+func g0u(as ...any) (r u8) {
+	return as[0].(u8)
+}
+func g1u(as ...any) (r u8) {
+	return as[1].(u8)
+}
+func g2u(as ...any) (r u8) {
+	return as[2].(u8)
+}
+func g3u(as ...any) (r u8) {
+	return as[3].(u8)
+}
+func g4u(as ...any) (r u8) {
+	return as[4].(u8)
+}
+func g5u(as ...any) (r u8) {
+	return as[5].(u8)
 }
 
 func g0u4(as ...any) (r u4) {
@@ -23476,23 +28257,23 @@ func g5u2(as ...any) (r u2) {
 	return as[5].(u2)
 }
 
-func g0uu(as ...any) (r uu) {
-	return as[0].(uu)
+func g0uu(as ...any) (r u1) {
+	return as[0].(u1)
 }
-func g1uu(as ...any) (r uu) {
-	return as[1].(uu)
+func g1uu(as ...any) (r u1) {
+	return as[1].(u1)
 }
-func g2uu(as ...any) (r uu) {
-	return as[2].(uu)
+func g2uu(as ...any) (r u1) {
+	return as[2].(u1)
 }
-func g3uu(as ...any) (r uu) {
-	return as[3].(uu)
+func g3uu(as ...any) (r u1) {
+	return as[3].(u1)
 }
-func g4uu(as ...any) (r uu) {
-	return as[4].(uu)
+func g4uu(as ...any) (r u1) {
+	return as[4].(u1)
 }
-func g5uu(as ...any) (r uu) {
-	return as[5].(uu)
+func g5uu(as ...any) (r u1) {
+	return as[5].(u1)
 }
 
 func g0b(as ...any) (r bool) {
@@ -23784,7 +28565,7 @@ func acmp(a, b any) int {
 	switch v := a.(type) {
 	case s:
 		s1 = v
-	case z:
+	case U1:
 		s1 = s(v)
 	case bool:
 		s1 = Bas(v)
@@ -23810,8 +28591,8 @@ func acmp(a, b any) int {
 		s1 = Us(v)
 	case []string:
 		s1 = sjoin(v, "\n")
-	case []z:
-		s1 = s(bytes.Join(v, z("\n")))
+	case []U1:
+		s1 = s(bytes.Join(v, U1("\n")))
 	default:
 		E("type error", tn(a), a)
 	}
@@ -23819,7 +28600,7 @@ func acmp(a, b any) int {
 	switch v := b.(type) {
 	case s:
 		s2 = v
-	case z:
+	case U1:
 		s2 = s(v)
 	case bool:
 		s2 = Bas(v)
@@ -23845,8 +28626,8 @@ func acmp(a, b any) int {
 		s2 = Us(v)
 	case []string:
 		s2 = sjoin(v, "\n")
-	case []z:
-		s2 = s(bytes.Join(v, z("\n")))
+	case []U1:
+		s2 = s(bytes.Join(v, U1("\n")))
 	default:
 		E("type error", tn(a), a)
 	}
@@ -24085,7 +28866,7 @@ func zuntil(src []CodeChar, p int, et string) (np int, err error) {
 		if err != nil {
 			return np, err
 		}
-		if bytes.HasPrefix(src[np:], z(et)) {
+		if bytes.HasPrefix(src[np:], U1(et)) {
 			return np + len(et), nil
 		}
 	}
@@ -24181,7 +28962,7 @@ func zuntils(src []CodeChar, p int, et []string) (np int, etma string, err error
 			return np, etma, err
 		}
 		for _, etv := range et {
-			if bytes.HasPrefix(src[np:], z(etv)) {
+			if bytes.HasPrefix(src[np:], U1(etv)) {
 				return np, etma, nil
 			}
 		}
@@ -24189,7 +28970,7 @@ func zuntils(src []CodeChar, p int, et []string) (np int, etma string, err error
 	return np, etma, err
 }
 
-func psz2(a []z) {
+func psz2(a []U1) {
 	for _, v := range a {
 		dpr(s(v))
 	}
@@ -24295,37 +29076,41 @@ func Brs(b bool, v string) string {
 	return ""
 }
 
-func BufWriteln(bf *bytes.Buffer, bs z) (wn int, er error) {
+func BufWriteln(bf *bytes.Buffer, bs U1) (wn int, er error) {
 	n, _ := bf.Write(bs)
-	n1, er1 := bf.Write(z{'\n'})
+	n1, er1 := bf.Write(U1{'\n'})
 	return n + n1, er1
 }
 
 // convert string to regex string;
 func srs(a string) (o string) {
-	obs := z{}
-	for _, b := range z(a) {
+	obs := U1{}
+	for _, b := range U1(a) {
 		switch b {
 		case '*':
-			obs = append(obs, z("[*]")...)
+			obs = append(obs, U1("\\*")...)
 		case '?':
-			obs = append(obs, z("[?]")...)
+			obs = append(obs, U1("\\?")...)
 		case '.':
-			obs = append(obs, z("[.]")...)
+			obs = append(obs, U1("\\.")...)
 		case '+':
-			obs = append(obs, z("[+]")...)
+			obs = append(obs, U1("\\+")...)
 		case '(':
-			obs = append(obs, z("[(]")...)
+			obs = append(obs, U1("\\(")...)
 		case ')':
-			obs = append(obs, z("[)]")...)
+			obs = append(obs, U1("\\)")...)
 		case '[':
-			obs = append(obs, z("[\\[]")...)
+			obs = append(obs, U1("\\[")...)
 		case ']':
-			obs = append(obs, z("[\\]]")...)
+			obs = append(obs, U1("\\]")...)
 		case '{':
-			obs = append(obs, z("[{]")...)
+			obs = append(obs, U1("\\{")...)
 		case '}':
-			obs = append(obs, z("[}]")...)
+			obs = append(obs, U1("\\}")...)
+		case '\\':
+			obs = append(obs, U1("\\\\")...)
+		case '-':
+			obs = append(obs, U1("\\-")...)
 		default:
 			obs = append(obs, b)
 		}
@@ -24369,25 +29154,25 @@ func Umod(v1, v2 U) U {
 	return v1 % v2
 }
 
-func dmod(v1, v2 d) d {
+func dmod(v1, v2 i8) i8 {
 	return v1 % v2
 }
 
-func umod(v1, v2 u) u {
+func umod(v1, v2 u8) u8 {
 	return v1 % v2
 }
 
-func fmod(v1, v2 f) f {
-	return (f(v1/v2) - f(d(v1/v2))) * v2
+func fmod(v1, v2 f8) f8 {
+	return (f8(v1/v2) - f8(i8(v1/v2))) * v2
 }
 
 func f4mod(v1, v2 f4) f4 {
-	return (f4(v1/v2) - f4(d(v1/v2))) * v2
+	return (f4(v1/v2) - f4(i8(v1/v2))) * v2
 }
 
-func date2days(year, mon, day d) d {
-	monday := d0
-	for moni := d1; moni <= mon; moni += 1 {
+func date2days(year, mon, day i8) i8 {
+	monday := i8(0)
+	for moni := i8(1); moni <= mon; moni += 1 {
 		switch moni {
 		case 1, 3, 5, 7, 8, 10, 12:
 			monday += 31
@@ -24422,12 +29207,12 @@ func fm(fs s, v any) string {
 	return fmt.Sprintf(fs, v)
 }
 
-func nt2wtz(na d) z {
-	return z(nt2wt(na))
+func nt2wtz(na i8) U1 {
+	return U1(nt2wt(na))
 }
 
 // nano time to wlbai time format:D20251104T160418.193878024
-func nt2wt(na d) string {
+func nt2wt(na i8) string {
 	na = dabs(na)
 	t1 := time.Unix(na/1000000000, na%1000000000) //会自动本地时区
 	formatstr := t1.Format("D20060102T150405.999999999")
@@ -24498,10 +29283,10 @@ func wttm(wt string) (t time.Time, er error) {
 	return t, tie
 }
 
-func days2date(days d) (year, mon, day d) {
+func days2date(days i8) (year, mon, day i8) {
 	basetime := time.Date(0, 0, 0, 0, 0, 0, 0, time.UTC)
 	targettime := basetime.Add(time.Duration(days) * 24 * time.Hour)
-	return d(targettime.Year()), d(targettime.Month()), d(targettime.Day())
+	return i8(targettime.Year()), i8(targettime.Month()), i8(targettime.Day())
 }
 
 // 获取年对应月的天数;
@@ -24526,42 +29311,42 @@ func YearMonthDay(year, month int) int {
 	return monthdaymax
 }
 
-func z16(v z) z {
+func z16(v U1) U1 {
 	if len(v) > 16 {
 		return v[:16]
 	}
 	return v
 }
 
-func z32(v z) z {
+func z32(v U1) U1 {
 	if len(v) > 32 {
 		return v[:32]
 	}
 	return v
 }
 
-func z64(v z) z {
+func z64(v U1) U1 {
 	if len(v) > 64 {
 		return v[:64]
 	}
 	return v
 }
 
-func z128(v z) z {
+func z128(v U1) U1 {
 	if len(v) > 128 {
 		return v[:128]
 	}
 	return v
 }
 
-func z256(v z) z {
+func z256(v U1) U1 {
 	if len(v) > 256 {
 		return v[:256]
 	}
 	return v
 }
 
-func z512(v z) z {
+func z512(v U1) U1 {
 	if len(v) > 512 {
 		return v[:512]
 	}
@@ -24612,7 +29397,7 @@ func s512(v s) s {
 
 func zs16(v any) s {
 	switch n := v.(type) {
-	case z:
+	case U1:
 		return s(z16(n))
 	case s:
 		return s16(n)
@@ -24624,7 +29409,7 @@ func zs16(v any) s {
 
 func zs32(v any) s {
 	switch n := v.(type) {
-	case z:
+	case U1:
 		return s(z32(n))
 	case s:
 		return s32(n)
@@ -24636,7 +29421,7 @@ func zs32(v any) s {
 
 func zs64(v any) s {
 	switch n := v.(type) {
-	case z:
+	case U1:
 		return s(z64(n))
 	case s:
 		return s64(n)
@@ -24648,7 +29433,7 @@ func zs64(v any) s {
 
 func zs128(v any) s {
 	switch n := v.(type) {
-	case z:
+	case U1:
 		return s(z128(n))
 	case s:
 		return s128(n)
@@ -24660,7 +29445,7 @@ func zs128(v any) s {
 
 func zs256(v any) s {
 	switch n := v.(type) {
-	case z:
+	case U1:
 		return s(z256(n))
 	case s:
 		return s256(n)
@@ -24672,7 +29457,7 @@ func zs256(v any) s {
 
 func zs512(v any) s {
 	switch n := v.(type) {
-	case z:
+	case U1:
 		return s(z512(n))
 	case s:
 		return s512(n)
@@ -24696,7 +29481,7 @@ func scl(v s) int {
 	return cncnt + encnt/2
 }
 
-func parseNum(li z, p int) (num float64, pn int, b bool) {
+func parseNum(li U1, p int) (num float64, pn int, b bool) {
 	//解析og2数值;
 	if len(li) == 0 {
 		return 0, 0, false
@@ -24955,7 +29740,7 @@ func mind(a, b int64) int64 {
 func dicmphar(dir1, dir2 s, hashcomparetype int) (report []byte) {
 	di1dinotin2, di1finotin2, di2dinotin1, di2finotin1, sizemodnoteq, hashnoteq := dicmha(dir1, dir2, hashcomparetype)
 	if len(sizemodnoteq) > 0 {
-		report = append(report, z("dircmp 文件大小修改时间不同:\n")...)
+		report = append(report, U1("dircmp 文件大小修改时间不同:\n")...)
 		fiinds := []int{}
 		modtims := []int64{}
 		for i, fi := range sizemodnoteq {
@@ -24984,47 +29769,47 @@ func dicmphar(dir1, dir2 s, hashcomparetype int) (report []byte) {
 		for in := len(fiinds) - 1; in >= 0; in -= 1 {
 			ind := fiinds[in]
 			fi := sizemodnoteq[ind]
-			report = append(report, z(fi)...)
+			report = append(report, U1(fi)...)
 			report = append(report, '\n')
 		}
 	}
 	if len(hashnoteq) > 0 {
-		report = append(report, z("dircmp 哈希值不同:\n")...)
+		report = append(report, U1("dircmp 哈希值不同:\n")...)
 		for _, fi := range hashnoteq {
-			report = append(report, z(fi)...)
+			report = append(report, U1(fi)...)
 			report = append(report, '\n')
 		}
 	}
 	if len(di1dinotin2) > 0 {
-		report = append(report, z("dircmp 目录 "+dir1+" 有 "+dir2+" 没:\n")...)
+		report = append(report, U1("dircmp 目录 "+dir1+" 有 "+dir2+" 没:\n")...)
 		for _, di := range di1dinotin2 {
-			report = append(report, z(di)...)
+			report = append(report, U1(di)...)
 			report = append(report, '\n')
 		}
 	}
 	if len(di1finotin2) > 0 {
-		report = append(report, z("dircmp 文件 "+dir1+" 有 "+dir2+" 没:\n")...)
+		report = append(report, U1("dircmp 文件 "+dir1+" 有 "+dir2+" 没:\n")...)
 		for _, fi := range di1finotin2 {
-			report = append(report, z(fi)...)
+			report = append(report, U1(fi)...)
 			report = append(report, '\n')
 		}
 	}
 	if len(di2dinotin1) > 0 {
-		report = append(report, z("dircmp 目录"+dir1+" 没 "+dir2+" 有:\n")...)
+		report = append(report, U1("dircmp 目录"+dir1+" 没 "+dir2+" 有:\n")...)
 		for _, di := range di2dinotin1 {
-			report = append(report, z(di)...)
+			report = append(report, U1(di)...)
 			report = append(report, '\n')
 		}
 	}
 	if len(di2finotin1) > 0 {
-		report = append(report, z("dircmp 文件"+dir1+" 没 "+dir2+" 有:\n")...)
+		report = append(report, U1("dircmp 文件"+dir1+" 没 "+dir2+" 有:\n")...)
 		for _, fi := range di2finotin1 {
-			report = append(report, z(fi)...)
+			report = append(report, U1(fi)...)
 			report = append(report, '\n')
 		}
 	}
 	if len(report) == 0 {
-		report = append(report, z("相同")...)
+		report = append(report, U1("相同")...)
 	}
 	return report
 }
@@ -25040,19 +29825,19 @@ func dicmha(dir1, dir2 s, hashcomparetype int) (di1dinotin2, di1finotin2, di2din
 
 // map[string]bool join keys
 func msbjk(m map[s]bool) string {
-	bs := z{}
+	bs := U1{}
 	for k, _ := range m {
 		if len(bs) > 0 {
 			bs = append(bs, ',')
 		}
-		bs = append(bs, z(k)...)
+		bs = append(bs, U1(k)...)
 	}
 	return s(bs)
 }
 
 // map[string]bool join sort keys
 func msbjsk(m map[s]bool) string {
-	bs := z{}
+	bs := U1{}
 	keys := []s{}
 	for k, _ := range m {
 		keys = append(keys, k)
@@ -25062,7 +29847,7 @@ func msbjsk(m map[s]bool) string {
 		if len(bs) > 0 {
 			bs = append(bs, ',')
 		}
-		bs = append(bs, z(k)...)
+		bs = append(bs, U1(k)...)
 	}
 	return s(bs)
 }
@@ -25521,7 +30306,7 @@ func PcmAmps(pcmvals []int16, insamplerate, outsamplerate int) (amp []float32) {
 			ppr("error")
 		}
 	}
-	num := int(f(outsamplerate) * (f(len(pcmvals)) * f(1) / f(insamplerate)))
+	num := int(f8(outsamplerate) * (f8(len(pcmvals)) * f8(1) / f8(insamplerate)))
 	amppts, _ := BSplineFitP(pts, 3, num)
 	for _, am := range amppts {
 		amp = append(amp, float32(am.Y)/32767)
@@ -25612,7 +30397,7 @@ func PcmAmpsUp(pcmvals []int16, insamplerate, outsamplerate int) (amp []float32)
 			//ppr("error")
 		}
 	}
-	num := int(f(outsamplerate) * (f(len(pcmvals)) * f(1) / f(insamplerate)))
+	num := int(f8(outsamplerate) * (f8(len(pcmvals)) * f8(1) / f8(insamplerate)))
 	amppts, _ := BSplineFitP(pts, 3, num)
 	for _, am := range amppts {
 		amp = append(amp, float32(am.Y)/32767)
@@ -25703,7 +30488,7 @@ func PcmAmpsDown(pcmvals []int16, insamplerate, outsamplerate int) (amp []float3
 			//ppr("error")
 		}
 	}
-	num := int(f(outsamplerate) * (f(len(pcmvals)) * f(1) / f(insamplerate)))
+	num := int(f8(outsamplerate) * (f8(len(pcmvals)) * f8(1) / f8(insamplerate)))
 	amppts, _ := BSplineFitP(pts, 3, num)
 	for _, am := range amppts {
 		amp = append(amp, float32(am.Y)/32767)
@@ -25839,16 +30624,16 @@ func PcmResample(inData []int16, inSampleRate, outSampleRate int) (outpcm []int1
 	return outData
 }
 
-func Pcmz(pcm []int16) (z []byte) {
+func Pcmz(pcm []int16) (pvo []byte) {
 	for _, pc := range pcm {
-		z = append(z, u2lez(pc)...)
+		pvo = append(pvo, u2lez(pc)...)
 	}
-	return z
+	return pvo
 }
 
 func zPcm(pcmz []byte) (pcm []int16) {
 	for i := 0; i < len(pcmz); i += 2 {
-		pcm = append(pcm, d2(zleu2(pcmz[i:i+2])))
+		pcm = append(pcm, i2(zleu2(pcmz[i:i+2])))
 	}
 	return pcm
 }
@@ -25897,7 +30682,7 @@ func FreqsSimilar(freqamp []PcmFreqAmp) (newfreqamp []PcmFreqAmp) {
 	}
 	fftreco := []PcmFreqAmp{}
 	for sum, items := range sumitems {
-		fftreco = append(fftreco, PcmFreqAmp{Frequency: float64(sum) / items[1], Amplitude: f(items[0])})
+		fftreco = append(fftreco, PcmFreqAmp{Frequency: float64(sum) / items[1], Amplitude: f8(items[0])})
 	}
 	return fftreco
 }
@@ -25986,11 +30771,11 @@ func (nf *NotchFilter) ProcessPCM(pcm []int16) []int16 {
 // Q 品质因数，越大滤波越精准
 func PcmFilt1Freq(inpcm []int16, samplerate int, filtfreq, Q float64) (outpcm []int16) {
 	// 1. 音频参数
-	//duration := f(len(pcmvals))*(1.0/f(samplerate)) // 音频时长1秒
+	//duration := f8(len(pcmvals))*(1.0/f8(samplerate)) // 音频时长1秒
 	//pointNum := int(samplerate * duration)
 
 	// 2. 创建陷波滤波器
-	notchFilter := NewNotchFilter(f(samplerate), f(filtfreq), Q)
+	notchFilter := NewNotchFilter(f8(samplerate), f8(filtfreq), Q)
 	if notchFilter.a0 == 0 {
 		wpr("滤波器参数非法")
 		return nil
@@ -26172,11 +30957,14 @@ func FreqDomainBandPass(pcm []int16, fs, fl, fh float64) []int16 {
 	return out
 }
 
-func Imin(a, b int) int {
-	if a < b {
-		return a
+func Ilmin(vs ...int) int {
+	min := Imin
+	for _, v := range vs {
+		if v > min {
+			min = v
+		}
 	}
-	return b
+	return min
 }
 
 // 按照带宽滤波
@@ -26186,8 +30974,8 @@ func Imin(a, b int) int {
 // Q 品质因数=1.0
 func PcmFiltBand(inpcm []int16, samplerate int, freqlow, freqhigh, Q float64) (outpcm []int16) {
 	// 核心参数配置（人声带通滤波）
-	//duration := f(len(pcmvals))*(1.0/f(samplerate)) // 测试信号时长1秒
-	//pointNum := int(f(samplerate) * duration)
+	//duration := f8(len(pcmvals))*(1.0/f8(samplerate)) // 测试信号时长1秒
+	//pointNum := int(f8(samplerate) * duration)
 
 	// // 生成带噪测试信号：2000Hz人声核心信号 + 50Hz低频噪声 + 5000Hz高频噪声
 	// rawPCM := make([]int16, pointNum)
@@ -26207,7 +30995,7 @@ func PcmFiltBand(inpcm []int16, samplerate int, freqlow, freqhigh, Q float64) (o
 	//fmt.Println("IIR实时带通滤波完成，已滤除300Hz以下和3400Hz以上频率")
 
 	// 场景2：频域高精度带通滤波（离线，适合音频文件处理）
-	denoisedFreq := FreqDomainBandPass(inpcm, f(samplerate), freqlow, freqhigh)
+	denoisedFreq := FreqDomainBandPass(inpcm, f8(samplerate), freqlow, freqhigh)
 	fmt.Println("频域高精度带通滤波完成")
 	return denoisedFreq
 }
@@ -26301,51 +31089,51 @@ func gaussElimination(mat [][]float64) []float64 {
 	return coeff
 }
 
-func ndd(n any) dd {
+func ndd(n any) i1 {
 	switch a := n.(type) {
 	case int:
-		return dd(a)
+		return i1(a)
 	case int8:
-		return dd(a)
+		return i1(a)
 	case int16:
-		return dd(a)
+		return i1(a)
 	case int32:
-		return dd(a)
+		return i1(a)
 	case int64:
-		return dd(a)
+		return i1(a)
 	case uint:
-		return dd(a)
+		return i1(a)
 	case uint8:
-		return dd(a)
+		return i1(a)
 	case uint16:
-		return dd(a)
+		return i1(a)
 	case uint32:
-		return dd(a)
+		return i1(a)
 	case uint64:
-		return dd(a)
+		return i1(a)
 	case float32:
-		return dd(a)
+		return i1(a)
 	case float64:
-		return dd(a)
+		return i1(a)
 	case bool:
 		if a {
-			return dd(1)
+			return i1(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return dd(1)
+			return i1(1)
 		case "false":
-			return dd(0)
+			return i1(0)
 		default:
 			return sdd(a)
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return dd(1)
+			return i1(1)
 		case "false":
-			return dd(0)
+			return i1(0)
 		default:
 			return zdd(a)
 		}
@@ -26353,51 +31141,51 @@ func ndd(n any) dd {
 	return 0
 }
 
-func nd2(n any) d2 {
+func nd2(n any) i2 {
 	switch a := n.(type) {
 	case int:
-		return d2(a)
+		return i2(a)
 	case int8:
-		return d2(a)
+		return i2(a)
 	case int16:
-		return d2(a)
+		return i2(a)
 	case int32:
-		return d2(a)
+		return i2(a)
 	case int64:
-		return d2(a)
+		return i2(a)
 	case uint:
-		return d2(a)
+		return i2(a)
 	case uint8:
-		return d2(a)
+		return i2(a)
 	case uint16:
-		return d2(a)
+		return i2(a)
 	case uint32:
-		return d2(a)
+		return i2(a)
 	case uint64:
-		return d2(a)
+		return i2(a)
 	case float32:
-		return d2(a)
+		return i2(a)
 	case float64:
-		return d2(a)
+		return i2(a)
 	case bool:
 		if a {
-			return d2(1)
+			return i2(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return d2(1)
+			return i2(1)
 		case "false":
-			return d2(0)
+			return i2(0)
 		default:
 			sd2(a)
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return d2(1)
+			return i2(1)
 		case "false":
-			return d2(0)
+			return i2(0)
 		default:
 			zd2(a)
 		}
@@ -26405,51 +31193,51 @@ func nd2(n any) d2 {
 	return 0
 }
 
-func nd4(n any) d4 {
+func nd4(n any) i4 {
 	switch a := n.(type) {
 	case int:
-		return d4(a)
+		return i4(a)
 	case int8:
-		return d4(a)
+		return i4(a)
 	case int16:
-		return d4(a)
+		return i4(a)
 	case int32:
-		return d4(a)
+		return i4(a)
 	case int64:
-		return d4(a)
+		return i4(a)
 	case uint:
-		return d4(a)
+		return i4(a)
 	case uint8:
-		return d4(a)
+		return i4(a)
 	case uint16:
-		return d4(a)
+		return i4(a)
 	case uint32:
-		return d4(a)
+		return i4(a)
 	case uint64:
-		return d4(a)
+		return i4(a)
 	case float32:
-		return d4(a)
+		return i4(a)
 	case float64:
-		return d4(a)
+		return i4(a)
 	case bool:
 		if a {
-			return d4(1)
+			return i4(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return d4(1)
+			return i4(1)
 		case "false":
-			return d4(0)
+			return i4(0)
 		default:
 			sd4(a)
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return d4(1)
+			return i4(1)
 		case "false":
-			return d4(0)
+			return i4(0)
 		default:
 			zd4(a)
 		}
@@ -26457,51 +31245,51 @@ func nd4(n any) d4 {
 	return 0
 }
 
-func nd(n any) d {
+func nd(n any) i8 {
 	switch a := n.(type) {
 	case int:
-		return d(a)
+		return i8(a)
 	case int8:
-		return d(a)
+		return i8(a)
 	case int16:
-		return d(a)
+		return i8(a)
 	case int32:
-		return d(a)
+		return i8(a)
 	case int64:
-		return d(a)
+		return i8(a)
 	case uint:
-		return d(a)
+		return i8(a)
 	case uint8:
-		return d(a)
+		return i8(a)
 	case uint16:
-		return d(a)
+		return i8(a)
 	case uint32:
-		return d(a)
+		return i8(a)
 	case uint64:
-		return d(a)
+		return i8(a)
 	case float32:
-		return d(a)
+		return i8(a)
 	case float64:
-		return d(a)
+		return i8(a)
 	case bool:
 		if a {
-			return d(1)
+			return i8(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return d(1)
+			return i8(1)
 		case "false":
-			return d(0)
+			return i8(0)
 		default:
 			sd(a)
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return d(1)
+			return i8(1)
 		case "false":
-			return d(0)
+			return i8(0)
 		default:
 			zd(a)
 		}
@@ -26509,51 +31297,51 @@ func nd(n any) d {
 	return 0
 }
 
-func nuu(n any) uu {
+func nuu(n any) u1 {
 	switch a := n.(type) {
 	case int:
-		return uu(a)
+		return u1(a)
 	case int8:
-		return uu(a)
+		return u1(a)
 	case int16:
-		return uu(a)
+		return u1(a)
 	case int32:
-		return uu(a)
+		return u1(a)
 	case int64:
-		return uu(a)
+		return u1(a)
 	case uint:
-		return uu(a)
+		return u1(a)
 	case uint8:
-		return uu(a)
+		return u1(a)
 	case uint16:
-		return uu(a)
+		return u1(a)
 	case uint32:
-		return uu(a)
+		return u1(a)
 	case uint64:
-		return uu(a)
+		return u1(a)
 	case float32:
-		return uu(a)
+		return u1(a)
 	case float64:
-		return uu(a)
+		return u1(a)
 	case bool:
 		if a {
-			return uu(1)
+			return u1(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return uu(1)
+			return u1(1)
 		case "false":
-			return uu(0)
+			return u1(0)
 		default:
 			suu(a)
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return uu(1)
+			return u1(1)
 		case "false":
-			return uu(0)
+			return u1(0)
 		default:
 			zuu(a)
 		}
@@ -26665,51 +31453,51 @@ func nu4(n any) u4 {
 	return 0
 }
 
-func nu(n any) u {
+func nu(n any) u8 {
 	switch a := n.(type) {
 	case int:
-		return u(a)
+		return u8(a)
 	case int8:
-		return u(a)
+		return u8(a)
 	case int16:
-		return u(a)
+		return u8(a)
 	case int32:
-		return u(a)
+		return u8(a)
 	case int64:
-		return u(a)
+		return u8(a)
 	case uint:
-		return u(a)
+		return u8(a)
 	case uint8:
-		return u(a)
+		return u8(a)
 	case uint16:
-		return u(a)
+		return u8(a)
 	case uint32:
-		return u(a)
+		return u8(a)
 	case uint64:
-		return u(a)
+		return u8(a)
 	case float32:
-		return u(a)
+		return u8(a)
 	case float64:
-		return u(a)
+		return u8(a)
 	case bool:
 		if a {
-			return u(1)
+			return u8(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return u(1)
+			return u8(1)
 		case "false":
-			return u(0)
+			return u8(0)
 		default:
 			su(a)
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return u(1)
+			return u8(1)
 		case "false":
-			return u(0)
+			return u8(0)
 		default:
 			zu(a)
 		}
@@ -26717,51 +31505,51 @@ func nu(n any) u {
 	return 0
 }
 
-func nF(n any) f {
+func nF(n any) f8 {
 	switch a := n.(type) {
 	case int:
-		return f(a)
+		return f8(a)
 	case int8:
-		return f(a)
+		return f8(a)
 	case int16:
-		return f(a)
+		return f8(a)
 	case int32:
-		return f(a)
+		return f8(a)
 	case int64:
-		return f(a)
+		return f8(a)
 	case uint:
-		return f(a)
+		return f8(a)
 	case uint8:
-		return f(a)
+		return f8(a)
 	case uint16:
-		return f(a)
+		return f8(a)
 	case uint32:
-		return f(a)
+		return f8(a)
 	case uint64:
-		return f(a)
+		return f8(a)
 	case float32:
-		return f(a)
+		return f8(a)
 	case float64:
-		return f(a)
+		return f8(a)
 	case bool:
 		if a {
-			return f(1)
+			return f8(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return f(1)
+			return f8(1)
 		case "false":
-			return f(0)
+			return f8(0)
 		default:
 			sf(a)
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return f(1)
+			return f8(1)
 		case "false":
-			return f(0)
+			return f8(0)
 		default:
 			zf(a)
 		}
@@ -26821,51 +31609,51 @@ func nf4(n any) f4 {
 	return 0
 }
 
-func nddd(n any) d {
+func nddd(n any) i8 {
 	switch a := n.(type) {
 	case int:
-		return d(dd(a))
+		return i8(i1(a))
 	case int8:
-		return d(dd(a))
+		return i8(i1(a))
 	case int16:
-		return d(dd(a))
+		return i8(i1(a))
 	case int32:
-		return d(dd(a))
+		return i8(i1(a))
 	case int64:
-		return d(dd(a))
+		return i8(i1(a))
 	case uint:
-		return d(dd(a))
+		return i8(i1(a))
 	case uint8:
-		return d(dd(a))
+		return i8(i1(a))
 	case uint16:
-		return d(dd(a))
+		return i8(i1(a))
 	case uint32:
-		return d(dd(a))
+		return i8(i1(a))
 	case uint64:
-		return d(dd(a))
+		return i8(i1(a))
 	case float32:
-		return d(dd(a))
+		return i8(i1(a))
 	case float64:
-		return d(dd(a))
+		return i8(i1(a))
 	case bool:
 		if a {
-			return d(1)
+			return i8(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return d(1)
+			return i8(1)
 		case "false":
-			return d(0)
+			return i8(0)
 		default:
 			sd(a)
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return d(1)
+			return i8(1)
 		case "false":
-			return d(0)
+			return i8(0)
 		default:
 			zd(a)
 		}
@@ -26873,51 +31661,51 @@ func nddd(n any) d {
 	return 0
 }
 
-func nd2d(n any) d {
+func nd2d(n any) i8 {
 	switch a := n.(type) {
 	case int:
-		return d(d2(a))
+		return i8(i2(a))
 	case int8:
-		return d(d2(a))
+		return i8(i2(a))
 	case int16:
-		return d(d2(a))
+		return i8(i2(a))
 	case int32:
-		return d(d2(a))
+		return i8(i2(a))
 	case int64:
-		return d(d2(a))
+		return i8(i2(a))
 	case uint:
-		return d(d2(a))
+		return i8(i2(a))
 	case uint8:
-		return d(d2(a))
+		return i8(i2(a))
 	case uint16:
-		return d(d2(a))
+		return i8(i2(a))
 	case uint32:
-		return d(d2(a))
+		return i8(i2(a))
 	case uint64:
-		return d(d2(a))
+		return i8(i2(a))
 	case float32:
-		return d(d2(a))
+		return i8(i2(a))
 	case float64:
-		return d(d2(a))
+		return i8(i2(a))
 	case bool:
 		if a {
-			return d(1)
+			return i8(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return d(1)
+			return i8(1)
 		case "false":
-			return d(0)
+			return i8(0)
 		default:
 			sd(a)
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return d(1)
+			return i8(1)
 		case "false":
-			return d(0)
+			return i8(0)
 		default:
 			zd(a)
 		}
@@ -26925,269 +31713,269 @@ func nd2d(n any) d {
 	return 0
 }
 
-func nd4d(n any) d {
+func nd4d(n any) i8 {
 	switch a := n.(type) {
 	case int:
-		return d(d4(a))
+		return i8(i4(a))
 	case int8:
-		return d(d4(a))
+		return i8(i4(a))
 	case int16:
-		return d(d4(a))
+		return i8(i4(a))
 	case int32:
-		return d(d4(a))
+		return i8(i4(a))
 	case int64:
-		return d(d4(a))
+		return i8(i4(a))
 	case uint:
-		return d(d4(a))
+		return i8(i4(a))
 	case uint8:
-		return d(d4(a))
+		return i8(i4(a))
 	case uint16:
-		return d(d4(a))
+		return i8(i4(a))
 	case uint32:
-		return d(d4(a))
+		return i8(i4(a))
 	case uint64:
-		return d(d4(a))
+		return i8(i4(a))
 	case float32:
-		return d(d4(a))
+		return i8(i4(a))
 	case float64:
-		return d(d4(a))
+		return i8(i4(a))
 	case bool:
 		if a {
-			return d(1)
+			return i8(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return d(1)
+			return i8(1)
 		case "false":
-			return d(0)
+			return i8(0)
 		default:
-			return d(sd4(a))
+			return i8(sd4(a))
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return d(1)
+			return i8(1)
 		case "false":
-			return d(0)
+			return i8(0)
 		default:
-			return d(zd4(a))
+			return i8(zd4(a))
 		}
 	}
 	return 0
 }
 
-func nuuu(n any) u {
+func nuuu(n any) u8 {
 	switch a := n.(type) {
 	case int:
-		return u(uu(a))
+		return u8(u1(a))
 	case int8:
-		return u(uu(a))
+		return u8(u1(a))
 	case int16:
-		return u(uu(a))
+		return u8(u1(a))
 	case int32:
-		return u(uu(a))
+		return u8(u1(a))
 	case int64:
-		return u(uu(a))
+		return u8(u1(a))
 	case uint:
-		return u(uu(a))
+		return u8(u1(a))
 	case uint8:
-		return u(uu(a))
+		return u8(u1(a))
 	case uint16:
-		return u(uu(a))
+		return u8(u1(a))
 	case uint32:
-		return u(uu(a))
+		return u8(u1(a))
 	case uint64:
-		return u(uu(a))
+		return u8(u1(a))
 	case float32:
-		return u(uu(a))
+		return u8(u1(a))
 	case float64:
-		return u(uu(a))
+		return u8(u1(a))
 	case bool:
 		if a {
-			return u(1)
+			return u8(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return u(1)
+			return u8(1)
 		case "false":
-			return u(0)
+			return u8(0)
 		default:
-			return u(suu(a))
+			return u8(suu(a))
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return u(1)
+			return u8(1)
 		case "false":
-			return u(0)
+			return u8(0)
 		default:
-			return u(zuu(a))
+			return u8(zuu(a))
 		}
 	}
 	return 0
 }
 
-func nu2u(n any) u {
+func nu2u(n any) u8 {
 	switch a := n.(type) {
 	case int:
-		return u(u2(a))
+		return u8(u2(a))
 	case int8:
-		return u(u2(a))
+		return u8(u2(a))
 	case int16:
-		return u(u2(a))
+		return u8(u2(a))
 	case int32:
-		return u(u2(a))
+		return u8(u2(a))
 	case int64:
-		return u(u2(a))
+		return u8(u2(a))
 	case uint:
-		return u(u2(a))
+		return u8(u2(a))
 	case uint8:
-		return u(u2(a))
+		return u8(u2(a))
 	case uint16:
-		return u(u2(a))
+		return u8(u2(a))
 	case uint32:
-		return u(u2(a))
+		return u8(u2(a))
 	case uint64:
-		return u(u2(a))
+		return u8(u2(a))
 	case float32:
-		return u(u2(a))
+		return u8(u2(a))
 	case float64:
-		return u(u2(a))
+		return u8(u2(a))
 	case bool:
 		if a {
-			return u(1)
+			return u8(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return u(1)
+			return u8(1)
 		case "false":
-			return u(0)
+			return u8(0)
 		default:
-			return u(su2(a))
+			return u8(su2(a))
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return u(1)
+			return u8(1)
 		case "false":
-			return u(0)
+			return u8(0)
 		default:
-			return u(zu2(a))
+			return u8(zu2(a))
 		}
 	}
 	return 0
 }
 
-func nu4u(n any) u {
+func nu4u(n any) u8 {
 	switch a := n.(type) {
 	case int:
-		return u(u4(a))
+		return u8(u4(a))
 	case int8:
-		return u(u4(a))
+		return u8(u4(a))
 	case int16:
-		return u(u4(a))
+		return u8(u4(a))
 	case int32:
-		return u(u4(a))
+		return u8(u4(a))
 	case int64:
-		return u(u4(a))
+		return u8(u4(a))
 	case uint:
-		return u(u4(a))
+		return u8(u4(a))
 	case uint8:
-		return u(u4(a))
+		return u8(u4(a))
 	case uint16:
-		return u(u4(a))
+		return u8(u4(a))
 	case uint32:
-		return u(u4(a))
+		return u8(u4(a))
 	case uint64:
-		return u(u4(a))
+		return u8(u4(a))
 	case float32:
-		return u(u4(a))
+		return u8(u4(a))
 	case float64:
-		return u(u4(a))
+		return u8(u4(a))
 	case bool:
 		if a {
-			return u(1)
+			return u8(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return u(1)
+			return u8(1)
 		case "false":
-			return u(0)
+			return u8(0)
 		default:
-			return u(su4(a))
+			return u8(su4(a))
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return u(1)
+			return u8(1)
 		case "false":
-			return u(0)
+			return u8(0)
 		default:
-			return u(zu4(a))
+			return u8(zu4(a))
 		}
 	}
 	return 0
 }
 
-func nf4f(n any) f {
+func nf4f(n any) f8 {
 	switch a := n.(type) {
 	case int:
-		return f(f4(a))
+		return f8(f4(a))
 	case int8:
-		return f(f4(a))
+		return f8(f4(a))
 	case int16:
-		return f(f4(a))
+		return f8(f4(a))
 	case int32:
-		return f(f4(a))
+		return f8(f4(a))
 	case int64:
-		return f(f4(a))
+		return f8(f4(a))
 	case uint:
-		return f(f4(a))
+		return f8(f4(a))
 	case uint8:
-		return f(f4(a))
+		return f8(f4(a))
 	case uint16:
-		return f(f4(a))
+		return f8(f4(a))
 	case uint32:
-		return f(f4(a))
+		return f8(f4(a))
 	case uint64:
-		return f(f4(a))
+		return f8(f4(a))
 	case float32:
-		return f(f4(a))
+		return f8(f4(a))
 	case float64:
-		return f(f4(a))
+		return f8(f4(a))
 	case bool:
 		if a {
-			return f(1)
+			return f8(1)
 		}
 	case string:
 		switch a {
 		case "true":
-			return f(1)
+			return f8(1)
 		case "false":
-			return f(0)
+			return f8(0)
 		default:
-			return f(sf4(a))
+			return f8(sf4(a))
 		}
 	case []byte:
 		switch s(a) {
 		case "true":
-			return f(1)
+			return f8(1)
 		case "false":
-			return f(0)
+			return f8(0)
 		default:
-			return f(zf4(a))
+			return f8(zf4(a))
 		}
 	}
 	return 0
 }
 
 // I comma sep bytes
-func Iscz(i []int) (out z) {
-	b := z{}
+func Iscz(i []int) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, Is(v)...)
 		if n != len(i)-1 {
@@ -27206,8 +31994,8 @@ func csI(a s) (i []int) {
 	}
 	return i
 }
-func ddscz(i []int8) (out z) {
-	b := z{}
+func ddscz(i []int8) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, dds(v)...)
 		if n != len(i)-1 {
@@ -27226,8 +32014,8 @@ func csdds(a s) (i []int8) {
 	}
 	return i
 }
-func d2scz(i []int16) (out z) {
-	b := z{}
+func d2scz(i []int16) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, d2s(v)...)
 		if n != len(i)-1 {
@@ -27246,8 +32034,8 @@ func csd2s(a s) (i []int16) {
 	}
 	return i
 }
-func d4scz(i []int32) (out z) {
-	b := z{}
+func d4scz(i []int32) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, d4s(v)...)
 		if n != len(i)-1 {
@@ -27266,8 +32054,8 @@ func csd4s(a s) (i []int32) {
 	}
 	return i
 }
-func dscz(i []int64) (out z) {
-	b := z{}
+func dscz(i []int64) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, ds(v)...)
 		if n != len(i)-1 {
@@ -27286,8 +32074,8 @@ func csds(a s) (i []int64) {
 	}
 	return i
 }
-func Uscz(i []uint) (out z) {
-	b := z{}
+func Uscz(i []uint) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, Us(v)...)
 		if n != len(i)-1 {
@@ -27308,8 +32096,8 @@ func csUs(a s) (i []uint) {
 }
 
 // bytes to comma seporate bytes
-func uuscz(i []uint8) (out z) {
-	b := z{}
+func uuscz(i []uint8) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, uus(v)...)
 		if n != len(i)-1 {
@@ -27332,8 +32120,8 @@ func csuus(a s) (i []uint8) {
 }
 
 // uint16s to comman seporate bytes
-func u2scz(i []uint16) (out z) {
-	b := z{}
+func u2scz(i []uint16) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, u2s(v)...)
 		if n != len(i)-1 {
@@ -27356,8 +32144,8 @@ func csu2s(a s) (i []uint16) {
 }
 
 // uint32s to comma seporate bytes
-func u4scz(i []uint32) (out z) {
-	b := z{}
+func u4scz(i []uint32) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, u4s(v)...)
 		if n != len(i)-1 {
@@ -27380,8 +32168,8 @@ func csu4s(a s) (i []uint32) {
 }
 
 // uint64s to comma seporate uint64s string
-func uscz(i []uint64) (out z) {
-	b := z{}
+func uscz(i []uint64) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, us(v)...)
 		if n != len(i)-1 {
@@ -27405,8 +32193,8 @@ func csus(a s) (i []uint64) {
 }
 
 // float32s to comma seporate float32s string
-func f4scz(i []float32) (out z) {
-	b := z{}
+func f4scz(i []float32) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, f4s(v)...)
 		if n != len(i)-1 {
@@ -27429,8 +32217,8 @@ func csf4s(a s) (i []float32) {
 }
 
 // float64s to comma seporate float64s string
-func fscz(i []float64) (out z) {
-	b := z{}
+func fscz(i []float64) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, Fs(v)...)
 		if n != len(i)-1 {
@@ -27451,8 +32239,8 @@ func csfs(a s) (i []float64) {
 	}
 	return i
 }
-func boscz(i []bool) (out z) {
-	b := z{}
+func boscz(i []bool) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, bos(v)...)
 		if n != len(i)-1 {
@@ -27471,8 +32259,8 @@ func csbos(a s) (i []bool) {
 	}
 	return i
 }
-func sscz(i []s) (out z) {
-	b := z{}
+func sscz(i []s) (out U1) {
+	b := U1{}
 	for n, v := range i {
 		b = append(b, s(v)...)
 		if n != len(i)-1 {
@@ -27556,7 +32344,7 @@ func tystr(t any) string {
 	return ""
 }
 func strty(a string) any {
-	ty := z{}
+	ty := U1{}
 	i := 0
 	if isd(a[0]) {
 		for ; i < len(a); i += 1 {
@@ -27662,10 +32450,10 @@ func ListZipFiles(zipPath string) ([]string, error) {
 	defer r.Close()
 
 	var files []string
-	for _, f := range r.File {
+	for _, zfi := range r.File {
 		// 只列出文件，跳过目录
-		if !f.FileInfo().IsDir() {
-			files = append(files, f.Name)
+		if !zfi.FileInfo().IsDir() {
+			files = append(files, zfi.Name)
 		}
 	}
 	return files, nil
@@ -27673,15 +32461,15 @@ func ListZipFiles(zipPath string) ([]string, error) {
 
 // GetFileContentType 获取本地文件的 Content-Type
 func GetFileContentType(filePath string) (string, error) {
-	f, err := os.Open(filePath)
+	fh, err := os.Open(filePath)
 	if err != nil {
 		return "", err
 	}
-	defer f.Close()
+	defer fh.Close()
 
 	// 只需要读取前 512 字节即可判断类型
 	buf := make([]byte, 512)
-	n, err := f.Read(buf)
+	n, err := fh.Read(buf)
 	if err != nil {
 		return "", err
 	}
@@ -27739,9 +32527,9 @@ func OpenBlockDb(dbfilepath string, dbmaxsize, blocksize int64, head []byte) *Bl
 	}
 	var maxsize int64
 	if blocksize == 512 {
-		maxsize = d(1 << 47)
+		maxsize = i8(1 << 47)
 	} else if blocksize == 4096 {
-		maxsize = d(1 << 55)
+		maxsize = i8(1 << 55)
 	} else {
 		ppr("blocksize==", blocksize, "设计上没有支持")
 	}
@@ -27849,7 +32637,7 @@ func (b *BlockDb) WriteHead(hb []byte) error {
 	a1 := sha1.New()
 	a1.Write(hb[:len(hb)-20])
 	copy(hb[len(hb)-20:], a1.Sum(nil))
-	b.df.Seek(d(len(hb)), os.SEEK_SET)
+	b.df.Seek(i8(len(hb)), os.SEEK_SET)
 	b.df.Write(hb)
 	b.df.Sync()
 	b.df.Seek(0, os.SEEK_SET)
@@ -28158,7 +32946,7 @@ func (b *BlockDb) WriteAll(data []byte) (newaddr int64, er error) {
 		return 0, er
 	}
 	blockbuf := make([]byte, b.Blocksize)
-	dcur := d0
+	dcur := i8(0)
 	for i := 0; i < len(addrs); i += 1 {
 		addr := addrs[i]
 		if addr&(1<<b.AddrBits) != 0 {
@@ -28233,7 +33021,7 @@ func (b *BlockDb) ReadAll(inaddr int64, inbuf []byte) (out []byte, er error) {
 				addrcur := addr + b.Blocksize
 				rdbuf := make([]byte, 256*1024)
 				for ad := b.Blocksize - b.AttrAddrBknBtn; ad < addr_or_size; ad += 256 * 1024 {
-					rdlen := d(256 * 1024)
+					rdlen := i8(256 * 1024)
 					if addr_or_size-ad < 256*1024 {
 						rdlen = addr_or_size - ad
 					}
@@ -28248,7 +33036,7 @@ func (b *BlockDb) ReadAll(inaddr int64, inbuf []byte) (out []byte, er error) {
 			addrcur := addr + b.Blocksize
 			rdbuf := make([]byte, 256*1024)
 			for ad := b.Blocksize; ad < blockcnt*b.Blocksize; ad += 256 * 1024 {
-				rdlen := d(256 * 1024)
+				rdlen := i8(256 * 1024)
 				if blockcnt*b.Blocksize-ad < 256*1024 {
 					rdlen = blockcnt*b.Blocksize - ad
 				}
@@ -28341,7 +33129,7 @@ func (b *BlockDb) WriteAt(inaddr, pos int64, data []byte, truncate bool) (er err
 	}
 	blockbuf := make([]byte, b.Blocksize)
 	addr := inaddr
-	curpos := d0
+	curpos := i8(0)
 	pdata := data
 	freeaddr1 := func(addr1 int64) bool {
 		addrs := []int64{}
@@ -28629,7 +33417,7 @@ func (b *BlockDb) ReadAt(inaddr, pos int64, data []byte) (outdata []byte, er err
 	}
 	blockbuf := make([]byte, b.Blocksize)
 	addr := inaddr
-	curpos := d0
+	curpos := i8(0)
 	pdata := data
 	buf := make([]byte, 256*1024)
 	blockbuf1 := make([]byte, b.Blocksize)
@@ -28642,7 +33430,7 @@ func (b *BlockDb) ReadAt(inaddr, pos int64, data []byte) (outdata []byte, er err
 		case 0: //表示最后一块;
 			if addr_or_size <= b.Blocksize-b.AttrAddrBknBtn {
 				if pos <= curpos+addr_or_size {
-					i := d0
+					i := i8(0)
 					for ; i < led(pdata) && b.AttrAddrBknBtn+i < b.AttrAddrBknBtn+addr_or_size; i += 1 {
 						pdata[i] = blockbuf[b.AttrAddrBknBtn+i]
 					}
@@ -28666,14 +33454,14 @@ func (b *BlockDb) ReadAt(inaddr, pos int64, data []byte) (outdata []byte, er err
 						bufed := staddr % b.Blocksize
 						staddr = staddr - staddr%b.Blocksize
 						if staddr == addr {
-							i := d0
+							i := i8(0)
 							for ; i < led(pdata) && bufed+i < b.Blocksize; i += 1 {
 								pdata[i] = blockbuf[bufed+i]
 							}
 							pdata = pdata[i:]
 						} else {
 							b.df.ReadAt(blockbuf1, staddr)
-							i := d0
+							i := i8(0)
 							for ; i < led(pdata) && bufed+i < b.Blocksize; i += 1 {
 								pdata[i] = blockbuf1[bufed+i]
 							}
@@ -28686,19 +33474,19 @@ func (b *BlockDb) ReadAt(inaddr, pos int64, data []byte) (outdata []byte, er err
 						edaddr = edaddr - edaddr%b.Blocksize
 						blockbuf1 := make([]byte, b.Blocksize)
 						b.df.ReadAt(blockbuf1, edaddr)
-						i := d0
+						i := i8(0)
 						for ; i < led(pdata) && b.AttrAddrBknBtn+i < bufed; i += 1 {
 							pdata[i] = blockbuf1[b.AttrAddrBknBtn+i]
 						}
 						pdata = pdata[i:]
 					}
 					for st := staddr; st < edaddr; st += 256 * 1024 {
-						rdlen := d(256 * 1024)
+						rdlen := i8(256 * 1024)
 						if edaddr-st < 256*1024 {
 							rdlen = edaddr - st
 						}
 						b.df.ReadAt(buf[:rdlen], staddr)
-						i := d0
+						i := i8(0)
 						for ; i < led(pdata) && i < rdlen; i += 1 {
 							pdata[i] = buf[i]
 						}
@@ -28726,14 +33514,14 @@ func (b *BlockDb) ReadAt(inaddr, pos int64, data []byte) (outdata []byte, er err
 					bufed := staddr % b.Blocksize
 					staddr = staddr - staddr%b.Blocksize
 					if staddr == addr {
-						i := d0
+						i := i8(0)
 						for ; i < led(pdata) && bufed+i < b.Blocksize; i += 1 {
 							pdata[i] = blockbuf[bufed+i]
 						}
 						pdata = pdata[i:]
 					} else {
 						b.df.ReadAt(blockbuf1, staddr)
-						i := d0
+						i := i8(0)
 						for ; i < led(pdata) && bufed+i < b.Blocksize; i += 1 {
 							pdata[i] = blockbuf1[bufed+i]
 						}
@@ -28746,19 +33534,19 @@ func (b *BlockDb) ReadAt(inaddr, pos int64, data []byte) (outdata []byte, er err
 					edaddr = edaddr - edaddr%b.Blocksize
 					blockbuf1 := make([]byte, b.Blocksize)
 					b.df.ReadAt(blockbuf1, edaddr)
-					i := d0
+					i := i8(0)
 					for ; i < led(pdata) && b.AttrAddrBknBtn+i < bufed; i += 1 {
 						pdata[i] = blockbuf1[b.AttrAddrBknBtn+i]
 					}
 					pdata = pdata[i:]
 				}
 				for st := staddr; st < edaddr; st += 256 * 1024 {
-					rdlen := d(256 * 1024)
+					rdlen := i8(256 * 1024)
 					if edaddr-st < 256*1024 {
 						rdlen = edaddr - st
 					}
 					b.df.ReadAt(buf[:rdlen], staddr)
-					i := d0
+					i := i8(0)
 					for ; i < led(pdata) && i < rdlen; i += 1 {
 						pdata[i] = buf[i]
 					}
@@ -28782,7 +33570,7 @@ func (b *BlockDb) ReadAt(inaddr, pos int64, data []byte) (outdata []byte, er err
 }
 
 func (b *BlockDb) FreeByAddr(inaddr int64) (er error) {
-	if inaddr == 0 || inaddr == dmi || inaddr == dma {
+	if inaddr == 0 || inaddr == i8min || inaddr == i8max {
 		return er
 	}
 	if inaddr < 0 {
@@ -28887,7 +33675,7 @@ func (pb *BlockDbFixSizePool) Get() (data []byte) {
 		preaddr := zgn[int64](pb.blockbuf, 0, pb.block.AddrBits)
 		if preaddr != 0 {
 			pb.block.df.ReadAt(pb.blockbuf, preaddr)
-			pb.blockbufpos = d((pb.block.Blocksize-pb.block.TwoAddrBtn)/pb.fixsize) * pb.fixsize
+			pb.blockbufpos = i8((pb.block.Blocksize-pb.block.TwoAddrBtn)/pb.fixsize) * pb.fixsize
 			data = pb.blockbuf[pb.blockbufpos-pb.fixsize : pb.blockbufpos]
 			pb.blockbufpos -= pb.fixsize
 			return data
@@ -28910,7 +33698,7 @@ func (pb *BlockDbFixSizePool) VGet(buf *[]byte, bufpos []int64) (data []byte) {
 		preaddr := zgn[int64](*buf, 0, pb.block.AddrBits)
 		if preaddr != 0 {
 			pb.block.df.ReadAt(*buf, preaddr)
-			bufpos[0] = d((pb.block.Blocksize-pb.block.TwoAddrBtn)/pb.fixsize) * pb.fixsize
+			bufpos[0] = i8((pb.block.Blocksize-pb.block.TwoAddrBtn)/pb.fixsize) * pb.fixsize
 			data = (*buf)[bufpos[0]-pb.fixsize : bufpos[0]]
 			bufpos[0] -= pb.fixsize
 			return data
@@ -28961,17 +33749,17 @@ func DirSha1(srcdir string, filesha1m map[string]string) error {
 	srcdir = distd(srcdir)
 	return dirSha1Inner(srcdir, srcdir, filesha1m)
 }
-func dirSha1Inner(srcroot, curssrcdir string, filesha1m map[string]string) error {
-	srcsubs, _ := os.ReadDir(curssrcdir)
+func dirSha1Inner(srcroot, srccurdir string, filesha1m map[string]string) error {
+	srcsubs, _ := os.ReadDir(srccurdir)
 	if len(srcsubs) > 0 {
 		for _, subfi := range srcsubs {
 			if subfi.Name() == "." || subfi.Name() == ".." {
 				continue
 			}
 			if subfi.IsDir() {
-				dirSha1Inner(srcroot, curssrcdir+subfi.Name()+"/", filesha1m)
+				dirSha1Inner(srcroot, srccurdir+subfi.Name()+"/", filesha1m)
 			} else {
-				srcfp := curssrcdir + subfi.Name()
+				srcfp := srccurdir + subfi.Name()
 				//subfp := srcfp[len(srcroot):]
 				sa1 := FileSha1(srcfp)
 				filesha1m[srcfp] = sa1
@@ -29081,7 +33869,7 @@ func DirCmpOutFullFile(dir1, dir2, savepath string) (notin2, notin1, cttnotsame 
 	result += "2在1中没有:\n" + strings.Join(notin1, "\n") + "\n"
 	result += "内容不一样:\n" + strings.Join(cttnotsame, "\n") + "\n"
 	ff, _ := os.OpenFile(savepath, os.O_CREATE|os.O_TRUNC, 0666)
-	ff.Write(z(result))
+	ff.Write(U1(result))
 	ff.Close()
 	return notin2, notin1, cttnotsame
 }
@@ -29735,7 +34523,7 @@ func StringTableSave(stable [][]string, sep, savepath string) error {
 	}
 	defer ff.Close()
 	for _, row := range stable {
-		ff.Write(z(strings.Join(row, sep) + "\n"))
+		ff.Write(U1(strings.Join(row, sep) + "\n"))
 	}
 	return ffe
 }
@@ -29956,11 +34744,11 @@ func StringsKeyValReverseKeyValue(lis []string) (allkeyval [][]string) {
 func DirSumSha256(dir string) (string, error) {
 	// First pass: collect all files
 	var filenames []string
-	err := filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
+	err := filepath.WalkDir(dir, func(path string, den fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
-		if !d.IsDir() {
+		if !den.IsDir() {
 			filenames = append(filenames, path)
 		}
 		return nil
@@ -29975,19 +34763,19 @@ func DirSumSha256(dir string) (string, error) {
 	// Second pass: hash file contents
 	hasher := sha256.New()
 	for _, filename := range filenames {
-		f, err := os.Open(filename)
+		hd, err := os.Open(filename)
 		if err != nil {
 			return "", fmt.Errorf("open %s: %w", filename, err)
 		}
 
-		if _, err := io.Copy(hasher, f); err != nil {
-			if err := f.Close(); err != nil {
+		if _, err := io.Copy(hasher, hd); err != nil {
+			if err := hd.Close(); err != nil {
 				return "", fmt.Errorf("close: %s: %w", filename, err)
 			}
 			return "", fmt.Errorf("hash %s: %w", filename, err)
 		}
 
-		if err := f.Close(); err != nil {
+		if err := hd.Close(); err != nil {
 			return "", fmt.Errorf("close %s: %w", filename, err)
 		}
 	}
@@ -30010,11 +34798,11 @@ func CutSentence(sentence string, bEnLeterLowUpperSep bool) (words []string, wor
 		tseg := []rune{}
 		preid := -1
 		for ti := 0; ti < len(txtu); ti += 1 {
-			u := txtu[ti]
-			if u == '\x00' {
+			tu := txtu[ti]
+			if tu == '\x00' {
 				continue
 			}
-			if u == '-' {
+			if tu == '-' {
 				if len(tseg) > 0 {
 					DealCombiWord(preid, tseg, words, wordsm, bEnLeterLowUpperSep)
 					tseg = tseg[:0]
@@ -30024,13 +34812,13 @@ func CutSentence(sentence string, bEnLeterLowUpperSep bool) (words []string, wor
 
 					} else {
 						preid = 1
-						tseg = append(tseg, u)
+						tseg = append(tseg, tu)
 					}
 				}
-			} else if u == '.' {
+			} else if tu == '.' {
 				if preid == 1 {
 					if ti+1 < len(txtu) && unicode.IsNumber(txtu[ti+1]) {
-						tseg = append(tseg, u)
+						tseg = append(tseg, tu)
 					} else {
 						if len(tseg) > 0 {
 							DealCombiWord(preid, tseg, words, wordsm, bEnLeterLowUpperSep)
@@ -30043,7 +34831,7 @@ func CutSentence(sentence string, bEnLeterLowUpperSep bool) (words []string, wor
 						tseg = tseg[:0]
 					}
 				}
-			} else if unicode.IsNumber(u) {
+			} else if unicode.IsNumber(tu) {
 				if preid != 1 {
 					if len(tseg) > 0 {
 						DealCombiWord(preid, tseg, words, wordsm, bEnLeterLowUpperSep)
@@ -30051,8 +34839,8 @@ func CutSentence(sentence string, bEnLeterLowUpperSep bool) (words []string, wor
 					}
 				}
 				preid = 1
-				tseg = append(tseg, u)
-			} else if unicode.IsLower(u) || unicode.IsUpper(u) {
+				tseg = append(tseg, tu)
+			} else if unicode.IsLower(tu) || unicode.IsUpper(tu) {
 				if preid != 2 {
 					if len(tseg) > 0 {
 						DealCombiWord(preid, tseg, words, wordsm, bEnLeterLowUpperSep)
@@ -30060,9 +34848,9 @@ func CutSentence(sentence string, bEnLeterLowUpperSep bool) (words []string, wor
 					}
 				}
 				preid = 2
-				tseg = append(tseg, u)
+				tseg = append(tseg, tu)
 				if len(tseg) == 1 {
-					if unicode.IsUpper(u) {
+					if unicode.IsUpper(tu) {
 						hasnum := false
 						var ti2 int
 						for ti2 = ti + 1; ti2 < len(txtu); {
@@ -30093,7 +34881,7 @@ func CutSentence(sentence string, bEnLeterLowUpperSep bool) (words []string, wor
 					}
 				}
 				preid = 3
-				tseg = append(tseg, u)
+				tseg = append(tseg, tu)
 			}
 		}
 		if len(tseg) > 0 {
@@ -30230,7 +35018,7 @@ func OpenURL(url string) error {
 
 func httpUtilJs() {
 	http.HandleFunc("/util.js", func(w http.ResponseWriter, r *http.Request) {
-		w.Write(z(jsutil))
+		w.Write(U1(jsutil))
 	})
 }
 
@@ -30251,7 +35039,7 @@ func MemIndexDirHand(dir, port string) error {
 		id := uint32(1)
 		filepath.Walk(dir, func(path string, info fs.FileInfo, err error) error {
 			path = path[len(dir):]
-			allfiles = append(allfiles, z(path)...)
+			allfiles = append(allfiles, U1(path)...)
 			allfiles = append(allfiles, '\n')
 			idpath[id] = path
 			id += 1
@@ -30294,7 +35082,7 @@ func MemIndexDirHand(dir, port string) error {
 	httpUtilJs()
 	http.HandleFunc("/favicon.ico", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "image/svg")
-		w.Write(z(svgs[34]))
+		w.Write(U1(svgs[34]))
 	})
 	http.HandleFunc("/open/", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNotFound)
@@ -30381,13 +35169,13 @@ func MemIndexDirHand(dir, port string) error {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		searchname := RequestGetParam(r, "q")
 		if searchname != "" && searchname != presearchname {
-			fia(dir+"search_history.txt", z(searchname+"\n"))
+			fia(dir+"search_history.txt", U1(searchname+"\n"))
 			presearchname = searchname
 		}
 		begin := sI(RequestGetParam(r, "begin"))
 		randseed := sI(RequestGetParam(r, "rand"))
 		if randseed != 0 {
-			rand.Seed(d(randseed))
+			rand.Seed(i8(randseed))
 		}
 		_, wordsm := CutSentence(searchname, false)
 		idss := [][]uint32{}
@@ -30635,6 +35423,8 @@ func fimv(src, target string) (er error) {
 	if src == target {
 		return e("source target are same", src, target)
 	}
+	targetdir := padi(target)
+	os.MkdirAll(targetdir, 0666)
 	ore := os.Rename(src, target)
 	if ore == nil {
 		return nil
@@ -30694,6 +35484,7 @@ func fimv(src, target string) (er error) {
 		if srcfste == nil {
 			chte := os.Chtimes(target+".wutemp", time.Unix(srcfst.ModTime().Unix(), 0), time.Unix(srcfst.ModTime().Unix(), 0))
 			if chte != nil {
+				pl("文件移动错误:", chte)
 				er = chte
 			}
 		}
@@ -30703,10 +35494,15 @@ func fimv(src, target string) (er error) {
 		}
 		rene := os.Rename(target+".wutemp", target)
 		if rene != nil {
+			pl("文件移动错误:", rene)
 			er = rene
 		}
 		if er == nil {
-			os.Remove(src)
+			rme := os.Remove(src)
+			if rme != nil {
+				pl("文件移动错误:", rme)
+				er = rme
+			}
 		}
 		return er
 	} else {
@@ -30723,9 +35519,27 @@ func ssi(ss []string, s string) (i int) {
 	return -1
 }
 
-func disearch(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin, smax int64, rt *time.Time, nowcnt, cntfound *int, pathregexre, path_exclude_re, namere, contentregexre *regexp.Regexp, ffs *[]string, fssize *[]int64, fsmodtime *[]int64, bfindfile, bfindfolder bool, curdeep, maxdeep int64, bprint_found_path bool) {
-	curdeep += 1
-	srcsubs, subse := os.ReadDir(curssrcdir)
+// directory search with limit
+func disearch(srcroot string, tmmin, tmmax time.Time, smin, smax int64, pathregexre, path_exclude_re, namere, contentregexre *regexp.Regexp, find_file, find_dir, print_found_path bool, maxdeep int, foundfiles *[]string, foundfilesizes *[]int64, foundfileimes *[]int64) (out error) {
+	if srcroot=="." || srcroot=="" {
+		srcroot=curdir()
+	}
+	srcroot = distd(srcroot)
+	var curdepth, totalcnt, foundcnt int
+	return disearchf(srcroot, srcroot, tmmin, tmmax, smin, smax, pathregexre, path_exclude_re, namere, contentregexre, find_file, find_dir, print_found_path, maxdeep, foundfiles, foundfilesizes, foundfileimes, &curdepth, &totalcnt, &foundcnt)
+}
+
+// directory search filter
+func disearchf(srcroot, srccurdir string, tmmin, tmmax time.Time, smin, smax int64, pathregexre, path_exclude_re, namere, contentregexre *regexp.Regexp, find_file, find_dir, print_found_path bool, maxdeep int, foundfiles *[]string, foundfilesizes *[]int64, foundfileimes *[]int64, curdepth, totalcnt, foundcnt *int) (out error) {
+	if srcroot=="." || srcroot=="" {
+		srcroot=curdir()
+	}
+	if curdepth != nil {
+		*curdepth += 1
+	}
+	srcroot = distd(srcroot)
+	srccurdir = distd(srccurdir)
+	srcsubs, subse := os.ReadDir(srccurdir)
 	if subse == nil {
 		for _, subfi := range srcsubs {
 			if subfi.Name() == "." || subfi.Name() == ".." {
@@ -30736,15 +35550,13 @@ func disearch(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin,
 				fmt.Println(dinfoe)
 				continue
 			}
-			if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
-				*rt = time.Now()
-				//fmt.Println("Search Dir", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
-			}
 			if subfi.IsDir() {
-				*nowcnt += 1
+				if totalcnt!=nil {
+					*totalcnt += 1
+				}
 				bfoundd := false
-				if bfindfolder && dinfo.Size() >= smin && dinfo.Size() <= smax && dinfo.ModTime().After(tmmin) && dinfo.ModTime().Before(tmmax) {
-					srcfp := curssrcdir + subfi.Name() + "/"
+				if find_dir && dinfo.Size() >= smin && dinfo.Size() <= smax && dinfo.ModTime().After(tmmin) && dinfo.ModTime().Before(tmmax) {
+					srcfp := srccurdir + subfi.Name() + "/"
 					bpathpass := false
 					if pathregexre != nil && pathregexre.MatchString(srcfp) {
 						bpathpass = true
@@ -30767,29 +35579,33 @@ func disearch(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin,
 					if bpathpass {
 						bfoundd = true
 						stdpa := pastd(srcfp + PS)
-						if bprint_found_path {
-							dpr(stdpa)
+						if print_found_path {
+							pr(stdpa)
 						}
-						if ffs != nil {
-							*ffs = append(*ffs, stdpa)
+						if foundfiles != nil {
+							*foundfiles = append(*foundfiles, stdpa)
 							fst := fistat(stdpa)
-							if fssize != nil {
-								*fssize = append(*fssize, fst.Size())
+							if foundfilesizes != nil {
+								*foundfilesizes = append(*foundfilesizes, fst.Size())
 							}
-							if fsmodtime != nil {
-								*fsmodtime = append(*fsmodtime, fst.ModTime().Unix())
+							if foundfileimes != nil {
+								*foundfileimes = append(*foundfileimes, fst.ModTime().Unix())
 							}
 						}
-						*cntfound += 1
+						if foundcnt!=nil {
+							*foundcnt += 1
+						}
 					}
 				}
-				if bfoundd == false && curdeep < maxdeep {
-					disearch(srcroot, curssrcdir+subfi.Name()+"/", tarroot, tmmin, tmmax, smin, smax, rt, nowcnt, cntfound, pathregexre, path_exclude_re, namere, contentregexre, ffs, fssize, fsmodtime, bfindfile, bfindfolder, curdeep, maxdeep, bprint_found_path)
+				if bfoundd == false && (curdepth == nil || *curdepth < maxdeep) {
+					disearchf(srcroot, srccurdir+subfi.Name()+"/", tmmin, tmmax, smin, smax, pathregexre, path_exclude_re, namere, contentregexre, find_file, find_dir, print_found_path, maxdeep, foundfiles, foundfilesizes, foundfileimes, curdepth, totalcnt, foundcnt)
 				}
 			} else {
-				*nowcnt += 1
-				if bfindfile && dinfo.Size() >= smin && dinfo.Size() <= smax && dinfo.ModTime().After(tmmin) && dinfo.ModTime().Before(tmmax) {
-					srcfp := curssrcdir + subfi.Name()
+				if totalcnt!=nil {
+					*totalcnt += 1
+				}
+				if find_file && dinfo.Size() >= smin && dinfo.Size() <= smax && dinfo.ModTime().After(tmmin) && dinfo.ModTime().Before(tmmax) {
+					srcfp := srccurdir + subfi.Name()
 					bpathpass := false
 					if pathregexre != nil && pathregexre.MatchString(srcfp) {
 						bpathpass = true
@@ -30812,30 +35628,33 @@ func disearch(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin,
 					if bpathpass {
 						if contentregexre == nil {
 							stdpa := pastd(srcfp)
-							if bprint_found_path {
-								dpr(stdpa)
+							if print_found_path {
+								pr(stdpa)
 							}
-							if ffs != nil {
-								*ffs = append(*ffs, pastd(stdpa))
+							if foundfiles != nil {
+								*foundfiles = append(*foundfiles, pastd(stdpa))
 								fst := fistat(stdpa)
-								if fssize != nil {
-									*fssize = append(*fssize, fst.Size())
+								if foundfilesizes != nil {
+									*foundfilesizes = append(*foundfilesizes, fst.Size())
 								}
-								if fsmodtime != nil {
-									*fsmodtime = append(*fsmodtime, fst.ModTime().Unix())
+								if foundfileimes != nil {
+									*foundfileimes = append(*foundfileimes, fst.ModTime().Unix())
 								}
 							}
-							*cntfound += 1
+							if foundcnt!=nil {
+								*foundcnt += 1
+							}
 						} else {
-							disearchCheckFileContent(srcfp, contentregexre, ffs, fssize, fsmodtime, cntfound, bprint_found_path)
+							disearchCheckFileContent(srcfp, contentregexre, foundfiles, foundfilesizes, foundfileimes, foundcnt, print_found_path)
 						}
 					}
 				}
 			}
 		}
 	}
+	return nil
 }
-func disearchCheckFileContent(src string, ttre *regexp.Regexp, ffs *[]string, fssize *[]int64, fsmodtime *[]int64, cntfound *int, bprint_found_path bool) bool {
+func disearchCheckFileContent(src string, ttre *regexp.Regexp, foundfiles *[]string, foundfilesizes *[]int64, foundfileimes *[]int64, foundcnt *int, print_found_path bool) bool {
 	oldrmpushf, oldrmpushferr := os.OpenFile(src, os.O_RDONLY, 0666)
 	if oldrmpushferr == nil {
 		endpos, _ := oldrmpushf.Seek(0, os.SEEK_END)
@@ -30854,20 +35673,22 @@ func disearchCheckFileContent(src string, ttre *regexp.Regexp, ffs *[]string, fs
 				}
 				if len(ttre.FindAllSubmatchIndex(readbuf[:readlen], 1)) > 0 {
 					stdpa := pastd(src)
-					if bprint_found_path {
-						dpr(stdpa)
+					if print_found_path {
+						pr(stdpa)
 					}
-					if ffs != nil {
-						*ffs = append(*ffs, stdpa)
+					if foundfiles != nil {
+						*foundfiles = append(*foundfiles, stdpa)
 						fst, _ := oldrmpushf.Stat()
-						if fssize != nil {
-							*fssize = append(*fssize, fst.Size())
+						if foundfilesizes != nil {
+							*foundfilesizes = append(*foundfilesizes, fst.Size())
 						}
-						if fsmodtime != nil {
-							*fsmodtime = append(*fsmodtime, fst.ModTime().Unix())
+						if foundfileimes != nil {
+							*foundfileimes = append(*foundfileimes, fst.ModTime().Unix())
 						}
 					}
-					*cntfound += 1
+					if foundcnt!=nil {
+						*foundcnt += 1
+					}
 					return true
 				}
 			}
@@ -30883,15 +35704,18 @@ func disearchCheckFileContent(src string, ttre *regexp.Regexp, ffs *[]string, fs
 
 // copy dir
 func dicp(srcroot, tarroot string) error {
-	return dicpi(srcroot, srcroot, tarroot, tzero(), tmax(), 0, dma, nil, nil, nil, nil)
+	return dicpf(srcroot, srcroot, tarroot, tmzero(), tmmax(), 0, i8max, nil, nil, nil, nil)
 }
 
 // copy dir with filter;
-func dicpi(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin, smax int64, dealfilecnt, foundcnt *int, pathregexre, contentregexre *regexp.Regexp) (er error) {
+func dicpf(srcroot, srccurdir, tarroot string, tmmin, tmmax time.Time, smin, smax int64, dealfilecnt, foundcnt *int, pathregexre, contentregexre *regexp.Regexp) (er error) {
 	srcroot = distd(srcroot)
-	curssrcdir = distd(curssrcdir)
+	srccurdir = distd(srccurdir)
 	tarroot = distd(tarroot)
-	srcsubs, subse := os.ReadDir(curssrcdir)
+	if srccurdir == tarroot {
+		return nil
+	}
+	srcsubs, subse := os.ReadDir(srccurdir)
 	if subse != nil {
 		wpr("os.ReadDir error", subse)
 		er = subse
@@ -30906,7 +35730,7 @@ func dicpi(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin, sm
 			continue
 		}
 		if subfi.IsDir() {
-			er2 := dicpi(srcroot, curssrcdir+subfi.Name()+"/", tarroot, tmmin, tmmax, smin, smax, dealfilecnt, foundcnt, pathregexre, contentregexre)
+			er2 := dicpf(srcroot, srccurdir+subfi.Name()+"/", tarroot, tmmin, tmmax, smin, smax, dealfilecnt, foundcnt, pathregexre, contentregexre)
 			if er2 != nil {
 				er = er
 			}
@@ -30915,7 +35739,7 @@ func dicpi(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin, sm
 				*dealfilecnt += 1
 			}
 			if dinfo.Size() >= smin && dinfo.Size() <= smax && dinfo.ModTime().After(tmmin) && dinfo.ModTime().Before(tmmax) {
-				srcfp := curssrcdir + subfi.Name()
+				srcfp := srccurdir + subfi.Name()
 				if pathregexre == nil || pathregexre != nil && pathregexre.MatchString(srcfp) {
 					if contentregexre == nil {
 						tarfp := tarroot + srcfp[len(srcroot):]
@@ -30947,30 +35771,18 @@ func dicpi(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin, sm
 func dimv(dirsrc, dirtar string) error {
 	dirsrc = distd(dirsrc)
 	dirtar = distd(dirtar)
-	re := os.Rename(dirsrc, dirtar)
-	if re == nil {
-		return nil
-	}
-	if die(dirtar) {
-		return re
-	}
-	if dirsrc == dirtar {
-		return nil
-	}
-	dicpe := dicp(dirsrc, dirtar)
-	if dicpe == nil {
-		return os.RemoveAll(dirsrc)
-	} else {
-		return dicpe
-	}
+	return dimvf(dirsrc, dirsrc, dirtar, tmzero(), tmmax(), 0, i8max, nil, nil, nil, nil)
 }
 
-// dir move inner
-func dimvi(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin, smax int64, rt *time.Time, nowcnt, cntfound *int, pathregexre, contentregexre *regexp.Regexp) (er error) {
+// dir move with filter
+func dimvf(srcroot, srccurdir, tarroot string, tmmin, tmmax time.Time, smin, smax int64, totalcnt, foundcnt *int, pathregexre, contentregexre *regexp.Regexp) (er error) {
 	srcroot = distd(srcroot)
-	curssrcdir = distd(curssrcdir)
+	srccurdir = distd(srccurdir)
 	tarroot = distd(tarroot)
-	srcsubs, subse := os.ReadDir(curssrcdir)
+	if srccurdir == tarroot {
+		return nil
+	}
+	srcsubs, subse := os.ReadDir(srccurdir)
 	if subse != nil {
 		er = subse
 	}
@@ -30984,19 +35796,15 @@ func dimvi(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin, sm
 			er = dinfoe
 			continue
 		}
-		if time.Now().UnixMilli()-rt.UnixMilli() > 3000 {
-			*rt = time.Now()
-			//fmt.Println("Search Dir", *cntfound, *nowcnt, curssrcdir, dinfo.Name())
-		}
 		if subfi.IsDir() {
-			er2 := dimvi(srcroot, curssrcdir+subfi.Name()+"/", tarroot, tmmin, tmmax, smin, smax, rt, nowcnt, cntfound, pathregexre, contentregexre)
+			er2 := dimvf(srcroot, srccurdir+subfi.Name()+"/", tarroot, tmmin, tmmax, smin, smax, totalcnt, foundcnt, pathregexre, contentregexre)
 			if er2 != nil {
 				er = er2
 			}
 		} else {
-			*nowcnt += 1
+			*totalcnt += 1
 			if dinfo.Size() >= smin && dinfo.Size() <= smax && dinfo.ModTime().After(tmmin) && dinfo.ModTime().Before(tmmax) {
-				srcfp := curssrcdir + subfi.Name()
+				srcfp := srccurdir + subfi.Name()
 				if pathregexre == nil || pathregexre != nil && pathregexre.MatchString(srcfp) {
 					if contentregexre == nil {
 						tarfp := tarroot + srcfp[len(srcroot):]
@@ -31006,20 +35814,526 @@ func dimvi(srcroot, curssrcdir, tarroot string, tmmin, tmmax time.Time, smin, sm
 								er = er2
 							}
 						}
-						*cntfound += 1
+						if foundcnt!=nil {
+							*foundcnt += 1
+						}
 					} else {
 						tarfp := tarroot + srcfp[len(srcroot):]
 						er2 := fimvctrx(srcfp, tarfp, contentregexre)
 						if er2 != nil {
 							er = er2
 						}
-						*cntfound += 1
+						if foundcnt!=nil {
+							*foundcnt += 1
+						}
 					}
 				}
 			}
 		}
 	}
 	return er
+}
+
+//dir backup with filter
+func dibk(srcroot, tarroot string, bimerge, contentcheck, overwritenewer, deletenotexists, backuponlyexists bool,exclude_regex string) (out error) {
+	var exclude_regexr *regexp.Regexp
+	if exclude_regex!="" {
+		exclude_regexr=regexp.MustCompile(exclude_regex)
+	}
+	if bimerge==false {
+		//备份源目录到目标目录
+		er:=dibkf(srcroot, srcroot, tarroot , contentcheck, overwritenewer, backuponlyexists ,exclude_regexr)
+		if er!=nil {
+			return er
+		}
+		//清楚源目录中没有目标目录中有的文件
+		if deletenotexists {
+			er=dirmne(srcroot, tarroot, tarroot)
+			if er!=nil {
+				return er
+			}
+		}
+		return er
+	} else {
+		//备份源目录到目标目录
+		er:=dibkf(srcroot, srcroot, tarroot , contentcheck, false, backuponlyexists ,exclude_regexr)
+		if er!=nil {
+			return er
+		}
+		//备份目标目录到源目录
+		er=dibkf(tarroot,tarroot, srcroot , contentcheck, false, backuponlyexists ,exclude_regexr)
+		if er!=nil {
+			return er
+		}
+		return er
+	}
+}
+
+//dir remove source have target not have
+func dirmne(srcroot, tarroot, tarcurdir string) (er error) {
+	srcroot=distd(srcroot)
+	tarcurdir=distd(tarcurdir)
+	tarroot=distd(tarroot)
+	if srcroot == tarroot {
+		return nil
+	}
+	tarsubs, subse := os.ReadDir(tarroot)
+	if subse != nil {
+		er = subse
+	}
+	for _, subfi := range tarsubs {
+		if subfi.Name() == "." || subfi.Name() == ".." {
+			continue
+		}
+		dinfo, dinfoe := subfi.Info()
+		if dinfoe != nil {
+			dpr(dinfoe)
+			er = dinfoe
+			continue
+		}
+		if subfi.IsDir() {
+			tardir:=distd(tarcurdir+dinfo.Name()+"/")
+			srcdir:=srcroot+tardir[len(tarroot):]
+			if die(srcdir)==false {
+				rme:=os.RemoveAll(tardir)
+				if rme!=nil {
+					pr("删除目录错误",rme,tardir)
+				}
+			}
+			er2:=dirmne(srcroot, tarroot, tardir)
+			if er2 != nil {
+				er = er2
+			}
+		} else {
+			tarfile:=fistd(tarcurdir+dinfo.Name())
+			srcfile:=srcroot+tarfile[len(tarroot):]
+			if fie(srcfile)==false {
+				rme:=os.Remove(tarfile)
+				if rme!=nil {
+					pr("删除目录错误",rme,tarfile)
+				}
+			}
+		}
+	}
+	return er
+}
+
+//dir backup with filter
+func dibkf(srcroot, srccurdir, tarroot string, contentcheck, overwritenewer, backuponlyexists bool,exclude_regex *regexp.Regexp) (er error) {
+	srcroot=distd(srcroot)
+	srccurdir=distd(srccurdir)
+	tarroot=distd(tarroot)
+	if srccurdir == tarroot {
+		return nil
+	}
+	srcsubs, subse := os.ReadDir(srccurdir)
+	if subse != nil {
+		er = subse
+	}
+	for _, subfi := range srcsubs {
+		if subfi.Name() == "." || subfi.Name() == ".." {
+			continue
+		}
+		dinfo, dinfoe := subfi.Info()
+		if dinfoe != nil {
+			dpr(dinfoe)
+			er = dinfoe
+			continue
+		}
+		if subfi.IsDir() {
+			srcdir:=distd(srccurdir+dinfo.Name()+"/")
+			if exclude_regex==nil || exclude_regex.MatchString(srcdir)==false {
+				tardir:=tarroot+srcdir[len(srcroot):]
+				if !die(tardir) {
+					os.Mkdir(tardir,0666)
+					os.Chtimes(tardir, time.Unix(dinfo.ModTime().Unix(), 0), time.Unix(dinfo.ModTime().Unix(), 0))
+				} else if dimt(tardir).Unix()<dimt(srcdir).Unix() {
+					os.Chtimes(tardir, time.Unix(dinfo.ModTime().Unix(), 0), time.Unix(dinfo.ModTime().Unix(), 0))
+				}
+				er2:=dibkf(srcroot, srcdir, tarroot, contentcheck, overwritenewer, backuponlyexists, exclude_regex)
+				if er2 != nil {
+					er = er2
+				}
+			}
+		} else {
+			srcfile:=fistd(srccurdir+dinfo.Name())
+			if exclude_regex==nil || exclude_regex.MatchString(srcfile)==false {
+				tarfile:=tarroot+srcfile[len(srcroot):]
+				tarst,ste:=os.Stat(tarfile)
+				if backuponlyexists {
+					if fie(tarfile) {
+						if tarst.ModTime().Unix()>dinfo.ModTime().Unix() {
+							if overwritenewer {
+								fibk(srcfile,tarfile)
+							}
+						}else if tarst.Size()!=dinfo.Size() || tarst.ModTime().Unix()<dinfo.ModTime().Unix() {
+							fibk(srcfile,tarfile)
+						} else if contentcheck {
+							if dinfo.Size()<64*1024*1024 {
+								if fisha1(srcfile)!=fisha1(tarfile) {
+									fibk(srcfile,tarfile)
+								}
+							} else {
+								bke:=fibk(srcfile,tarfile)
+								if bke!=nil {
+									pr("文件备份错误, 源文件",srcfile, "到", tarfile)
+								}
+							}
+						}
+					}
+				}else{
+					if ste!=nil {
+						fibk(srcfile,tarfile)
+					} else {
+						if tarst.ModTime().Unix()>dinfo.ModTime().Unix() {
+							if overwritenewer {
+								fibk(srcfile,tarfile)
+							}
+						}else if tarst.Size()!=dinfo.Size() || tarst.ModTime().Unix()<dinfo.ModTime().Unix() {
+							fibk(srcfile,tarfile)
+						} else if contentcheck {
+							if dinfo.Size()<64*1024*1024 {
+								if fisha1(srcfile)!=fisha1(tarfile) {
+									fibk(srcfile,tarfile)
+								}
+							} else {
+								bke:=fibk(srcfile,tarfile)
+								if bke!=nil {
+									pr("文件备份错误, 源文件",srcfile, "到", tarfile)
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return er
+}
+
+//file backup with content compare
+func fibkc(src, target string) (er error) {
+	if src == target {
+		wpr("source target are same", src, target)
+		return errors.New("备份文件路径相同")
+	}
+	target = strings.Replace(target, "\\", "/", -1)
+	oldrmpushf, oldrmpushferr := os.OpenFile(src, os.O_RDONLY, 0666)
+	if oldrmpushferr == nil {
+		defer oldrmpushf.Close()
+		targetdir := target[:strings.LastIndex(target, "/")]
+		if strings.LastIndex(target, "/") != -1 {
+			os.MkdirAll(targetdir, 0666)
+		}
+		startt := time.Now()
+		tarfdir := targetdir
+		os.MkdirAll(tarfdir, 0666)
+		compactrmpushf, compactrmpushfe := os.OpenFile(target+"", os.O_CREATE|os.O_RDWR, 0666)
+		if compactrmpushfe != nil {
+			wpr("open target for write error", target)
+			return compactrmpushfe
+		}
+		endpos, _ := oldrmpushf.Seek(0, os.SEEK_END)
+		if endpos > 0 {
+			readbuf := make([]byte, 2*1024*1024)
+			readbuf2 := make([]byte, 2*1024*1024)
+			oldrmpushf.Seek(0, os.SEEK_SET)
+			compactrmpushf.Seek(0, os.SEEK_SET)
+			totalcp := 0
+			oldrdfail := false
+			for i := int64(0); i < endpos; {
+				readlen := int64(len(readbuf))
+				if i+readlen > endpos {
+					readlen = endpos - i
+				}
+				rdoklen, readerr := oldrmpushf.Read(readbuf[:readlen])
+				if readerr != nil {
+					compactrmpushf.Close()
+					oldrmpushf.Close()
+					os.Remove(target + ".wubak")
+					return readerr
+				}
+				if oldrdfail == false {
+					oldrdn, readerr2 := compactrmpushf.Read(readbuf2[:rdoklen])
+					if readerr2 != nil {
+						oldrdfail = true
+					} else {
+						if zcmp(readbuf[:rdoklen], readbuf2[:oldrdn]) == 0 {
+							i += i8(rdoklen)
+							totalcp += int(rdoklen)
+							if time.Now().Unix()-startt.Unix() >= 8 {
+								startt = time.Now()
+								dpr("Same content", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
+								totalcp = 0
+							}
+							continue
+						}
+					}
+					if oldrdn != 0 {
+						compactrmpushf.Seek(int64(-oldrdn), os.SEEK_CUR)
+					}
+				}
+				_, we := compactrmpushf.Write(readbuf[:readlen])
+				if we != nil {
+					compactrmpushf.Close()
+					wpr("Write target error", target)
+					return we
+				}
+				i += readlen
+				totalcp += int(readlen)
+				if time.Now().Unix()-startt.Unix() >= 8 {
+					startt = time.Now()
+					dpr("BackupFile", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
+					totalcp = 0
+				}
+			}
+		}
+		compactrmpushf.Truncate(endpos)
+		compactrmpushf.Close()
+		srcfst, srcfste := oldrmpushf.Stat()
+		os.Rename(target+".wubak", target)
+		if srcfste == nil {
+			os.Chtimes(target, time.Unix(srcfst.ModTime().Unix(), 0), time.Unix(srcfst.ModTime().Unix(), 0))
+		}
+		return nil
+	} else {
+		return oldrmpushferr
+	}
+}
+
+//file backup
+func fibk(srcfile, tarfile string) (er error) {
+	if srcfile == tarfile {
+		return errors.New("错误:备份路径相同,"+srcfile)
+	}
+	srcst,srcste:=os.Stat(srcfile)
+	if srcste==nil {
+		if srcst.Size()<=64*1024*1024 {
+			oldrmpushf, oldrmpushferr := os.OpenFile(srcfile, os.O_RDONLY, 0666)
+			if oldrmpushferr == nil {
+				defer oldrmpushf.Close()
+				targetdir := tarfile[:strings.LastIndex(tarfile, "/")]
+				if strings.LastIndex(tarfile, "/") != -1 {
+					os.MkdirAll(targetdir, 0666)
+				}
+				startt := time.Now()
+				tarfdir := targetdir
+				os.MkdirAll(tarfdir, 0666)
+				compactrmpushf, compactrmpushfe := os.OpenFile(tarfile+".wubak", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
+				if compactrmpushfe != nil {
+					wpr("open target for write error", tarfile)
+					return compactrmpushfe
+				}
+				endpos, _ := oldrmpushf.Seek(0, os.SEEK_END)
+				if endpos > 0 {
+					readbuf := make([]byte, 4*1024*1024)
+					oldrmpushf.Seek(0, os.SEEK_SET)
+					totalcp := 0
+					for i := int64(0); i < endpos; {
+						readlen := int64(len(readbuf))
+						if i+readlen > endpos {
+							readlen = endpos - i
+						}
+						_, readerr := oldrmpushf.Read(readbuf[:readlen])
+						if readerr != nil {
+							compactrmpushf.Close()
+							oldrmpushf.Close()
+							os.Remove(tarfile + ".wubak")
+							return readerr
+						}
+						_, we := compactrmpushf.Write(readbuf[:readlen])
+						if we != nil {
+							wpr("Write target error", tarfile)
+							return we
+						}
+						i += readlen
+						totalcp += int(readlen)
+						if time.Now().Unix()-startt.Unix() >= 8 {
+							startt = time.Now()
+							fmt.Println("BackupFile", srcfile, "to", tarfile, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
+							totalcp = 0
+						}
+					}
+				}
+				compactrmpushf.Close()
+				srcfst, srcfste := oldrmpushf.Stat()
+				os.Rename(tarfile+".wubak", tarfile)
+				if srcfste == nil {
+					os.Chtimes(tarfile, time.Unix(srcfst.ModTime().Unix(), 0), time.Unix(srcfst.ModTime().Unix(), 0))
+				}
+				return nil
+			} else {
+				return oldrmpushferr
+			}
+		} else {
+			return fibkc(srcfile,tarfile)
+		}
+	} else {
+		return srcste
+	}
+}
+
+//file backup with content compare and calculate sha1
+func fibkcc1(src, target string, bcheck bool) (srcsha1 string, bok bool) {
+	if src == target {
+		wpr("source target are same", src, target)
+		return "", false
+	}
+	target = strings.Replace(target, "\\", "/", -1)
+	oldrmpushf, oldrmpushferr := os.OpenFile(src, os.O_RDONLY, 0666)
+	srca := sha1.New()
+	if oldrmpushferr == nil {
+		defer oldrmpushf.Close()
+		targetdir := target[:strings.LastIndex(target, "/")]
+		if strings.LastIndex(target, "/") != -1 {
+			os.MkdirAll(targetdir, 0666)
+		}
+		startt := time.Now()
+		tarfdir := targetdir
+		os.MkdirAll(tarfdir, 0666)
+		compactrmpushf, compactrmpushfe := os.OpenFile(target+"", os.O_CREATE|os.O_RDWR, 0666)
+		if compactrmpushfe != nil {
+			wpr("open target for write error", target)
+			return "", false
+		}
+		endpos, _ := oldrmpushf.Seek(0, os.SEEK_END)
+		if endpos > 0 {
+			readbuf := make([]byte, 2*1024*1024)
+			readbuf2 := make([]byte, 2*1024*1024)
+			oldrmpushf.Seek(0, os.SEEK_SET)
+			compactrmpushf.Seek(0, os.SEEK_SET)
+			totalcp := 0
+			oldrdfail := false
+			for i := int64(0); i < endpos; {
+				readlen := int64(len(readbuf))
+				if i+readlen > endpos {
+					readlen = endpos - i
+				}
+				rdoklen, readerr := oldrmpushf.Read(readbuf[:readlen])
+				if readerr != nil {
+					compactrmpushf.Close()
+					oldrmpushf.Close()
+					os.Remove(target + ".wubak")
+					return "", false
+				}
+				if bcheck {
+					srca.Write(readbuf[:readlen]) //hash
+				}
+				if oldrdfail == false {
+					oldrdn, readerr2 := compactrmpushf.Read(readbuf2[:rdoklen])
+					if readerr2 != nil {
+						oldrdfail = true
+					} else {
+						if zcmp(readbuf[:rdoklen], readbuf2[:oldrdn]) == 0 {
+							i += i8(rdoklen)
+							totalcp += int(rdoklen)
+							if time.Now().Unix()-startt.Unix() >= 8 {
+								startt = time.Now()
+								dpr("Same content", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
+								totalcp = 0
+							}
+							continue
+						}
+					}
+					if oldrdn != 0 {
+						compactrmpushf.Seek(int64(-oldrdn), os.SEEK_CUR)
+					}
+				}
+				_, we := compactrmpushf.Write(readbuf[:readlen])
+				if we != nil {
+					compactrmpushf.Close()
+					wpr("Write target error", target)
+					return "", false
+				}
+				i += readlen
+				totalcp += int(readlen)
+				if time.Now().Unix()-startt.Unix() >= 8 {
+					startt = time.Now()
+					dpr("BackupFile", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
+					totalcp = 0
+				}
+			}
+		}
+		compactrmpushf.Truncate(endpos)
+		compactrmpushf.Close()
+		srcfst, srcfste := oldrmpushf.Stat()
+		os.Rename(target+".wubak", target)
+		if srcfste == nil {
+			os.Chtimes(target, time.Unix(srcfst.ModTime().Unix(), 0), time.Unix(srcfst.ModTime().Unix(), 0))
+		}
+		return hex.EncodeToString(srca.Sum(nil)), true
+	} else {
+		return "", false
+	}
+}
+
+//file backup calculate file sha1
+func fibkc1(src, target string, bcheck bool) (srcsha1 string, bok bool) {
+	if src == target {
+		wpr("source target are same", src, target)
+		return "", false
+	}
+	target = strings.Replace(target, "\\", "/", -1)
+	oldrmpushf, oldrmpushferr := os.OpenFile(src, os.O_RDONLY, 0666)
+	srca := sha1.New()
+	if oldrmpushferr == nil {
+		defer oldrmpushf.Close()
+		targetdir := target[:strings.LastIndex(target, "/")]
+		if strings.LastIndex(target, "/") != -1 {
+			os.MkdirAll(targetdir, 0666)
+		}
+		startt := time.Now()
+		tarfdir := targetdir
+		os.MkdirAll(tarfdir, 0666)
+		compactrmpushf, compactrmpushfe := os.OpenFile(target+".wubak", os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0666)
+		if compactrmpushfe != nil {
+			wpr("open target for write error", target)
+			return "", false
+		}
+		endpos, _ := oldrmpushf.Seek(0, os.SEEK_END)
+		if endpos > 0 {
+			readbuf := make([]byte, 4*1024*1024)
+			oldrmpushf.Seek(0, os.SEEK_SET)
+			totalcp := 0
+			for i := int64(0); i < endpos; {
+				readlen := int64(len(readbuf))
+				if i+readlen > endpos {
+					readlen = endpos - i
+				}
+				_, readerr := oldrmpushf.Read(readbuf[:readlen])
+				if readerr != nil {
+					compactrmpushf.Close()
+					oldrmpushf.Close()
+					os.Remove(target + ".wubak")
+					return "", false
+				}
+				if bcheck {
+					srca.Write(readbuf[:readlen])
+				}
+				_, we := compactrmpushf.Write(readbuf[:readlen])
+				if we != nil {
+					wpr("Write target error", target)
+					return "", false
+				}
+				i += readlen
+				totalcp += int(readlen)
+				if time.Now().Unix()-startt.Unix() >= 8 {
+					startt = time.Now()
+					fmt.Println("BackupFile", src, "to", target, "percent", float64(i)/float64(endpos)*100, "%", "speed", float64(totalcp)/(1024*1024)/30, "M/S")
+					totalcp = 0
+				}
+			}
+		}
+		compactrmpushf.Close()
+		srcfst, srcfste := oldrmpushf.Stat()
+		os.Rename(target+".wubak", target)
+		if srcfste == nil {
+			os.Chtimes(target, time.Unix(srcfst.ModTime().Unix(), 0), time.Unix(srcfst.ModTime().Unix(), 0))
+		}
+		return hex.EncodeToString(srca.Sum(nil)), true
+	} else {
+		return "", false
+	}
 }
 
 // file copy with pre content=ct regex test
@@ -31090,10 +36404,13 @@ func ficpctrx(src, target string, precttrx *regexp.Regexp) error {
 		if srcfste == nil {
 			er := os.Chtimes(target+".wutemp", time.Unix(srcfst.ModTime().Unix(), 0), time.Unix(srcfst.ModTime().Unix(), 0))
 			if er != nil {
-				wpr("修改文件时间失败", target+".wutemp")
+				wpr("修改文件时间失败", target+".wutemp", er)
 			}
 		}
-		os.Rename(target+".wutemp", target)
+		rene := os.Rename(target+".wutemp", target)
+		if rene != nil {
+			pl("文件复制错误", rene)
+		}
 		return nil
 	} else {
 		return e("源文件没有打开")
@@ -31175,11 +36492,13 @@ func fimvctrx(src, target string, ttre *regexp.Regexp) (er error) {
 		if srcfste == nil {
 			chte := os.Chtimes(target+".wutemp", time.Unix(srcfst.ModTime().Unix(), 0), time.Unix(srcfst.ModTime().Unix(), 0))
 			if chte != nil {
+				pl("修改文件时间失败", chte)
 				er = chte
 			}
 		}
 		ore := os.Rename(target+".wutemp", target)
 		if ore != nil {
+			pl("重命名文件失败", ore)
 			er = ore
 		}
 		return er
@@ -31340,7 +36659,7 @@ func zcombi(as ...any) (bs []byte) {
 		case []byte:
 			bs = append(bs, v...)
 		case string:
-			bs = append(bs, z(v)...)
+			bs = append(bs, U1(v)...)
 		case [][]byte:
 			bs = append(bs, bytes.Join(v, []byte{})...)
 		default:
@@ -31355,7 +36674,7 @@ func zjoin(va [][]byte, sep any) (out []byte) {
 	case byte:
 		return bytes.Join(va, []byte{se})
 	case rune:
-		return bytes.Join(va, z(string([]rune{se})))
+		return bytes.Join(va, U1(string([]rune{se})))
 	case []byte:
 		return bytes.Join(va, se)
 	default:
@@ -31638,7 +36957,7 @@ func smfree[T any](buf []T) {
 	// 	panic("pool have error",tn(a))
 	// }
 	pool.Put(buf[:cap(buf)])
-	tp.(*slicepool).size -= d(cap(buf) * I(unsafe.Sizeof([1]T{})))
+	tp.(*slicepool).size -= i8(cap(buf) * I(unsafe.Sizeof([1]T{})))
 	tp.(*slicepool).mu.Unlock()
 }
 
@@ -31658,7 +36977,7 @@ func smmake[T any](siz int) []T {
 	}
 	buf := pool.Get().([]T)
 	//delete(tp.(*slicepool), poiu(buf))
-	tp.(*slicepool).size += d(cap(buf) * I(unsafe.Sizeof([1]T{})))
+	tp.(*slicepool).size += i8(cap(buf) * I(unsafe.Sizeof([1]T{})))
 	tp.(*slicepool).mu.Unlock()
 	buf = buf[:siz]
 	return buf
@@ -31681,7 +37000,7 @@ func smmakeinit[T any](siz, inisiz int) []T {
 	}
 	buf := pool.Get().([]T)
 	//delete(tp.(*slicepool), poiu(buf))
-	tp.(*slicepool).size += d(cap(buf) * I(unsafe.Sizeof([1]T{})))
+	tp.(*slicepool).size += i8(cap(buf) * I(unsafe.Sizeof([1]T{})))
 	tp.(*slicepool).mu.Unlock()
 	if inisiz >= 0 {
 		for i := 0; i < inisiz; i += 1 {
@@ -31713,7 +37032,7 @@ func smmakestep[T any](siz, step int) []T {
 	}
 	buf := pool.Get().([]T)
 	//delete(tp.(*slicepool)., poiu(buf))
-	tp.(*slicepool).size += d(cap(buf) * I(unsafe.Sizeof([1]T{})))
+	tp.(*slicepool).size += i8(cap(buf) * I(unsafe.Sizeof([1]T{})))
 	tp.(*slicepool).mu.Unlock()
 	buf = buf[:siz]
 	return buf
@@ -31751,8 +37070,36 @@ func cb(n, m int) int {
 	return int(rl)
 }
 
-// arrage items do func
-func agdo[T any](do func(vals ...T) error, n int, vals ...T) error {
+// 乘法原理, mulplicative priciple
+func mpdo[T any](do func(vals ...T) error, vals ...[]T) (out error) {
+	pos := make([]i4, len(vals))
+	for {
+		vs := []T{}
+		for i := 0; i < len(pos); i += 1 {
+			vs = append(vs, vals[i][pos[i]])
+		}
+		er := do(vs...)
+		if er != nil {
+			return er
+		}
+		for i := len(pos) - 1; i >= 0; i -= 1 {
+			if i == 0 && pos[i]+1 == li4(vals[0]) {
+				goto end
+			}
+			if pos[i]+1 < li4(vals[i]) {
+				pos[i] += 1
+				break
+			} else {
+				pos[i] = 0
+			}
+		}
+	}
+end:
+	return out
+}
+
+// 排列原理, arrage priciple items do func
+func apdo[T any](do func(vals ...T) error, n int, vals ...T) error {
 	if n <= 0 || len(vals) == 0 || n > len(vals) {
 		return e("permutation number or values length less than number error", n)
 	}
@@ -31788,8 +37135,8 @@ func agdo[T any](do func(vals ...T) error, n int, vals ...T) error {
 	return nil
 }
 
-// combine items do func
-func cbdo[T any](do func(vals ...T) error, n int, vals ...T) error {
+// 组合原理, combine priciple items do func
+func cpdo[T any](do func(vals ...T) error, n int, vals ...T) error {
 	if n <= 0 || len(vals) == 0 || n > len(vals) {
 		return e("combine number or values length less than number error", n)
 	}
@@ -31827,10 +37174,10 @@ func Ibis(v I) string {
 func Ubis(v U) string {
 	return fmt.Sprintf("%b", v)
 }
-func dbis(v d) string {
+func dbis(v i8) string {
 	return fmt.Sprintf("%b", v)
 }
-func ubis(v u) string {
+func ubis(v u8) string {
 	return fmt.Sprintf("%b", v)
 }
 
@@ -31856,7 +37203,7 @@ func Ubims(v U) string {
 	}
 	return string(out)
 }
-func dbims(v d) string {
+func dbims(v i8) string {
 	out := []byte{}
 	for i := 63; i >= 0; i -= 1 {
 		if v&(1<<i) != 0 {
@@ -31867,7 +37214,7 @@ func dbims(v d) string {
 	}
 	return string(out)
 }
-func ubims(v u) string {
+func ubims(v u8) string {
 	out := []byte{}
 	for i := 63; i >= 0; i -= 1 {
 		if v&(1<<i) != 0 {
@@ -31961,7 +37308,7 @@ func join[T any](vs ...any) (o []T) {
 }
 
 // bytes end lf number set
-func zedlfset(v z, n int) (o z) {
+func zedlfset(v U1, n int) (o U1) {
 	lfcnt := 0
 	for i := 0; i < len(v); i += 1 {
 		if v[i] == '\n' {
@@ -31979,7 +37326,7 @@ func zedlfset(v z, n int) (o z) {
 func abis(a any, start, end int) (out s) {
 	return s(abiz(a, start, end))
 }
-func abiz(a any, start, end int) (out z) {
+func abiz(a any, start, end int) (out U1) {
 	switch v := a.(type) {
 	case int:
 		for i := end - 1; i >= 0; i -= 1 {
@@ -32116,7 +37463,7 @@ func abiz(a any, start, end int) (out z) {
 }
 
 // bit string to uint64
-func bisu(a s) (out u) {
+func bisu(a s) (out u8) {
 	for i := 0; i < len(a); i += 1 {
 		if a[i] == '1' {
 			out |= 1 << (len(a) - i - 1)
@@ -32126,7 +37473,7 @@ func bisu(a s) (out u) {
 }
 
 // bit string to int64; ball 表示是否是全二进制位, 是全部是时第一位是1表示负数;
-func bisd(a s, bsign bool) (out d) {
+func bisd(a s, bsign bool) (out i8) {
 	for i := 0; i < len(a); i += 1 {
 		if bsign && i == 0 && a[i] == '1' {
 			for j := 64 - len(a); j < 64; j += 1 {
@@ -32142,7 +37489,7 @@ func bisd(a s, bsign bool) (out d) {
 }
 
 // int64 sign by bit count
-func dsin(v d, n int) (out d) {
+func dsin(v i8, n int) (out i8) {
 	if v&(1<<(n-1)) != 0 {
 		for j := 64 - n; j < 64; j += 1 {
 			v |= 1 << j
@@ -32185,7 +37532,7 @@ func bonum[T Number](a bool) T {
 
 // number slice to string bytes
 func NumSliceSZ(a any) []byte {
-	var spr z
+	var spr U1
 	switch a.(type) {
 	case []string:
 		spr = append(spr, zpslint[string](a)...)
@@ -32238,7 +37585,7 @@ func NumSliceSZ(a any) []byte {
 }
 
 // bytes print slice not type
-func zpslint[T any](a any) (out z) {
+func zpslint[T any](a any) (out U1) {
 	switch av := a.(type) {
 	case []T:
 		out = append(out, []byte("{")...)
@@ -32319,7 +37666,7 @@ func zpslint[T any](a any) (out z) {
 		}
 		out = append(out, []byte("}")...)
 	default:
-		return z(fmt.Sprintf("%#v", a))
+		return U1(fmt.Sprintf("%#v", a))
 	}
 	return out
 }
@@ -32351,12 +37698,12 @@ func DateWithTagToUTCSecs(year, month, day uint64, utctag byte) (uint64, error) 
 	if isLeap(year) {
 		md = monthDays[1]
 	}
-	if day < 1 || day > u(md[month-1]) {
+	if day < 1 || day > u8(md[month-1]) {
 		return 0, fmt.Errorf("日期非法")
 	}
 	var totalDays uint64 = 0
 	// 1. 累加 1970 ~ year-1 年的总天数
-	for y := u(1970); y < year; y++ {
+	for y := u8(1970); y < year; y++ {
 		if isLeap(y) {
 			totalDays += 366
 		} else {
@@ -32364,7 +37711,7 @@ func DateWithTagToUTCSecs(year, month, day uint64, utctag byte) (uint64, error) 
 		}
 	}
 	// 2. 累加当年 1月 ~ month-1 月的天数
-	for m := u0; m < month-1; m++ {
+	for m := u8(0); m < month-1; m++ {
 		totalDays += uint64(md[m])
 	}
 	// 3. 加上日期（日期从1开始，当天0点不加当天整天）
@@ -32387,12 +37734,12 @@ func UTCDateToUTCSecs(year, month, day uint64) (uint64, error) {
 	if isLeap(year) {
 		md = monthDays[1]
 	}
-	if day < 1 || day > u(md[month-1]) {
+	if day < 1 || day > u8(md[month-1]) {
 		return 0, fmt.Errorf("日期非法")
 	}
 	var totalDays uint64 = 0
 	// 1. 累加 1970 ~ year-1 年的总天数
-	for y := u(1970); y < year; y++ {
+	for y := u8(1970); y < year; y++ {
 		if isLeap(y) {
 			totalDays += 366
 		} else {
@@ -32400,7 +37747,7 @@ func UTCDateToUTCSecs(year, month, day uint64) (uint64, error) {
 		}
 	}
 	// 2. 累加当年 1月 ~ month-1 月的天数
-	for m := u0; m < month-1; m++ {
+	for m := u8(0); m < month-1; m++ {
 		totalDays += uint64(md[m])
 	}
 	// 3. 加上日期（日期从1开始，当天0点不加当天整天）
@@ -32420,12 +37767,12 @@ func LocalDateToUTCSecs(year, month, day uint64) (uint64, error) {
 	if isLeap(year) {
 		md = monthDays[1]
 	}
-	if day < 1 || day > u(md[month-1]) {
+	if day < 1 || day > u8(md[month-1]) {
 		return 0, fmt.Errorf("日期非法")
 	}
 	var totalDays uint64 = 0
 	// 1. 累加 1970 ~ year-1 年的总天数
-	for y := u(1970); y < year; y++ {
+	for y := u8(1970); y < year; y++ {
 		if isLeap(y) {
 			totalDays += 366
 		} else {
@@ -32433,7 +37780,7 @@ func LocalDateToUTCSecs(year, month, day uint64) (uint64, error) {
 		}
 	}
 	// 2. 累加当年 1月 ~ month-1 月的天数
-	for m := u0; m < month-1; m++ {
+	for m := u8(0); m < month-1; m++ {
 		totalDays += uint64(md[m])
 	}
 	// 3. 加上日期（日期从1开始，当天0点不加当天整天）
@@ -32464,7 +37811,7 @@ func SecsToDate(sec uint64) (year, month, day uint64, week string) {
 	weekIdx := days % 7
 	week = weekMap[weekIdx]
 	// 3. 推算年份
-	y := u(1970)
+	y := u8(1970)
 	for {
 		var yDays int
 		if isLeap(y) {
@@ -32485,11 +37832,11 @@ func SecsToDate(sec uint64) (year, month, day uint64, week string) {
 	if isLeap(year) {
 		md = monthDays[1]
 	}
-	m := u0
+	m := u8(0)
 	for m < 12 {
-		d := uint64(md[m])
-		if days >= d {
-			days -= d
+		mv := uint64(md[m])
+		if days >= mv {
+			days -= mv
 			m++
 		} else {
 			break
@@ -32551,8 +37898,8 @@ func StrUtf16le(v string) (b []byte) {
 	// 1. 按字节数转 uint16
 	vs := utf16.Encode([]rune(v))
 	for _, v := range vs {
-		b = append(b, uu(v))
-		b = append(b, uu(v>>8))
+		b = append(b, u1(v))
+		b = append(b, u1(v>>8))
 	}
 	return b
 }
@@ -32560,8 +37907,8 @@ func StrUtf16be(v string) (b []byte) {
 	// 1. 按字节数转 uint16
 	vs := utf16.Encode([]rune(v))
 	for _, v := range vs {
-		b = append(b, uu(v>>8))
-		b = append(b, uu(v))
+		b = append(b, u1(v>>8))
+		b = append(b, u1(v))
 	}
 	return b
 }
@@ -32632,10 +37979,10 @@ func StrUtf32le(v string) (b []byte) {
 	// 1. 按字节数转 uint16
 	vs := []rune(v)
 	for _, v := range vs {
-		b = append(b, uu(v))
-		b = append(b, uu(v>>8))
-		b = append(b, uu(v>>16))
-		b = append(b, uu(v>>24))
+		b = append(b, u1(v))
+		b = append(b, u1(v>>8))
+		b = append(b, u1(v>>16))
+		b = append(b, u1(v>>24))
 	}
 	return b
 }
@@ -32643,10 +37990,10 @@ func StrUtf32be(v string) (b []byte) {
 	// 1. 按字节数转 uint16
 	vs := []rune(v)
 	for _, v := range vs {
-		b = append(b, uu(v>>24))
-		b = append(b, uu(v>>16))
-		b = append(b, uu(v>>8))
-		b = append(b, uu(v))
+		b = append(b, u1(v>>24))
+		b = append(b, u1(v>>16))
+		b = append(b, u1(v>>8))
+		b = append(b, u1(v))
 	}
 	return b
 }
@@ -32692,11 +38039,11 @@ func fibFast(n int64) uint64 {
 		}
 		a, b := dfs(n >> 1)
 		c := a * (2*b - a)
-		d := a*a + b*b
+		abv := a*a + b*b
 		if n&1 == 1 {
-			return d, c + d
+			return abv, c + abv
 		}
-		return c, d
+		return c, abv
 	}
 	val0, _ := dfs(n)
 	return val0
@@ -32719,16 +38066,16 @@ func fibBig(n int64) *big.Int {
 		twoB.Sub(twoB, a)
 		c := new(big.Int).Mul(a, twoB)
 
-		// d = a² + b²
+		// abv = a² + b²
 		a2 := new(big.Int).Mul(a, a)
 		b2 := new(big.Int).Mul(b, b)
-		d := new(big.Int).Add(a2, b2)
+		abv := new(big.Int).Add(a2, b2)
 
 		if n&1 == 1 {
-			sum := new(big.Int).Add(c, d)
-			return d, sum
+			sum := new(big.Int).Add(c, abv)
+			return abv, sum
 		}
-		return c, d
+		return c, abv
 	}
 	val0, _ := dfs(n)
 	return val0
@@ -32736,7 +38083,7 @@ func fibBig(n int64) *big.Int {
 
 // StieltjesGamma 快速计算第n个斯蒂尔杰斯常数 γₙ
 // 收敛加速，默认精度 1e-12，n ≥ 0
-func StieltjesGamma(n d) float64 {
+func StieltjesGamma(n i8) float64 {
 	if n < 0 {
 		return math.NaN()
 	}
@@ -32980,27 +38327,27 @@ type LogKey[T any] struct {
 
 func OpenLogNumKey[T any](lognumkeypath string) (lk *LogKey) {
 	lk=&LogKey[T]{}
-	f:=openf(lognumkeypath)
-	if f!=nil {
+	fh:=openf(lognumkeypath)
+	if fh!=nil {
 		pos:=0
 		for {
 			var gobdatalen [4]byte
-			n1,rde1:=f.Read(gobdatalen)
+			n1,rde1:=fh.Read(gobdatalen)
 			if rde1==nil {
 				gl:=zu4(gobdatalen)
 				buf:=make([]byte, gl)
-				n2,rde2=f.Read(buf)
+				n2,rde2=fh.Read(buf)
 				if rde2==nil {
 					pos+=n1+n2
 					var rl []T
 					gob.NewDecoder(bytes.NewReader(buf)).Decode(&rl)
 					lk.vals=append(lk.vals, rl...)
 				}else{
-					f.Truncate(pos)
+					fh.Truncate(pos)
 					break
 				}
 			}else{
-				f.Truncate(pos)
+				fh.Truncate(pos)
 				break
 			}
 		}
@@ -33177,18 +38524,18 @@ func htmtxt(htmlsource any) (text []byte) {
 					out_text_u8 = append(out_text_u8, ' ')
 				case "td":
 					out_text_u8 = append(out_text_u8, '\t')
-				case "br", "tr", "p", "div", "li", "table", "address", "article", "aside", "datalist", "option", "dl", "dd", "dt", "form", "h1", "h2", "h3", "h4", "h5", "h6", "hr", "tbody", "select", "textarea", "title", "pre", "footer", "frame", "iframe", "data":
+				case "br", "tr", "p", "div", "li", "table", "address", "article", "aside", "datalist", "option", "dl", "i1", "dt", "form", "h1", "h2", "h3", "h4", "h5", "h6", "hr", "tbody", "select", "textarea", "title", "pre", "footer", "frame", "iframe", "data":
 					out_text_u8 = append(out_text_u8, '\n')
 				case "input":
-					out_text_u8 = append(out_text_u8, z("[input]")...)
+					out_text_u8 = append(out_text_u8, U1("[input]")...)
 				case "submit":
-					out_text_u8 = append(out_text_u8, z("[submit]")...)
+					out_text_u8 = append(out_text_u8, U1("[submit]")...)
 				case "button":
-					out_text_u8 = append(out_text_u8, z("[button]")...)
+					out_text_u8 = append(out_text_u8, U1("[button]")...)
 				}
 			} else {
 				switch string(tagname) {
-				case "br", "tr", "p", "div", "li", "table", "address", "article", "aside", "datalist", "option", "dl", "dd", "dt", "form", "h1", "h2", "h3", "h4", "h5", "h6", "hr", "tbody", "select", "textarea", "title", "pre", "footer", "frame", "iframe", "data":
+				case "br", "tr", "p", "div", "li", "table", "address", "article", "aside", "datalist", "option", "dl", "i1", "dt", "form", "h1", "h2", "h3", "h4", "h5", "h6", "hr", "tbody", "select", "textarea", "title", "pre", "footer", "frame", "iframe", "data":
 					out_text_u8 = append(out_text_u8, '\n')
 				case "a", "span":
 					out_text_u8 = append(out_text_u8, ' ')
@@ -33299,8 +38646,8 @@ func htmtxt(htmlsource any) (text []byte) {
 			out_text_u8 = append(out_text_u8, in_text_u8[i])
 		}
 	}
-	out_text_u8 = regexp.MustCompile("[\r\n]+\\s*[\r\n]+").ReplaceAll(out_text_u8, z("\n"))
-	out_text_u8 = regexp.MustCompile(" {2,}").ReplaceAll(out_text_u8, z(" "))
+	out_text_u8 = regexp.MustCompile("[\r\n]+\\s*[\r\n]+").ReplaceAll(out_text_u8, U1("\n"))
+	out_text_u8 = regexp.MustCompile(" {2,}").ReplaceAll(out_text_u8, U1(" "))
 	return out_text_u8
 }
 
@@ -33362,14 +38709,14 @@ func StringsRemoveLineByStringsLines(lissrc, rmlis []string) (rllines []string) 
 }
 
 type MdcSrcReader struct {
-	f  *os.File
+	fh *os.File
 	rd *bufio.Reader
 }
 
 func NewMdxSourceReader(path string) (mrd *MdcSrcReader) {
 	mrd = &MdcSrcReader{}
-	mrd.f, _ = os.OpenFile(path, os.O_RDONLY, 0666)
-	mrd.rd = bufio.NewReader(mrd.f)
+	mrd.fh, _ = os.OpenFile(path, os.O_RDONLY, 0666)
+	mrd.rd = bufio.NewReader(mrd.fh)
 	return mrd
 }
 
@@ -33398,7 +38745,7 @@ func (mrd *MdcSrcReader) ReadContentText() (ctttext []byte) {
 	return text
 }
 func (mrd *MdcSrcReader) Close() {
-	mrd.f.Close()
+	mrd.fh.Close()
 }
 
 func DictWordsLineLeftSlashToAll(path string) {
@@ -33428,10 +38775,10 @@ func DictWordsLineLeftSlashToAll(path string) {
 		}
 		if len(allwords) == 0 {
 			nf2.Write(tit)
-			nf2.Write(z("\n"))
+			nf2.Write(U1("\n"))
 		} else {
-			nf2.Write(z(strings.Join(allwords, "\n")))
-			nf2.Write(z("\n"))
+			nf2.Write(U1(strings.Join(allwords, "\n")))
+			nf2.Write(U1("\n"))
 		}
 	}
 	nf2.Close()
@@ -33458,7 +38805,7 @@ func hd1(src any) int8 {
 	case string:
 		rl, rle := strconv.ParseInt(v, 16, 64)
 		if rle == nil {
-			return dd(rl)
+			return i1(rl)
 		}
 	default:
 		E("类型错误", tn(src), src)
@@ -33472,7 +38819,7 @@ func hd2(src any) int16 {
 	case string:
 		rl, rle := strconv.ParseInt(v, 16, 64)
 		if rle == nil {
-			return d2(rl)
+			return i2(rl)
 		}
 	default:
 		E("类型错误", tn(src), src)
@@ -33486,7 +38833,7 @@ func hd4(src any) int32 {
 	case string:
 		rl, rle := strconv.ParseInt(v, 16, 64)
 		if rle == nil {
-			return d4(rl)
+			return i4(rl)
 		}
 	default:
 		E("类型错误", tn(src), src)
@@ -33500,21 +38847,7 @@ func hd(src any) int64 {
 	case string:
 		rl, rle := strconv.ParseInt(v, 16, 64)
 		if rle == nil {
-			return d(rl)
-		}
-	default:
-		E("类型错误", tn(src), src)
-	}
-	return -1
-}
-
-// hex to int
-func hI(src any) int {
-	switch v := src.(type) {
-	case string:
-		rl, rle := strconv.ParseInt(v, 16, 64)
-		if rle == nil {
-			return I(rl)
+			return i8(rl)
 		}
 	default:
 		E("类型错误", tn(src), src)
@@ -33528,54 +38861,12 @@ func huu(src any) uint8 {
 	case string:
 		rl, rle := strconv.ParseUint(v, 16, 64)
 		if rle == nil {
-			return uu(rl)
+			return u1(rl)
 		}
 	default:
 		E("类型错误", tn(src), src)
 	}
 	return ^uint8(0)
-}
-
-// hex to int8
-func hu1(src any) uint8 {
-	switch v := src.(type) {
-	case string:
-		rl, rle := strconv.ParseUint(v, 16, 64)
-		if rle == nil {
-			return uu(rl)
-		}
-	default:
-		E("类型错误", tn(src), src)
-	}
-	return ^uint8(0)
-}
-
-// hex to int16
-func hu2(src any) uint16 {
-	switch v := src.(type) {
-	case string:
-		rl, rle := strconv.ParseUint(v, 16, 64)
-		if rle == nil {
-			return u2(rl)
-		}
-	default:
-		E("类型错误", tn(src), src)
-	}
-	return ^uint16(0)
-}
-
-// hex to int32
-func hu4(src any) uint32 {
-	switch v := src.(type) {
-	case string:
-		rl, rle := strconv.ParseUint(v, 16, 64)
-		if rle == nil {
-			return u4(rl)
-		}
-	default:
-		E("类型错误", tn(src), src)
-	}
-	return ^uint32(0)
 }
 
 // hex to int64
@@ -33584,26 +38875,12 @@ func hu(src any) uint64 {
 	case string:
 		rl, rle := strconv.ParseUint(v, 16, 64)
 		if rle == nil {
-			return u(rl)
+			return u8(rl)
 		}
 	default:
 		E("类型错误", tn(src), src)
 	}
 	return ^uint64(0)
-}
-
-// hex to uint
-func hU(src any) uint {
-	switch v := src.(type) {
-	case string:
-		rl, rle := strconv.ParseUint(v, 16, 64)
-		if rle == nil {
-			return U(rl)
-		}
-	default:
-		E("类型错误", tn(src), src)
-	}
-	return ^uint(0)
 }
 
 func newf(path string) (out *os.File) {
@@ -33621,7 +38898,7 @@ func zj(vs ...any) (out []byte) {
 		case []byte:
 			out = append(out, r...)
 		case string:
-			out = append(out, z(r)...)
+			out = append(out, U1(r)...)
 		default:
 			E("error type", tn(r), r)
 		}
@@ -33706,25 +38983,25 @@ func sR(src []byte) (out []rune) {
 	return []rune(s(src))
 }
 
-func precnt(a any, u rune) (n int) {
+func precnt(a any, ch rune) (n int) {
 	switch v := a.(type) {
 	case string:
 		for _, c := range []rune(v) {
-			if c == u {
+			if c == ch {
 				n += 1
 			}
 		}
 		return n
 	case []rune:
 		for _, c := range v {
-			if c == u {
+			if c == ch {
 				n += 1
 			}
 		}
 		return n
 	case []byte:
 		for _, c := range sR(v) {
-			if c == u {
+			if c == ch {
 				n += 1
 			}
 		}
@@ -33800,4 +39077,83 @@ func DirGetNameSet(dirpath string, namesmap ...map[string]bool) (out map[string]
 		}
 	}
 	return namesmap[0]
+}
+
+//input time
+func intm(input string) (tm time.Time) {
+	if input == "now" {
+		tm = time.Now()
+	} else if len(input) > 0 && input[0] == '-' && input[len(input)-1] == 'd' { //day
+		tm = time.Now().Add(sdur(input) * 24 * 3600 * time.Second)
+	} else if len(input) > 0 && input[0] == '-' && input[len(input)-1] == 'h' { //hour
+		tm = time.Now().Add(sdur(input) * 3600 * time.Second)
+	} else if len(input) > 0 && input[0] == '-' && input[len(input)-1] == 'm' { //minute
+		tm = time.Now().Add(sdur(input) * 60 * time.Second)
+	} else if len(input) > 0 && input[0] == '-' && input[len(input)-1] == 'M' { //month
+		tm = time.Now().Add(sdur(input) * 30 * 24 * time.Hour)
+	} else if len(input) > 0 && input[0] == '-' && input[len(input)-1] == 's' {
+		tm = time.Now().Add(sdur(input) * time.Second)
+	} else {
+		tm = iotm(input)
+	}
+	return tm
+}
+
+// ISO time to time.Time 2024-12-22T22:22:22
+func iotm(str string) time.Time {
+	if len(str)==0 {
+		return tmzero()
+	}
+	if strings.Index(str, ":") == strings.LastIndex(str, ":") {
+		tim, tie := time.ParseInLocation("2006-01-02T15:04", str, time.Local)
+		if tie == nil {
+			return tim
+		}
+		return tim
+	}
+	tim, tie := time.ParseInLocation("2006-01-02T15:04:05", str, time.Local)
+	if tie == nil {
+		return tim
+	}
+	return tim
+}
+
+func tmio(t time.Time) (out string) {
+	return t.Format("2006-01-02T15:04:05.999999999")
+}
+
+//input time rage
+func intmrg(tm string)  (min,max time.Time) {
+	tmrg:=rss(",",tm)
+	if len(tmrg)==2 {
+		if len(tmrg[0])==0 {
+			return tmzero(), intm(tmrg[1])
+		} else if len(tmrg[1])==0 {
+			return intm(tmrg[0]),tmmax()
+		}else{
+			return intm(tmrg[0]),intm(tmrg[1])
+		}
+	}else if len(tmrg[0])>0 {//一个就是开始时间
+		return intm(tmrg[0]), tmmax()
+	}else{
+		return tmzero(),tmmax()
+	}
+}
+
+//input size range
+func insi(sizerange string)  (min,max int64) {
+	tmrg:=rss(",",sizerange)
+	if len(tmrg)==2 {
+		if len(tmrg[0])==0 {
+			return 0, si8(tmrg[1])
+		} else if len(tmrg[1])==0 {
+			return si8(tmrg[0]),i8max
+		}else{
+			return si8(tmrg[0]),si8(tmrg[1])
+		}
+	}else if len(tmrg[0])>0 {//大小一样
+		return si8(tmrg[0]), si8(tmrg[0])
+	}else{
+		return 0,i8max
+	}
 }
